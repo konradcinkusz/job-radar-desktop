@@ -1,0 +1,35 @@
+# Secrets are never stored here. Set them with:
+#   fly secrets set ANTHROPIC_API_KEY=...   (required)
+app = "kariera-proxy"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  LICENSE_MODE = "mock"
+  DB_PATH = "/data/kariera.db"
+  INCLUDED_GROSZE = "2200"
+  USD_PLN = "4.0"
+
+[mounts]
+  source = "kariera_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
