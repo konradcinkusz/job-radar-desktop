@@ -40,7 +40,7 @@ public sealed class OfferScorer(IGatewayClient gateway, IClock clock, Suspicious
         var res = OfferResources.Default;
         var warnings = new List<string>();
 
-        var scan = InjectionGuard.Scan(offer.Title + "\n\n" + offer.Description);
+        var scan = InjectionGuard.Scan(offer.Description.TrimStart().StartsWith(offer.Title, StringComparison.Ordinal) ? offer.Description : offer.Title + "\n\n" + offer.Description);
         if (scan.IsFlagged) warnings.Add(res.Text("injectionWarning"));
 
         var suspicions = SuspiciousOfferRules.Evaluate(offer, ruleOptions);

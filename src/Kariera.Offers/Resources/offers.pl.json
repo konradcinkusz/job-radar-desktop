@@ -81,7 +81,14 @@
     "bardzo",
     "podstawowa",
     "podstawowy",
-    "zaawansowana"
+    "zaawansowana",
+    "zasad",
+    "zasady",
+    "zasadach",
+    "zakres",
+    "poziom",
+    "poziomie",
+    "stopniu"
   ],
   "aliases": {
     "kat": "kategoria",
@@ -93,7 +100,12 @@
     "prawo": "prawo",
     "uprawnienia": "uprawnienia",
     "obsluga": "obsluga",
-    "obslugi": "obsluga"
+    "obslugi": "obsluga",
+    "kierownik": "szef",
+    "kierownika": "szef",
+    "kierownikiem": "szef",
+    "kierownicy": "szef",
+    "kierownictwo": "szef"
   },
   "yearUnits": [
     "lat",

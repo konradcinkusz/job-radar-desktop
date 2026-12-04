@@ -8,7 +8,7 @@ namespace Kariera.Offers.Text;
 /// </summary>
 public static class TextNormalizer
 {
-    private const string From = "ąćęłńóśźżäöüéèáàíçñß";
+    private const string From = "\u0105\u0107\u0119\u0142\u0144\u00f3\u015b\u017a\u017c\u00e4\u00f6\u00fc\u00e9\u00e8\u00e1\u00e0\u00ed\u00e7\u00f1\u00df";
     private const string To = "acelnoszzaoueeaaicns";
 
     /// <summary>Lower-cases and removes Latin diacritics (including Polish letters) without changing the length.</summary>

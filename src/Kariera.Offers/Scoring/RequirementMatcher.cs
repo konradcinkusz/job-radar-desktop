@@ -15,7 +15,8 @@ public sealed record RequirementDetail(RequirementMatch Match, string Category, 
 public static partial class RequirementMatcher
 {
     public const double CoverageThreshold = 0.6;
-    private const int StemLength = 7;
+    private const int StemLength = 5;
+    private static readonly string[] Cefr = ["a1", "a2", "b1", "b2", "c1", "c2"];
 
     public static RequirementDetail Match(ExtractedRequirement requirement, IReadOnlyList<Fact> facts, DateOnly today)
     {
@@ -32,11 +33,14 @@ public static partial class RequirementMatcher
         }
 
         var wanted = Stems(folded, dropGeneric: true);
+        var isLanguage = requirement.Category == "language";
+        var level = isLanguage ? wanted.Select(t => Array.IndexOf(Cefr, t)).DefaultIfEmpty(-1).Max() : -1;
+        if (level >= 0) wanted.RemoveWhere(t => Array.IndexOf(Cefr, t) >= 0);
         List<(Fact Fact, double Coverage)> candidates;
         if (wanted.Count == 0)
             candidates = minYears is null ? [] : approved.Where(f => f.Kind == FactKind.Experience).Select(f => (f, 1.0)).ToList();
         else
-            candidates = approved.Select(f => (Fact: f, Coverage: Coverage(wanted, f))).Where(c => c.Coverage >= CoverageThreshold)
+            candidates = approved.Select(f => (Fact: f, Coverage: Coverage(wanted, f, level))).Where(c => c.Coverage >= CoverageThreshold)
                 .OrderByDescending(c => c.Coverage).ThenBy(c => c.Fact.Id, StringComparer.Ordinal).ToList();
 
         string Fmt(string key, params object[] args) => res.Text(key, args);
@@ -79,9 +83,16 @@ public static partial class RequirementMatcher
         return Math.Round(days / 365.25m, 2);
     }
 
-    private static double Coverage(HashSet<string> wanted, Fact fact)
+    /// <summary>
+    /// Share of wanted stems found in the fact. Short tokens (a licence category "C", "E", a level "B1", a number) must all be present: they
+    /// are what separates "kat. B" from "kat. C+E". A required CEFR language level is met by an equal or higher level in the fact.
+    /// </summary>
+    private static double Coverage(HashSet<string> wanted, Fact fact, int requiredLevel)
     {
+        if (wanted.Count == 0) return 0;
         var have = Stems(fact.Text + " " + fact.Quote, dropGeneric: false);
+        if (requiredLevel >= 0 && have.Select(t => Array.IndexOf(Cefr, t)).DefaultIfEmpty(-1).Max() < requiredLevel) return 0;
+        if (wanted.Any(t => t.Length <= 2 && !have.Contains(t))) return 0;
         return (double)wanted.Count(have.Contains) / wanted.Count;
     }
 
