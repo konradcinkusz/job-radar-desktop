@@ -67,7 +67,7 @@ public sealed class SqliteKarieraStore : IKarieraStore, IDisposable
             cmd.Parameters.AddWithValue("$c", collection);
             cmd.Parameters.AddWithValue("$i", id);
             using var r = cmd.ExecuteReader();
-            return r.Read() ? JsonSerializer.Deserialize<T>(Open(key, collection, id, (byte[])r[0], (byte[])r[1]), Json) : default;
+            return r.Read() ? JsonSerializer.Deserialize<T>(Open(key, collection, id, Blob(r, 0), Blob(r, 1)), Json) : default;
         });
     }
 
@@ -84,7 +84,7 @@ public sealed class SqliteKarieraStore : IKarieraStore, IDisposable
             while (r.Read())
             {
                 var id = r.GetString(0);
-                rows.Add((id, JsonSerializer.Deserialize<T>(Open(key, collection, id, (byte[])r[1], (byte[])r[2]), Json)!));
+                rows.Add((id, JsonSerializer.Deserialize<T>(Open(key, collection, id, Blob(r, 1), Blob(r, 2)), Json)!));
             }
             return rows.OrderBy(x => x.Id, StringComparer.Ordinal).Select(x => x.Value).ToList();
         });
@@ -135,7 +135,7 @@ public sealed class SqliteKarieraStore : IKarieraStore, IDisposable
                 {
                     string col = r.GetString(0), id = r.GetString(1);
                     if (!data.TryGetValue(col, out var d)) data[col] = d = new(StringComparer.Ordinal);
-                    d[id] = Encoding.UTF8.GetString(Open(key, col, id, (byte[])r[2], (byte[])r[3]));
+                    d[id] = Encoding.UTF8.GetString(Open(key, col, id, Blob(r, 2), Blob(r, 3)));
                 }
                 return data;
             }).GetAwaiter().GetResult();
@@ -277,6 +277,9 @@ public sealed class SqliteKarieraStore : IKarieraStore, IDisposable
             throw new StorageTamperedException($"Record '{collection}/{id}' failed authentication.", e);
         }
     }
+
+    private static byte[] Blob(SqliteDataReader r, int i) =>
+        r[i] as byte[] ?? throw new StorageTamperedException("A stored record has an unexpected column type.");
 
     private static byte[] Aad(string collection, string id) => Encoding.UTF8.GetBytes(collection + "/" + id);
 
