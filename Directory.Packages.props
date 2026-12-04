@@ -15,6 +15,7 @@
     <!-- module-owned additions: add a PackageVersion only inside your own block -->
     <!-- proxy -->
     <!-- storage -->
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
     <!-- gateway-client -->
     <!-- profile -->
     <!-- facts -->
