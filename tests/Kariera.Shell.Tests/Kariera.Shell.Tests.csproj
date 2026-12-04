@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The shell is net10.0-windows, so its pure logic (src/Kariera.Shell/Logic, no WinForms types) is compiled into this plain net10.0 project to run on Linux. -->
+  <PropertyGroup><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Shouldly" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\Kariera.Shell\Logic\*.cs" LinkBase="Logic" />
+    <EmbeddedResource WithCulture="false" Include="..\..\src\Kariera.Shell\Resources\*.json" LogicalName="Kariera.Shell.Resources.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
