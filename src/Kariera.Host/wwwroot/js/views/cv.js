@@ -70,11 +70,7 @@ async function renderDocument(container, ctx, id) {
     notice('info', t('doc.onlyFacts')));
 
   if (p.pendingChanges.length > 0) {
-    container.append(section(t('doc.changesTitle'), h('ul', { class: 'plain-list' }, p.pendingChanges.map((c) => h('li', { class: 'card' },
-      h('p', null, c.description), quote(c.quote, t('offer.fact', { id: c.factId })),
-      h('div', { class: 'actions' },
-        (() => { const b = btn(t('doc.approveChange'), () => run(b, async () => { await api.post(`/documents/${encodeURIComponent(id)}/changes/${encodeURIComponent(c.id)}/approve`); reload(); }), 'primary'); return b; })(),
-        (() => { const b = btn(t('doc.rejectChange'), () => run(b, async () => { await api.post(`/documents/${encodeURIComponent(id)}/changes/${encodeURIComponent(c.id)}/reject`); reload(); }), 'secondary'); return b; })())))));
+    container.append(section(t('doc.changesTitle'), h('ul', { class: 'plain-list' }, p.pendingChanges.map((c) => h('li', null, changeCard(c, id, reload))))));
   }
   if (p.quality.length > 0) {
     container.append(notice('warn', h('strong', null, t('doc.qualityTitle')), h('ul', null, p.quality.map((q) => h('li', null, t('doc.qualityIssue', { text: td('quality', q.code), fact: q.detail }))))));
@@ -87,4 +83,11 @@ async function renderDocument(container, ctx, id) {
   container.append(h('div', { class: 'actions' },
     h('a', { class: 'btn primary', href: `/api/documents/${encodeURIComponent(id)}/download?format=pdf`, download: '' }, t('doc.downloadPdf')),
     h('a', { class: 'btn secondary', href: `/api/documents/${encodeURIComponent(id)}/download?format=docx`, download: '' }, t('doc.downloadDocx'))));
+}
+
+function changeCard(c, docId, reload) {
+  const base = `/documents/${encodeURIComponent(docId)}/changes/${encodeURIComponent(c.id)}`;
+  const approve = btn(t('doc.approveChange'), () => run(approve, async () => { await api.post(`${base}/approve`); reload(); }), 'primary');
+  const reject = btn(t('doc.rejectChange'), () => run(reject, async () => { await api.post(`${base}/reject`); reload(); }), 'secondary');
+  return h('div', { class: 'card' }, h('p', null, c.description), quote(c.quote, t('offer.fact', { id: c.factId })), h('div', { class: 'actions' }, approve, reject));
 }

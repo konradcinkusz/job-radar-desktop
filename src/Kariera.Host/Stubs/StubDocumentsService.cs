@@ -6,7 +6,7 @@ namespace Kariera.Host.Stubs;
 
 /// <summary>Stub: documents are rebuilt from the approved facts on every read, so a document can never contain anything that is not an approved fact (rejecting a fact removes its line).
 /// A document made for an offer or a direction arrives with one proposed change that the user approves or rejects.</summary>
-internal sealed class StubDocumentsService(DemoData demo, StubFactsService facts, IClock clock, StubLedger ledger) : IDocumentsService, IStubResettable
+internal sealed class StubDocumentsService(DemoData demo, StubFactsService facts, StubOffersService offers, IClock clock, StubLedger ledger) : IDocumentsService, IStubResettable
 {
     private static readonly FactKind[] SectionOrder = [FactKind.Experience, FactKind.Education, FactKind.Certification, FactKind.Skill, FactKind.Language, FactKind.Availability];
     private const int MaxItemChars = 120, ItemsPerPage = 28;
@@ -38,7 +38,7 @@ internal sealed class StubDocumentsService(DemoData demo, StubFactsService facts
         ledger.Charge(StubCost.Document);
         lock (_gate)
         {
-            var target = request.OfferId is not null ? Offer(request.OfferId) : request.DirectionId is not null ? demo.Directions.FirstOrDefault(d => d.Id == request.DirectionId)?.Title ?? throw ApiException.NotFound(request.DirectionId) : HostText.Get("doc.target.general");
+            var target = request.OfferId is not null ? offers.Peek(request.OfferId)?.Title ?? throw ApiException.NotFound(request.OfferId) : request.DirectionId is not null ? demo.Directions.FirstOrDefault(d => d.Id == request.DirectionId)?.Title ?? throw ApiException.NotFound(request.DirectionId) : HostText.Get("doc.target.general");
             var key = request.Kind == DocumentKind.Cv ? "doc.title.cv" : "doc.title.coverLetter";
             var summary = new DocumentSummaryDto($"doc-{_docs.Count + 1}", request.Kind, HostText.Format(key, ("target", target)), request.TemplateId, request.DirectionId, request.OfferId, 1, 0, clock.UtcNow);
             var doc = new Doc(summary);
@@ -87,7 +87,6 @@ internal sealed class StubDocumentsService(DemoData demo, StubFactsService facts
     }
 
     private Doc Find(string id) => _docs.FirstOrDefault(d => d.Summary.Id == id) ?? throw ApiException.NotFound(id);
-    private static string Offer(string id) => id; // the real module resolves the offer title; the stub shows the id
 
     private DocumentPreviewDto Preview(Doc doc)
     {

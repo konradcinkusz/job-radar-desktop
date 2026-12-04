@@ -1,6 +1,6 @@
 import { api } from '../api.js';
 import { t, td } from '../i18n.js';
-import { h, clear, btn, link, field, notice, badge, section, title, run, scoreBar, safeUrl, fmtDate } from '../ui.js';
+import { h, btn, link, field, notice, badge, section, title, run, scoreBar, safeUrl, fmtDate } from '../ui.js';
 
 const VIEWS = ['today', 'all', 'dismissed'];
 
@@ -50,7 +50,7 @@ async function renderDetail(container, ctx, id) {
     container.append(h('section', { class: 'notice warn', 'aria-labelledby': 'warn-h' },
       h('h2', { id: 'warn-h' }, t('offer.warningsTitle')),
       h('ul', { class: 'big-list' }, o.warnings.map((w) => h('li', null,
-        h('strong', null, td('warning', w.code)), ' ', w.detail,
+        h('strong', null, td('warning', w.code)), ': ', w.detail,
         w.provision ? h('span', { class: 'muted' }, ' ', t('offer.provision', { text: w.provision })) : null)))));
   }
 
@@ -60,15 +60,7 @@ async function renderDetail(container, ctx, id) {
     o.why ? h('p', null, o.why) : null,
     h('p', { class: 'muted' }, t('offer.confidence', { percent: Math.round(o.confidence * 100) }))));
 
-  if (o.requirements.length > 0) {
-    container.append(section(t('offer.requirementsTitle'), h('div', { class: 'table-wrap' }, h('table', null,
-      h('caption', { class: 'sr-only' }, t('offer.requirementsCaption')),
-      h('thead', null, h('tr', null, [t('offer.col.requirement'), t('offer.col.evidence'), t('offer.col.gap')].map((x) => h('th', { scope: 'col' }, x)))),
-      h('tbody', null, o.requirements.map((r) => h('tr', null,
-        h('td', null, h('p', null, r.requirement), badge(r.state === 'met' ? 'ok' : r.state === 'missing' ? 'bad' : 'warn', td('matchState', r.state))),
-        h('td', null, r.quote ? h('blockquote', { class: 'quote' }, h('p', null, r.quote), h('footer', null, t('offer.fact', { id: r.factId }))) : h('span', { class: 'muted' }, t('offer.noEvidence'))),
-        h('td', null, r.gap ?? '')))))));
-  }
+  if (o.requirements.length > 0) container.append(section(t('offer.requirementsTitle'), requirementsTable(o.requirements)));
 
   const url = o.url ? safeUrl(o.url) : null;
   container.append(h('details', { class: 'card' }, h('summary', null, t('offer.descriptionTitle')),
@@ -87,6 +79,24 @@ async function renderDetail(container, ctx, id) {
   }), 'secondary');
   const dismiss = btn(t('offer.dismiss'), () => run(dismiss, async () => { await api.post(`/offers/${encodeURIComponent(s.id)}/dismiss`); ctx.navigate('#/offers'); }), 'danger');
   container.append(h('div', { class: 'actions' }, apply, doc, link(t('offer.prepare'), `#/interview/${encodeURIComponent(s.id)}`), dismiss));
+}
+
+function requirementsTable(requirements) {
+  const stateKind = { met: 'ok', missing: 'bad', unknown: 'warn' };
+  const head = [t('offer.col.requirement'), t('offer.col.evidence'), t('offer.col.gap')].map((x) => h('th', { scope: 'col' }, x));
+  const rows = requirements.map((r) => {
+    const evidence = r.quote
+      ? h('blockquote', { class: 'quote' }, h('p', null, r.quote), h('footer', null, t('offer.fact', { id: r.factId })))
+      : h('span', { class: 'muted' }, t('offer.noEvidence'));
+    return h('tr', null,
+      h('td', null, h('p', null, r.requirement), badge(stateKind[r.state] ?? 'warn', td('matchState', r.state))),
+      h('td', null, evidence),
+      h('td', null, r.gap ?? ''));
+  });
+  return h('div', { class: 'table-wrap' }, h('table', null,
+    h('caption', { class: 'sr-only' }, t('offer.requirementsCaption')),
+    h('thead', null, h('tr', null, head)),
+    h('tbody', null, rows)));
 }
 
 function sessionStorageGet(key) {
