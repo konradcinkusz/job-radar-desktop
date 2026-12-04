@@ -10,4 +10,5 @@
     <ProjectReference Include="..\..\src\Kariera.Offers\Kariera.Offers.csproj" />
     <ProjectReference Include="..\..\src\Kariera.Core\Kariera.Core.csproj" />
   </ItemGroup>
+  <ItemGroup><None Include="Fixtures\**\*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>

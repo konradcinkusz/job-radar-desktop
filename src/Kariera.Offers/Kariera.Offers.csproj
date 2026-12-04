@@ -3,4 +3,5 @@
     <ProjectReference Include="..\Kariera.Core\Kariera.Core.csproj" />
   </ItemGroup>
   <ItemGroup><InternalsVisibleTo Include="Kariera.Offers.Tests" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Resources\**\*.json" LogicalName="%(Filename)%(Extension)" WithCulture="false" /></ItemGroup>
 </Project>

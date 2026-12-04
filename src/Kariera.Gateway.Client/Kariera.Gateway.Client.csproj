@@ -4,4 +4,5 @@
     <ProjectReference Include="..\Kariera.Pseudonymization\Kariera.Pseudonymization.csproj" />
   </ItemGroup>
   <ItemGroup><InternalsVisibleTo Include="Kariera.Gateway.Client.Tests" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Resources\**\*.json" LogicalName="%(Filename)%(Extension)" WithCulture="false" /></ItemGroup>
 </Project>

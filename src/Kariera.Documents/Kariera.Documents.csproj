@@ -3,4 +3,6 @@
     <ProjectReference Include="..\Kariera.Core\Kariera.Core.csproj" />
   </ItemGroup>
   <ItemGroup><InternalsVisibleTo Include="Kariera.Documents.Tests" /></ItemGroup>
+  <ItemGroup><PackageReference Include="DocumentFormat.OpenXml" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Resources\**\*.json" LogicalName="%(Filename)%(Extension)" WithCulture="false" /></ItemGroup>
 </Project>
