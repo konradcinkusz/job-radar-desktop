@@ -9,7 +9,7 @@ namespace Kariera.Tracking.Tests;
 public class ApplicationRegistryTests
 {
     private static Offer SyntheticOffer(string id = "offer-1") =>
-        new(id, OfferOrigin.UserPasted, "test", null, "Analityk danych", "Firma Przykładowa", "Kraków", "Opis testowy.", null, null,
+        new(id, OfferOrigin.UserPasted, "test", null, Synthetic.Text("offer.title"), Synthetic.Text("offer.company"), Synthetic.Text("offer.city"), Synthetic.Text("offer.description"), null, null,
             new DateTimeOffset(2026, 12, 1, 8, 0, 0, TimeSpan.Zero));
 
     private static (ApplicationRegistry Registry, FixedClock Clock) NewRegistry(DateTimeOffset? now = null)
@@ -27,8 +27,8 @@ public class ApplicationRegistryTests
 
         created.Application.Status.ShouldBe(ApplicationStatus.Planned);
         created.Application.OfferId.ShouldBe("offer-1");
-        created.Title.ShouldBe("Analityk danych");
-        created.Company.ShouldBe("Firma Przykładowa");
+        created.Title.ShouldBe(Synthetic.Text("offer.title"));
+        created.Company.ShouldBe(Synthetic.Text("offer.company"));
         created.History.Single().To.ShouldBe(ApplicationStatus.Planned);
         var stored = await registry.GetAsync(created.Application.Id);
         stored!.Application.ShouldBe(created.Application);
@@ -156,8 +156,8 @@ public class ApplicationRegistryTests
         var (registry, _) = NewRegistry();
         var created = await registry.CreateFromOfferAsync(SyntheticOffer());
 
-        var noted = await registry.SetNoteAsync(created.Application.Id, "  Rozmowa z Anną Testową  ");
-        noted.Application.Note.ShouldBe("Rozmowa z Anną Testową");
+        var noted = await registry.SetNoteAsync(created.Application.Id, "  " + Synthetic.Text("note.interview") + "  ");
+        noted.Application.Note.ShouldBe(Synthetic.Text("note.interview"));
 
         var cleared = await registry.SetNoteAsync(created.Application.Id, "   ");
         cleared.Application.Note.ShouldBeNull();

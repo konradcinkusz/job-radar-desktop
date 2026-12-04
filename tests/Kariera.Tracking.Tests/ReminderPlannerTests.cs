@@ -7,7 +7,7 @@ namespace Kariera.Tracking.Tests;
 public class ReminderPlannerTests
 {
     private static TrackedApplication Tracked(string id, ApplicationStatus status, DateOnly appliedOn, DateOnly? interviewOn = null) =>
-        new(new JobApplication(id, "offer-" + id, appliedOn, status, null, null), "Analityk danych", "Firma Przykładowa", interviewOn, []);
+        new(new JobApplication(id, "offer-" + id, appliedOn, status, null, null), Synthetic.Text("offer.title"), Synthetic.Text("offer.company"), interviewOn, []);
 
     [Fact]
     public void Follow_up_is_due_seven_days_after_sending_and_not_before()

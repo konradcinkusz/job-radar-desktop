@@ -4,8 +4,8 @@ namespace Kariera.Tracking;
 
 /// <summary>
 /// Keyword matching shared by the coverage simulator and rejection learning. It is a heuristic over words, not a judgement
-/// of the person: words of four letters or more, minus stop words, matched by a four-letter prefix so Polish inflections
-/// ("pracy", "pracę") match their base form ("praca").
+/// of the person: words of four letters or more, minus stop words, matched by a four-letter prefix
+/// so that inflected forms of a word match its base form.
 /// </summary>
 internal static partial class Keywords
 {
