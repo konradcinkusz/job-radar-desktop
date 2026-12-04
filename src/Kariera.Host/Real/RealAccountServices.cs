@@ -14,16 +14,18 @@ namespace Kariera.Host.Real;
 internal sealed class RealLicenseService(IKarieraStore store, IGatewayClient gateway, CreditsCache credits) : ILicenseService
 {
     private static readonly CreditsInfo Zero = new(0, 0, 0);
+    private static readonly TimeSpan RetryAfterFailure = TimeSpan.FromMinutes(1);
+    private DateTimeOffset _lastFailedLookup = DateTimeOffset.MinValue;
 
     public async Task<LicenseDto> GetAsync(CancellationToken ct = default)
     {
         var record = await store.GetAsync<LicenseRecord>(HostCollections.Settings, HostCollections.LicenseId, ct);
         if (record is null) return new LicenseDto(false, null, null, Zero);
-        if (credits.Last is null)
+        if (credits.Last is null && DateTimeOffset.UtcNow - _lastFailedLookup > RetryAfterFailure)
         {
-            // First look after a restart: ask the proxy once. Offline is not an error for a screen that only shows a number.
+            // First look after a restart: ask the proxy. Offline is not an error for a screen that only shows a number, and the screen must not wait for the retries on every call.
             try { await gateway.GetLicenseAsync(ct); }
-            catch (Exception e) when (e is GatewayException) { }
+            catch (Exception e) when (e is GatewayException) { _lastFailedLookup = DateTimeOffset.UtcNow; }
         }
         return new LicenseDto(true, record.LicenseId, record.Expires, credits.Last ?? Zero);
     }

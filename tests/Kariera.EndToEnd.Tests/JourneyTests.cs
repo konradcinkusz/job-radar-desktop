@@ -11,7 +11,9 @@ namespace Kariera.EndToEnd.Tests;
 /// <summary>The whole product over HTTP with the host token: wizard, CV, facts, directions, offer, scoring, documents, application, interview preparation, export, wipe.</summary>
 public sealed class JourneyTests
 {
-    private static readonly string[] Pii = ["44051401359", "anna.testowa@example.com", "601 234 567", "601234567", "+48601", "Anna", "Testowa"];
+    private static readonly string[] Pii = ["44051401359", "anna.testowa@example.com", "601 234 567", "601234567", "+48601"];
+    // Names are matched as whole words: a surrogate first name such as "Hanna" legitimately contains "anna".
+    private static readonly System.Text.RegularExpressions.Regex Name = new(@"\b(Anna|Testowa)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     [Fact]
     public async Task A_person_goes_from_licence_key_to_tailored_documents_and_wipes_everything()
@@ -160,7 +162,10 @@ public sealed class JourneyTests
         app.Upstream.Bodies.Count.ShouldBe(8); // facts, 2x directions, score, tailor, letter, questions, answers
         app.Upstream.Bodies.ShouldContain(b => b.Contains("CV_TEXT_BEGIN"));
         foreach (var body in app.Upstream.Bodies)
+        {
             foreach (var secret in Pii) body.ShouldNotContain(secret, Case.Insensitive, "personal data reached the model provider");
+            Name.IsMatch(body).ShouldBeFalse("the person's name reached the model provider");
+        }
 
         // --- encrypted at rest, export, wipe, import ------------------------------------------------------------------------------
         AssertNothingReadable(app.DataDir, "Kasjer", "Testowa", JourneyApp.LicenseKey);

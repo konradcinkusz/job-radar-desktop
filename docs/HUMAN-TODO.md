@@ -15,6 +15,7 @@ Status key: `[ ]` open, `[x]` done.
 
 - [ ] Buy or obtain a **code-signing certificate** for Windows (EV or standard, per the decision in C-00.12). Store the private key in a password manager or hardware token, not in the repository. Blocks: C-06.01 (SmartScreen).
 - [ ] Create and store the **minisign key pair** for licence files, portal configuration and update manifests (`Kariera.Signing`). Keep the secret key offline. Back up the public key in the app's build. Record the key id. Blocks: C-02.04, C-04.09, C-06.02.
+- [ ] Put the **vendor minisign public key** into the release configuration (`Kariera:PortalConfig:PublicKey`, see `docs/RUNNING.md`), and sign and publish the portal configuration next to the proxy (`PORTAL_CONFIG_PATH` and its `.sig`). Until then the app uses only the embedded portal list and the vendor kill switch cannot reach installed apps. Blocks: C-04.09.
 - [ ] Decide the installer tool (Inno Setup or MSIX; `TO-VERIFY`) per C-00.12. Blocks: C-06.01.
 
 ## C. Windows tests (blocks release)
