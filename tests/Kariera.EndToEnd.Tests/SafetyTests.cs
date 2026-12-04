@@ -1,6 +1,8 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Kariera.Host.Real;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Kariera.EndToEnd.Tests;
 
@@ -100,5 +102,26 @@ public sealed class SafetyTests
         links.ShouldAllBe(l => l.GetProperty("url").GetString()!.StartsWith("https://"));
         links.Select(l => l.GetProperty("portalId").GetString()).ShouldNotContain("olx");
         app.Browser.Visited.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task Scheduled_search_is_off_by_default_and_obeys_the_scheduler_when_on()
+    {
+        using (var off = new JourneyApp())
+        {
+            await ReadyAsync(off);
+            (await off.Services.GetRequiredService<ScheduledSearchService>().TickAsync()).ShouldBeFalse();
+            off.Browser.Visited.ShouldBeEmpty();
+        }
+
+        using var on = new JourneyApp(hostSettings: new() { ["Kariera:ScheduledSearch:Enabled"] = "true", ["Kariera:ScheduledSearch:MinSpacingHours"] = "6", ["Kariera:ScheduledSearch:DailyCap"] = "4" });
+        var scheduler = on.Services.GetRequiredService<ScheduledSearchService>();
+        (await scheduler.TickAsync()).ShouldBeFalse("no licence yet");
+        await ReadyAsync(on);
+        (await scheduler.TickAsync()).ShouldBeTrue();
+        var visits = on.Browser.Visited.Count;
+        visits.ShouldBeGreaterThan(0);
+        (await scheduler.TickAsync()).ShouldBeFalse("the minimum spacing between runs has not passed");
+        on.Browser.Visited.Count.ShouldBe(visits);
     }
 }

@@ -17,34 +17,35 @@ Owner: module `host-ui` (`src/Kariera.Host`, `tests/Kariera.Host.Tests`, `docs/A
 | CSP | `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'`, plus `nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, `Cross-Origin-Resource-Policy: same-origin`. `Cache-Control: no-store` on `/api`. |
 | UI network | The UI has no external request: no CDN, fonts, images or scripts from elsewhere; every `fetch` goes to `/…`. A test scans `wwwroot` for external addresses and for HTML-injection sinks (`innerHTML`, `eval`, `javascript:`). Offer text, model text and facts are always inserted as text. |
 | AI gate | Endpoints that call a model (marked **AI** below) need an activated licence and consent to AI processing: 403 `license_required` / `consent_required`. The real modules check consent again (gateway client). |
-| Errors | `{ "code": "<stable_code>", "detail": "<optional>" }`. The UI maps `code` to Polish text (`error.<code>` in `wwwroot/i18n/pl.json`). Unknown `/api/*` path: 404 `not_found`. Unexpected exception: 500 `internal_error` without internals. |
+| Errors | `{ "code": "<stable_code>", "detail": "<optional>" }`. The UI maps `code` to Polish text (`error.<code>` in `wwwroot/i18n/pl.json`). Unknown `/api/*` path: 404 `not_found`. Unexpected exception: 500 `internal_error` without internals. Failures of the AI service keep their code: 402 `credits_exhausted`, 403 `consent_required` / `license_invalid` / `license_expired`, 413 `input_too_large`, 429 `rate_limited`, 502 `upstream_error`, 503 `gateway_offline` / `pseudonymization_failed` / `ai_unavailable`. |
 
-For the shell: build the app with `HostApp.Create(args, composition)` (see below), set `Kariera:AccessToken` and `urls` (`http://127.0.0.1:0`; read the real port from `app.Urls` after `StartAsync`), then navigate WebView2 to `/?token=<token>`.
+**Shell and host agree on this:** the shell calls `KarieraHost.StartAsync(new KarieraHostOptions(port, token, dataDir, platform))` (`src/Kariera.Host/Composition/KarieraHost.cs`), which binds `http://127.0.0.1:<port>` (port 0 picks a free one), requires the token on every request and returns a `RunningKarieraHost` with the bound `BaseUri` and `LoginUri` (`/?token=…`). The shell's WebView2 adds `X-Kariera-Token: <token>` to every request to its own origin (`WebResourceRequested`), so it does not even need the cookie; a header-authenticated client is exempt from the CSRF header. `platform` (`PlatformServices`) is the seam for what only the shell can provide: it fills `Pdf` (`IPdfRenderer`, WebView2 `PrintToPdfAsync`) and `Browser` (`IBrowserDriver`, DevTools protocol) once its UI thread is ready, and the host reads them on every call. Without them the host falls back to `FakePdfRenderer` (a marker file) and a driver that reports "no browser".
 
-## Composition (where the stubs are replaced)
+## Composition
 
 `Program.cs` is a manifest:
 
 ```csharp
-var app = HostApp.Create(args, services => services.AddStubServices());
-app.Run();
+var app = HostApp.Create(args, (services, configuration) => services.AddKarieraServices(configuration));
 ```
 
-`src/Kariera.Host/Composition/StubServices.cs` is the single place that binds service interfaces to implementations. Today every service is an in-memory `Stub*` class (`src/Kariera.Host/Stubs`) with deterministic synthetic demo data (invented person, invented offers) loaded from the embedded `Resources/demo.pl.json`. The integration step replaces `AddStubServices` with a registration of the real modules for exactly these interfaces:
+`src/Kariera.Host/Composition/RealServices.cs` is the single place that binds the service interfaces. `Kariera:Mode` selects the set: **Real** (default) registers the real modules, **Demo** the in-memory `Stub*` services with synthetic data (`Composition/StubServices.cs`, used by `tests/Kariera.Host.Tests` and for UI work). Interface mismatches between the host's contracts and the module APIs are adapted in `src/Kariera.Host/Real` (never inside the modules):
 
-| Interface | Area | Real owner (see `docs/MODULES.md`) |
+| Interface | Real implementation | Modules behind it |
 |---|---|---|
-| `ILicenseService` | licence activation, credits | gateway-client |
-| `ISettingsService` | criteria, consent, export/import | storage, profile |
-| `IProfileService` | interview, CV import, sources | profile, facts |
-| `IFactsService` | facts with quotes, approval | facts |
-| `IDirectionsService` | career directions | directions |
-| `IOffersService` | offers, evaluation, import | offers |
-| `IDocumentsService` | CV/letter documents, PDF/DOCX | documents |
-| `IApplicationsService` | applications, reminders | tracking |
-| `IInterviewPrepService` | interview preparation | tracking |
-| `ISearchService` | portals, search kit, run | search |
-| `IWipeService` | "Usuń wszystko" | storage |
+| `ILicenseService` | `RealLicenseService`: stores the key, validates it with `GET /v1/license`, credits from the proxy (cached from every step reply) | Gateway.Client |
+| `ISettingsService` | `RealSettingsService`: criteria, consent, passphrase-protected export/import | Storage |
+| `IProfileService` | `RealProfileService`: interview (`InterviewEngine`, scope guard, crisis protocol), CV import (`CvImporter`, `FactExtractor`) | Profile |
+| `IFactsService` | `RealFactsService` over `FactApprovalService` | Profile |
+| `IDirectionsService` | `RealDirectionsService` over `DirectionService` (code-only list; a refresh adds the model's wording) | Profile |
+| `IOffersService` | `RealOffersService`: `OfferImporter`, `OfferScorer`, `TodayRanker`, `OfferRepository` | Offers |
+| `IDocumentsService` | `RealDocumentsService`: `CvBuilder`, `CvTailor`, `DocumentVersionService`, `CoverLetterService`, DOCX/PDF through `IPdfRenderer` | Documents |
+| `IApplicationsService` | `RealApplicationsService` over `ApplicationRegistry` | Tracking |
+| `IInterviewPrepService` | `RealInterviewPrepService` over `InterviewPrepService` and `InterviewCoverage` | Tracking |
+| `ISearchService` | `RealSearchService`: `PortalRegistry`, `SearchKit`, `BrowserSearchRunner`, `AtsSearchService` | Offers/Search |
+| `IWipeService` | `RealWipeService`: destroys the store key | Storage |
+
+Also registered in Real mode: the encrypted store (SQLite, AES-GCM; DPAPI key protector on Windows, a development-only file protector elsewhere), the gateway client (licence key and consent read from the store), `IPortalConfigVerifier` backed by `Kariera.Signing` (key from `Kariera:PortalConfig:PublicKey`; with no key a remote portal list is never accepted), and `ScheduledSearchService` (off unless `Kariera:ScheduledSearch:Enabled`). All configuration keys are in [RUNNING.md](RUNNING.md).
 
 `OnboardingService` (host-owned, no data) computes the wizard state from `ILicenseService`, `ISettingsService`, `IProfileService` and `IFactsService`. `IClock` comes from `Kariera.Core`.
 
@@ -78,8 +79,8 @@ All paths are under `/api`. JSON is camelCase; enums are camelCase strings. `Api
 | `PUT /consent` | `SetConsentRequest` | `ConsentDto` | |
 | `GET /settings/criteria` | | `SearchCriteria` (Core) | |
 | `PUT /settings/criteria` | `SearchCriteria` | `SearchCriteria` | 400 `criteria_invalid` (threshold outside 0..100) |
-| `GET /settings/export` | | file `application/json` (attachment) | |
-| `POST /settings/import` | raw file body (max 20 MB) | `ImportResultDto` | 400 `import_invalid`, 413 `input_too_large` |
+| `POST /settings/export` | `ExportRequest` (`passphrase`) | file `application/octet-stream` (attachment): all local data, encrypted with the passphrase (PBKDF2, AES-GCM) | 400 `input_missing` |
+| `POST /settings/import` | raw file body (max 20 MB), header `X-Kariera-Passphrase` (URL-encoded) | `ImportResultDto` (`items`: records in the main collections afterwards) | 400 `import_invalid` (wrong passphrase or not an export), 400 `input_missing`, 413 `input_too_large` |
 | `GET /wipe/challenge` | | `WipeChallengeDto` | the phrase to type (from `Resources/host.pl.json`) |
 | `POST /wipe` | `WipeRequest` | 204 | 400 `wipe_not_confirmed` unless `confirmation` equals the phrase exactly (after trim) |
 
@@ -89,7 +90,7 @@ All paths are under `/api`. JSON is camelCase; enums are camelCase strings. `Api
 |---|---|---|---|
 | `GET /interview` | | `InterviewStateDto` | |
 | `POST /interview/start` **AI** | `StartInterviewRequest` | `InterviewStateDto` | |
-| `POST /interview/answer` **AI** | `InterviewAnswerRequest` | `InterviewStateDto` (`safetyNotice:"crisis"` when the scope guard stops; nothing is stored) | 400 `interview_not_started`, `question_unexpected` |
+| `POST /interview/answer` **AI** | `InterviewAnswerRequest` (for `choice`/`multi` the text is the option id or ids, comma separated) | `InterviewStateDto` (`safetyNotice:"crisis"` when the scope guard stops; nothing is stored) | 400 `interview_not_started`, `question_unexpected`, `answer_invalid`, `answer_out_of_scope` |
 | `GET /cv/sources` | | `SourceDto[]` | |
 | `POST /cv/import` **AI** | `CvImportRequest` (exactly one of `text`, `contentBase64`; text up to 200 000 characters) | `CvImportResult` | 400 `input_missing`, 413 `input_too_large` |
 
@@ -151,7 +152,8 @@ OnboardingState(LicenseActivated, ConsentGiven, InterviewCompleted, CvAdded, Fac
 LicenseDto(Activated, LicenseId?, Expires?, Credits: CreditsInfo(RemainingGrosze, IncludedGrosze, ChargedGrosze))
 ActivateLicenseRequest(Key)            ConsentDto(AiProcessing, GivenAt?)            SetConsentRequest(AiProcessing)
 
-InterviewQuestionDto(Id, Module, Text, Hint?, Index, Total)
+InterviewOptionDto(Id, Label, Exclusive)
+InterviewQuestionDto(Id, Module, Text, Hint?, Index, Total, Kind: text|number|list|choice|multi, Options?)
 InterviewStateDto(Started, FromScratch, Completed, Next?, Answered, Total, SafetyNotice?)
 StartInterviewRequest(FromScratch)     InterviewAnswerRequest(QuestionId, Text?, Skip)
 CvImportRequest(Name, Text?, ContentBase64?)   CvImportResult(SourceId, ProposedFacts)   SourceDto(Id, Name, AddedAt, Characters)
@@ -160,7 +162,7 @@ FactStatus: proposed | approved | rejected
 FactDto(Id, Kind, Text, Quote, SourceId, SourceName, Status, From?, To?)     EditFactRequest(Text)
 
 EvidenceDto(FactId, Quote)   TrainingDto(Title, Provider?, Source)
-DirectionDto(Id, Title, Fit, Evidence[], Gaps[], DemandNote?, DemandSource?, Trainings[], SupportNote?, SupportSource?, Chosen)
+DirectionDto(Id, Title, Fit, Evidence[], Gaps[], DemandNote?, DemandSource?, Trainings[], SupportNote?, SupportSource?, Chosen, Explanation?)
 
 OfferView: today | all | dismissed
 OfferSummaryDto(Id, Title, Company?, Location?, Salary?, Source, Origin, Score, Status, WarningCount, FirstSeen)
@@ -186,7 +188,7 @@ PortalDto(Id, Name, LegalStatus, Enabled, DisabledByVendor)   SetPortalRequest(E
 SearchLinkDto(PortalId, PortalName, Label, Url)   SearchKitDto(Phrases[], Links[])
 PortalStopDto(PortalId, Reason: captcha|forbidden|rate_limited)   SearchRunDto(PortalsSearched, OffersFound, NewOffers, Stopped[])
 
-ImportResultDto(Items)   WipeChallengeDto(Phrase)   WipeRequest(Confirmation)   ApiError(Code, Detail?)
+ImportResultDto(Items)   ExportRequest(Passphrase)   WipeChallengeDto(Phrase)   WipeRequest(Confirmation)   ApiError(Code, Detail?)
 ```
 
 `DocumentSectionDto.Section` and the codes of warnings, quality issues and stop reasons are codes, not texts: the UI maps them (`docSection.*`, `warning.*`, `quality.*`, `stopReason.*`). Free text that a model or an offer produced (`Why`, `Gaps`, `Description`, `Detail`) arrives in Polish from the module and is shown as text.
@@ -215,6 +217,8 @@ Polish text is allowed only in `wwwroot/i18n/pl.json`, `Resources/*.pl.json` (em
 When `InterviewStateDto.SafetyNotice` is `crisis` the wizard shows the fixed card `safety.crisis.*` instead of the next question. The texts (112, 116 123) are provisional: the profile module owns the crisis protocol and the texts must be reviewed by a psychologist before release. Nothing about the answer is stored or sent.
 
 ## Tests
+
+`tests/Kariera.EndToEnd.Tests` runs the real host (Real mode, in memory) against the real proxy (fake model provider): the whole journey over HTTP with the host token, the privacy check on the captured upstream requests, credits exhaustion, injection, captcha stop, signed portal list, scheduled search.
 
 `tests/Kariera.Host.Tests` (`WebApplicationFactory<Program>` on the stubs, no network):
 

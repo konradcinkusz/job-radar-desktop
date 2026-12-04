@@ -204,6 +204,8 @@ public sealed class JourneyApp : IDisposable
         });
     }
 
+    public IServiceProvider Services => _host.Services;
+
     public HttpClient Api()
     {
         var c = _host.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });

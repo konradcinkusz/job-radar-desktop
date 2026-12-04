@@ -85,8 +85,10 @@ public static class RealServices
         services.AddHttpClient(HttpClientFetcher.ClientName);
         services.AddSingleton<IHttpFetcher, HttpClientFetcher>();
         services.AddSingleton(AtsBoards.From(configuration));
+        services.AddSingleton(ScheduledSearchOptions.From(configuration));
         services.AddSingleton<BrowserSearchRunner>(sp => new BrowserSearchRunner(sp.GetRequiredService<IBrowserDriver>(), sp.GetRequiredService<PortalRegistry>(),
-            sp.GetRequiredService<IReadOnlyList<IPortalAdapter>>(), sp.GetRequiredService<SearchUsage>(), sp.GetRequiredService<IClock>(), sp.GetRequiredService<IDelay>()));
+            sp.GetRequiredService<IReadOnlyList<IPortalAdapter>>(), sp.GetRequiredService<SearchUsage>(), sp.GetRequiredService<IClock>(), sp.GetRequiredService<IDelay>(),
+            scheduledSearchAllowed: _ => Task.FromResult(sp.GetRequiredService<ScheduledSearchOptions>().Enabled)));
         services.AddSingleton<AtsSearchService>(sp => new AtsSearchService(sp.GetRequiredService<IHttpFetcher>(), sp.GetRequiredService<PortalRegistry>(),
             sp.GetRequiredService<IReadOnlyList<IAtsAdapter>>(), sp.GetRequiredService<SearchUsage>(), sp.GetRequiredService<IClock>(), sp.GetRequiredService<IDelay>()));
         services.AddSingleton<PortalConfigRefresher>();
@@ -108,6 +110,10 @@ public static class RealServices
         services.AddSingleton<IApplicationsService, RealApplicationsService>();
         services.AddSingleton<IInterviewPrepService, RealInterviewPrepService>();
         services.AddSingleton<ISearchService, RealSearchService>();
+        services.AddSingleton(sp => new ScheduledSearchService(sp.GetRequiredService<IKarieraStore>(), sp.GetRequiredService<ILicenseService>(), sp.GetRequiredService<ISettingsService>(),
+            sp.GetRequiredService<BrowserSearchRunner>(), sp.GetRequiredService<OfferRepository>(), sp.GetRequiredService<OfferEvaluations>(), sp.GetRequiredService<IClock>(),
+            sp.GetRequiredService<ScheduledSearchOptions>()));
+        services.AddHostedService(sp => sp.GetRequiredService<ScheduledSearchService>());
         services.AddSingleton<IWipeService, RealWipeService>();
         return services;
     }

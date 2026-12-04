@@ -40,6 +40,16 @@ internal sealed class OfferEvaluations(IKarieraStore store, OfferScorer scorer, 
         return stored;
     }
 
+    /// <summary>Scores at most <paramref name="max"/> offers right away, so one search cannot spend the balance; stops quietly when the AI service is unavailable (no credits, no consent, offline).</summary>
+    public async Task ScoreNewAsync(IEnumerable<Offer> fresh, int max, CancellationToken ct)
+    {
+        foreach (var o in fresh.Take(max))
+        {
+            try { await EvaluateAsync(o, ct); }
+            catch (GatewayException) { return; } // the offers stay in the list, unscored
+        }
+    }
+
     public OfferSummaryDto Summary(Offer o, StoredAssessment? a) =>
         new(o.Id, o.Title, o.Company, o.Location, o.Salary, o.Source, o.Origin, a?.Score ?? 0, o.Status, a?.Warnings.Count ?? 0, o.FirstSeen);
 

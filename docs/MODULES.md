@@ -19,7 +19,7 @@ Each session owns the directories listed and works on the branch `claude/kariera
 | `installer` | `installer/`, `scripts/` (new files only), `docs/INSTALLER.md` | Inno Setup script for a per-user single-file `.exe` installer, `publish` script (self-contained single file), WebView2 runtime check, update manifest format and verifier usage (`Kariera.Signing`), uninstall with optional data deletion |
 | `docs` | `docs/` except the files owned above | ADRs 0001–0006 (product, architecture, proxy, privacy, search layers, licensing mock), `docs/MANUAL-TESTS.md` (Windows), privacy/RODO and terms drafts clearly marked for a lawyer, user guide in Polish |
 
-Integration (director only): merging branches into `claude/kariera-app`, `Kariera.Host` composition root wiring the real modules, `Kariera.slnx`, the final PR.
+Integration (director only): merging branches into `claude/kariera-app`, `Kariera.Host` composition root wiring the real modules (`Composition/RealServices.cs`, adapters in `Kariera.Host/Real`), `Kariera.slnx`, `tests/Kariera.EndToEnd.Tests`, the final PR. How to run: [RUNNING.md](RUNNING.md).
 
 ## Shared conventions
 

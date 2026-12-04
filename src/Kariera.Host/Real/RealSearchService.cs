@@ -115,22 +115,13 @@ internal sealed class RealSearchService(PortalRegistry registry, PortalSwitches 
             var upsert = await offers.UpsertAsync(o, ct);
             if (upsert.IsNew) fresh.Add(upsert.Offer);
         }
-        await ScoreAsync(fresh.Take(MaxScoredPerRun), ct);
+        await evaluations.ScoreNewAsync(fresh, MaxScoredPerRun, ct);
 
         var stopped = reports.Select(r => (r.PortalId, Reason: r.StoppedReason switch
         {
             StopReason.Captcha => "captcha", StopReason.Forbidden403 => "forbidden", StopReason.TooManyRequests429 => "rate_limited", _ => null,
         })).Where(x => x.Reason is not null).Select(x => new PortalStopDto(x.PortalId, x.Reason!)).ToList();
         return new SearchRunDto(reports.Count(r => r.Pages > 0), found.Count, fresh.Count, stopped);
-    }
-
-    private async Task ScoreAsync(IEnumerable<Offer> fresh, CancellationToken ct)
-    {
-        foreach (var o in fresh)
-        {
-            try { await evaluations.EvaluateAsync(o, ct); }
-            catch (GatewayException) { return; } // no credits, no consent or no network: the offers stay in the list, unscored
-        }
     }
 
     private async Task<PortalDto> ToDtoAsync(PortalEntry p, CancellationToken ct)

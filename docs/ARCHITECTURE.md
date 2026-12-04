@@ -21,4 +21,5 @@ Windows PC                                                              Fly.io (
 - **Offers**: layer 4 (the user's own offers: paste, link, e-mail alerts) and layer 3 (local browser search through `IBrowserDriver`, every portal switchable, a vendor kill switch in a signed portal configuration). The portal list is configuration, not code.
 - **Licensing is mocked**: the proxy accepts tokens `KARIERA-DEMO-<id>` when `LICENSE_MODE=mock`; the app activates by entering such a key. The `ILicenseValidator` seam is where the real validation (signed licence file, `Kariera.Signing`) will go.
 - **Credits** are counted in grosze of provider cost. The included balance is configured on the proxy.
+- **Modes:** the host runs the real modules (`Kariera:Mode=Real`, default) or in-memory stubs (`Demo`). See [RUNNING.md](RUNNING.md).
 - **Platform:** Windows first. `Kariera.Shell` is the only Windows-only project; everything else is plain `net10.0` and tested on Linux.
