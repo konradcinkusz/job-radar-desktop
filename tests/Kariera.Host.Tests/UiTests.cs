@@ -30,11 +30,16 @@ public partial class UiTests
     }
 
     /// <summary>The values behind each dynamic key family used as <c>td('family', value)</c>. Anything the UI can receive must be listed here and have a text.</summary>
+    private static string Snake(string pascal) => string.Concat(pascal.Select((c, i) => char.IsUpper(c) && i > 0 ? "_" + char.ToLowerInvariant(c) : char.ToLowerInvariant(c).ToString()));
+
     private static Dictionary<string, string[]> Families()
     {
         var errorCodes = RepoFiles.HostCs().SelectMany(f => ApiCode().Matches(File.ReadAllText(f)).Select(m => m.Groups[1].Value))
             .Concat(ErrorConst().Matches(File.ReadAllText(Path.Combine(RepoFiles.Host, "Services", "ApiException.cs"))).Select(m => m.Groups[1].Value))
-            .Append("network").Append("unknown").Distinct().ToArray();
+            .Append("network").Append("unknown")
+            // codes the real services build from a switch or from module message keys, so the literal scan cannot see them
+            .Concat(["ai_unavailable", "upstream_error", "pseudonymization_failed", "import_needs_ocr", "import_empty", "import_unsupported_format", "import_corrupt_file", "import_too_large", "import_failed"])
+            .Distinct().ToArray();
         var contracts = Regex.Match(File.ReadAllText(Path.Combine(RepoFiles.WwwRoot, "js", "views", "settings.js")), @"CONTRACTS = \[([^\]]+)\]").Groups[1].Value.Split(',').Select(x => x.Trim(' ', '\'')).ToArray();
         return new()
         {
@@ -43,10 +48,11 @@ public partial class UiTests
             ["matchState"] = Names<MatchState>(),
             ["offerView"] = Names<OfferView>(),
             ["docKind"] = Names<DocumentKind>(),
-            ["docSection"] = ["experience", "education", "certification", "skill", "language", "availability"],
+            ["docSection"] = ["experience", "education", "certification", "skill", "language", "availability", "summary", "letter"],
             ["legal"] = Names<PortalLegalStatus>(),
-            ["warning"] = DemoStrings("offers", "warnings").Append("injection_attempt").Distinct().ToArray(),
-            ["quality"] = ["bullet_too_long"],
+            ["warning"] = DemoStrings("offers", "warnings").Append("injection_attempt")
+                .Concat(Enum.GetNames<Kariera.Offers.Safety.SuspicionRule>().Select(Snake)).Distinct().ToArray(),
+            ["quality"] = ["bullet_too_long", .. Enum.GetNames<Kariera.Documents.QualityRule>().Select(Snake)],
             ["stopReason"] = ["captcha", "forbidden", "rate_limited"],
             ["contract"] = contracts,
             ["module"] = DemoStrings("interview", "module"),

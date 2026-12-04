@@ -28,16 +28,18 @@ internal sealed class StubSettingsService(DemoData demo, IClock clock) : ISettin
         lock (_gate) return Task.FromResult(_consent = new ConsentDto(aiProcessing, aiProcessing ? clock.UtcNow : null));
     }
 
-    public Task<FileDownload> ExportAsync(CancellationToken ct = default)
+    public Task<FileDownload> ExportAsync(string passphrase, CancellationToken ct = default)
     {
+        if (string.IsNullOrWhiteSpace(passphrase)) throw ApiException.Invalid(ErrorCodes.InputMissing, "passphrase");
         SearchCriteria criteria;
         lock (_gate) criteria = _criteria;
         var json = JsonSerializer.Serialize(new { format = Format, version = 1, stub = true, criteria }, JsonSerializerOptions.Web);
         return Task.FromResult(new FileDownload(HostText.Get("export.fileName"), "application/json", Encoding.UTF8.GetBytes(json)));
     }
 
-    public Task<ImportResultDto> ImportAsync(byte[] content, CancellationToken ct = default)
+    public Task<ImportResultDto> ImportAsync(byte[] content, string passphrase, CancellationToken ct = default)
     {
+        if (string.IsNullOrWhiteSpace(passphrase)) throw ApiException.Invalid(ErrorCodes.InputMissing, "passphrase");
         try
         {
             using var doc = JsonDocument.Parse(content);

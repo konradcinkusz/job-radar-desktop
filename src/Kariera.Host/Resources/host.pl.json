@@ -4,7 +4,7 @@
   "doc.title.coverLetter": "List motywacyjny: {target}",
   "doc.target.general": "wersja ogólna",
   "prep.question": "Opowiedz o swoim doświadczeniu w tym obszarze: {requirement}",
-  "export.fileName": "kariera-dane.json",
+  "export.fileName": "kariera-dane.kariera",
   "offer.import.title": "Oferta wklejona przez użytkownika",
   "offer.import.company": "Nie podano",
   "doc.change.reorder": "Umieść na początku listy to, czego wymaga oferta: {text}",
@@ -13,5 +13,12 @@
   "doc.section.certification": "Uprawnienia i kursy",
   "doc.section.skill": "Umiejętności",
   "doc.section.language": "Języki",
-  "doc.section.availability": "Dyspozycyjność"
+  "doc.section.availability": "Dyspozycyjność",
+  "doc.contact.placeholder": "Imię i nazwisko",
+  "template.classic": "Klasyczny",
+  "template.sidebar": "Z kolumną boczną",
+  "template.compact": "Zwarty",
+  "doc.section.summary": "Podsumowanie",
+  "doc.section.letter": "List",
+  "prep.noFactAnswer": "Brak zatwierdzonego faktu, który to potwierdza."
 }

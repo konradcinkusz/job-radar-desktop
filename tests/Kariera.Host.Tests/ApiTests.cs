@@ -49,10 +49,12 @@ public class ApiTests
         criteria.GetProperty("threshold").GetInt32().ShouldBe(60);
         (await c.Put("/api/settings/criteria", body: new { keywords = new[] { "kasjer" }, excludeKeywords = Array.Empty<string>(), region = (string?)null, city = "Lodz", remoteOk = true, contractTypes = new[] { "uop" }, minMonthlyGross = 4000, threshold = 70 }))
             .GetProperty("city").GetString().ShouldBe("Lodz");
-        var export = await c.Send(HttpMethod.Get, "/api/settings/export");
+        var export = await c.Send(HttpMethod.Post, "/api/settings/export", body: new { passphrase = "correct horse" });
         export.StatusCode.ShouldBe(HttpStatusCode.OK);
         var exported = await export.Content.ReadAsByteArrayAsync();
-        var imported = await c.Send(HttpMethod.Post, "/api/settings/import", content: new ByteArrayContent(exported));
+        var importContent = new ByteArrayContent(exported);
+        importContent.Headers.Add("X-Kariera-Passphrase", "correct%20horse");
+        var imported = await c.Send(HttpMethod.Post, "/api/settings/import", content: importContent);
         (await imported.OkJsonAsync()).GetProperty("items").GetInt32().ShouldBe(1);
 
         // interview and CV
@@ -329,7 +331,10 @@ public class ApiTests
         await Expect(await api.GetAsync("/api/documents/doc-1/download?format=rtf"), HttpStatusCode.BadRequest, "unknown_format");
         await Expect(await api.GetAsync("/api/documents/doc-9"), HttpStatusCode.NotFound, "not_found");
         await Expect(await api.PostAsync("/api/facts/F-404/approve", null), HttpStatusCode.NotFound, "not_found");
-        await Expect(await api.PostAsync("/api/settings/import", new StringContent("not json")), HttpStatusCode.BadRequest, "import_invalid");
+        var notAnExport = new StringContent("not json");
+        notAnExport.Headers.Add("X-Kariera-Passphrase", "pass");
+        await Expect(await api.PostAsync("/api/settings/import", notAnExport), HttpStatusCode.BadRequest, "import_invalid");
+        await Expect(await api.PostAsJsonAsync("/api/settings/export", new { passphrase = "" }), HttpStatusCode.BadRequest, "input_missing");
         await Expect(await api.PutAsJsonAsync("/api/settings/criteria", new { keywords = Array.Empty<string>(), excludeKeywords = Array.Empty<string>(), remoteOk = false, contractTypes = Array.Empty<string>(), threshold = 500 }), HttpStatusCode.BadRequest, "criteria_invalid");
         await Expect(await api.PostAsJsonAsync("/api/interview/answer", new { questionId = "goal", text = "x" }), HttpStatusCode.BadRequest, "interview_not_started");
     }

@@ -77,10 +77,9 @@ async function interview(frame, ctx, again) {
     return;
   }
   const q = state.next;
-  const answer = field({ label: q.text, hint: q.hint, rows: 5 });
-  answer.el.querySelector('label').classList.add('question');
+  const { el: answerEl, read, focus } = questionControl(q);
   const send = async (skip) => {
-    const result = await api.post('/interview/answer', { questionId: q.id, text: skip ? null : answer.input.value, skip });
+    const result = await api.post('/interview/answer', { questionId: q.id, text: skip ? null : read(), skip });
     await ctx.refreshCredits();
     if (result.safetyNotice) { frame(safety(result.safetyNotice, () => again())).querySelector('h1')?.focus(); return; }
     again();
@@ -91,9 +90,31 @@ async function interview(frame, ctx, again) {
     h('p', { class: 'step-count' }, t('wizard.interview.progress', { current: q.index, total: q.total })),
     h('progress', { max: q.total, value: q.index - 1, 'aria-label': t('wizard.interview.progressLabel') }),
     title(td('module', q.module)),
-    answer.el,
+    answerEl,
     h('div', { class: 'actions' }, next, skip)));
-  answer.input.focus();
+  focus();
+}
+
+/** One control per kind of question: a list for a single choice, check boxes for several, a number box or free text. Answers travel as option ids (comma separated) or text. */
+function questionControl(q) {
+  if (q.kind === 'choice' && q.options?.length) {
+    const f = field({ label: q.text, hint: q.hint, options: q.options.map((o) => ({ value: o.id, label: o.label })), value: q.options[0].id });
+    f.el.querySelector('label').classList.add('question');
+    return { el: f.el, read: () => f.input.value, focus: () => f.input.focus() };
+  }
+  if (q.kind === 'multi' && q.options?.length) {
+    const boxes = q.options.map((o) => check({ label: o.label }));
+    const el = h('fieldset', { class: 'field' },
+      h('legend', { class: 'question' }, q.text),
+      q.hint ? h('p', { class: 'hint' }, q.hint) : null,
+      boxes.map((b) => b.el));
+    return { el, read: () => q.options.filter((_, i) => boxes[i].input.checked).map((o) => o.id).join(','), focus: () => boxes[0].input.focus() };
+  }
+  const f = q.kind === 'number'
+    ? field({ label: q.text, hint: q.hint, type: 'number', min: 0 })
+    : field({ label: q.text, hint: q.hint, rows: 5 });
+  f.el.querySelector('label').classList.add('question');
+  return { el: f.el, read: () => f.input.value, focus: () => f.input.focus() };
 }
 
 /** The fixed help card of the crisis protocol: shown instead of the question, nothing about the answer is stored. */

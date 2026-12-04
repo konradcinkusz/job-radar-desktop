@@ -1,6 +1,6 @@
 import { api } from '../api.js';
 import { t, td } from '../i18n.js';
-import { h, clear, btn, field, check, notice, section, title, run, money, fmtDate, readFileText, badge } from '../ui.js';
+import { h, clear, btn, field, check, notice, section, title, run, money, fmtDate, badge } from '../ui.js';
 
 const CONTRACTS = ['uop', 'uz', 'uod', 'b2b'];
 
@@ -73,21 +73,37 @@ function portalsSection(portals) {
 }
 
 function dataSection(ctx) {
-  const file = field({ label: t('data.importLabel'), hint: t('data.importHint'), type: 'file', accept: '.json,application/json' });
   const out = h('div', { 'aria-live': 'polite' });
+  const exportPass = field({ label: t('data.exportPassphraseLabel'), hint: t('data.passphraseHint'), type: 'password' });
+  const exp = btn(t('data.export'), () => {
+    if (!exportPass.input.value.trim()) { clear(out); out.append(notice('error', t('data.passphraseMissing'))); return; }
+    run(exp, async () => {
+      const res = await fetch('/api/settings/export', { method: 'POST', headers: { 'X-Kariera-Request': '1', 'Content-Type': 'application/json' }, body: JSON.stringify({ passphrase: exportPass.input.value }), credentials: 'same-origin' });
+      clear(out);
+      if (!res.ok) { out.append(notice('error', t('data.exportFailed'))); return; }
+      const url = URL.createObjectURL(await res.blob());
+      const a = h('a', { href: url, download: 'kariera-dane.kariera' });
+      document.body.append(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      out.append(notice('ok', t('data.exported')));
+    });
+  }, 'secondary');
+  const file = field({ label: t('data.importLabel'), hint: t('data.importHint'), type: 'file', accept: '.kariera' });
+  const importPass = field({ label: t('data.importPassphraseLabel'), hint: t('data.passphraseHint'), type: 'password' });
   const imp = btn(t('data.import'), () => {
     const f = file.input.files[0];
     if (!f) { clear(out); out.append(notice('error', t('data.pickFile'))); return; }
+    if (!importPass.input.value.trim()) { clear(out); out.append(notice('error', t('data.passphraseMissing'))); return; }
     run(imp, async () => {
-      const text = await readFileText(f);
-      const res = await fetch('/api/settings/import', { method: 'POST', headers: { 'X-Kariera-Request': '1', 'Content-Type': 'application/octet-stream' }, body: text, credentials: 'same-origin' });
+      const res = await fetch('/api/settings/import', { method: 'POST', headers: { 'X-Kariera-Request': '1', 'Content-Type': 'application/octet-stream', 'X-Kariera-Passphrase': encodeURIComponent(importPass.input.value) }, body: f, credentials: 'same-origin' });
       clear(out);
       out.append(res.ok ? notice('ok', t('data.imported')) : notice('error', t('data.importFailed')));
       if (res.ok) await ctx.refreshCredits();
     });
   }, 'secondary');
-  return section(t('data.title'), h('p', { class: 'muted' }, t('data.explain')),
-    h('p', null, h('a', { class: 'btn secondary', href: '/api/settings/export', download: '' }, t('data.export'))), file.el, imp, out);
+  return section(t('data.title'), h('p', { class: 'muted' }, t('data.explain')), exportPass.el, exp, file.el, importPass.el, imp, out);
 }
 
 function wipeSection(phrase) {

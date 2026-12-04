@@ -31,5 +31,6 @@ public static class ServiceCollectionExtensions
         return services;
     }
 
-    internal const string HttpClientName = "Kariera.Gateway";
+    /// <summary>Name of the HttpClient used by the gateway client; a host or test may configure its primary handler by this name.</summary>
+    public const string HttpClientName = "Kariera.Gateway";
 }

@@ -20,9 +20,10 @@ public interface ISettingsService
     Task<SearchCriteria> SaveCriteriaAsync(SearchCriteria criteria, CancellationToken ct = default);
     Task<ConsentDto> GetConsentAsync(CancellationToken ct = default);
     Task<ConsentDto> SetConsentAsync(bool aiProcessing, CancellationToken ct = default);
-    Task<FileDownload> ExportAsync(CancellationToken ct = default);
+    /// <summary>Encrypted copy of all local data; the passphrase is typed by the user and never stored.</summary>
+    Task<FileDownload> ExportAsync(string passphrase, CancellationToken ct = default);
     /// <summary>Imports a file produced by <see cref="ExportAsync"/>; throws <c>import_invalid</c> for anything else.</summary>
-    Task<ImportResultDto> ImportAsync(byte[] content, CancellationToken ct = default);
+    Task<ImportResultDto> ImportAsync(byte[] content, string passphrase, CancellationToken ct = default);
 }
 
 /// <summary>Short interview and CV import.</summary>

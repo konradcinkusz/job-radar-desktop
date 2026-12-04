@@ -19,7 +19,11 @@ public sealed record SetConsentRequest(bool AiProcessing);
 
 // ---- profile: interview and CV import ----------------------------------------------------------------------------
 
-public sealed record InterviewQuestionDto(string Id, string Module, string Text, string? Hint, int Index, int Total);
+/// <summary>One answer option of a choice question; <see cref="Exclusive"/> means it cannot be combined with the others.</summary>
+public sealed record InterviewOptionDto(string Id, string Label, bool Exclusive = false);
+
+/// <summary><see cref="Kind"/> is text, number, list, choice or multi; for choice and multi the answer text carries the option ids (comma separated).</summary>
+public sealed record InterviewQuestionDto(string Id, string Module, string Text, string? Hint, int Index, int Total, string Kind = "text", IReadOnlyList<InterviewOptionDto>? Options = null);
 
 /// <summary><see cref="SafetyNotice"/> is a code (e.g. crisis) when the scope guard stopped the interview and the UI must show the fixed help card; nothing about it is stored.</summary>
 public sealed record InterviewStateDto(bool Started, bool FromScratch, bool Completed, InterviewQuestionDto? Next, int Answered, int Total, string? SafetyNotice = null);
@@ -44,8 +48,8 @@ public sealed record EditFactRequest(string Text);
 public sealed record EvidenceDto(string FactId, string Quote);
 public sealed record TrainingDto(string Title, string? Provider, string Source);
 
-/// <summary>A career direction. Fit is the direction against the profile; every direction cites evidence facts and the source of its demand note.</summary>
-public sealed record DirectionDto(string Id, string Title, int Fit, IReadOnlyList<EvidenceDto> Evidence, IReadOnlyList<string> Gaps, string? DemandNote, string? DemandSource, IReadOnlyList<TrainingDto> Trainings, string? SupportNote, string? SupportSource, bool Chosen);
+/// <summary>A career direction. <see cref="Explanation"/> is the model's wording after a refresh (null before). Fit is the direction against the profile; every direction cites evidence facts and the source of its demand note.</summary>
+public sealed record DirectionDto(string Id, string Title, int Fit, IReadOnlyList<EvidenceDto> Evidence, IReadOnlyList<string> Gaps, string? DemandNote, string? DemandSource, IReadOnlyList<TrainingDto> Trainings, string? SupportNote, string? SupportSource, bool Chosen, string? Explanation = null);
 
 // ---- offers -----------------------------------------------------------------------------------------------------
 
@@ -110,5 +114,6 @@ public sealed record SearchRunDto(int PortalsSearched, int OffersFound, int NewO
 // ---- settings, data, wipe ---------------------------------------------------------------------------------------
 
 public sealed record ImportResultDto(int Items);
+public sealed record ExportRequest(string? Passphrase);
 public sealed record WipeChallengeDto(string Phrase);
 public sealed record WipeRequest(string Confirmation);

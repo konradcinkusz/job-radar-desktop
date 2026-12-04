@@ -22,6 +22,7 @@ function direction(d, ctx) {
   return h('article', { class: 'card direction', 'aria-labelledby': `dir-${d.id}` },
     h('h2', { id: `dir-${d.id}` }, d.title, d.chosen ? [' ', badge('ok', t('paths.chosenBadge'))] : null),
     h('p', null, t('paths.fit', { fit: d.fit }), ' ', scoreBar(d.fit)),
+    d.explanation ? h('p', null, d.explanation) : null,
     h('h3', null, t('paths.evidenceTitle')),
     h('ul', { class: 'plain-list' }, d.evidence.map((e) => h('li', null, quote(e.quote, t('offer.fact', { id: e.factId }))))),
     h('h3', null, t('paths.gapsTitle')),

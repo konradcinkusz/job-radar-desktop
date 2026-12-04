@@ -10,7 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Kariera.Host.Tests;
 
-/// <summary>A host on the stub services with a known token and a fixed clock. A new instance per test: the stubs keep state.</summary>
+/// <summary>A host in Demo mode (the stub services) with a known token and a fixed clock. A new instance per test: the stubs keep state.</summary>
 public sealed class TestHost : WebApplicationFactory<Program>
 {
     public const string Token = "test-token-0123456789abcdef";
@@ -21,6 +21,7 @@ public sealed class TestHost : WebApplicationFactory<Program>
     protected override void ConfigureWebHost(Microsoft.AspNetCore.Hosting.IWebHostBuilder builder)
     {
         builder.UseSetting("Kariera:AccessToken", Token);
+        builder.UseSetting("Kariera:Mode", "Demo");
         builder.ConfigureTestServices(s => s.AddSingleton<IClock>(new FixedClock(Now)));
     }
 
