@@ -1,0 +1,17 @@
+{
+  "wipe.phrase": "USUŃ WSZYSTKO",
+  "doc.title.cv": "CV: {target}",
+  "doc.title.coverLetter": "List motywacyjny: {target}",
+  "doc.target.general": "wersja ogólna",
+  "prep.question": "Opowiedz o swoim doświadczeniu w tym obszarze: {requirement}",
+  "export.fileName": "kariera-dane.json",
+  "offer.import.title": "Oferta wklejona przez użytkownika",
+  "offer.import.company": "Nie podano",
+  "doc.change.reorder": "Umieść na początku listy to, czego wymaga oferta: {text}",
+  "doc.section.experience": "Doświadczenie zawodowe",
+  "doc.section.education": "Wykształcenie",
+  "doc.section.certification": "Uprawnienia i kursy",
+  "doc.section.skill": "Umiejętności",
+  "doc.section.language": "Języki",
+  "doc.section.availability": "Dyspozycyjność"
+}
