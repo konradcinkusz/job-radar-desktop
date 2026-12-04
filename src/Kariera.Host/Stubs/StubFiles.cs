@@ -54,7 +54,7 @@ internal static class StubFiles
     private static string Fold(string s)
     {
         var sb = new StringBuilder();
-        foreach (var ch in s.Replace('ł', 'l').Replace('Ł', 'L').Normalize(NormalizationForm.FormD))
+        foreach (var ch in s.Replace((char)0x142, 'l').Replace((char)0x141, 'L').Normalize(NormalizationForm.FormD))
         {
             if (CharUnicodeInfo.GetUnicodeCategory(ch) == UnicodeCategory.NonSpacingMark) continue;
             sb.Append(ch is >= ' ' and <= '~' ? ch : '?');

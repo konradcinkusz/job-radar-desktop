@@ -4,7 +4,7 @@ using Kariera.Host.Services;
 
 namespace Kariera.Host.Stubs;
 
-/// <summary>A stub that can go back to its fresh state; "Usuń wszystko" resets every stub.</summary>
+/// <summary>A stub that can go back to its fresh state; the wipe action resets every stub.</summary>
 internal interface IStubResettable { void Reset(); }
 
 /// <summary>The stubs' shared credit counter and licence state. Stands in for the gateway client's licence and credits.</summary>
