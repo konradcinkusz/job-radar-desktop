@@ -1,0 +1,24 @@
+{
+  "csv.id": "Identyfikator",
+  "csv.title": "Stanowisko",
+  "csv.company": "Firma",
+  "csv.status": "Status",
+  "csv.appliedOn": "Data zgłoszenia",
+  "csv.interviewOn": "Data rozmowy",
+  "csv.followUpOn": "Przypomnienie o odpowiedzi",
+  "csv.note": "Notatka",
+  "status.planned": "Zapisana",
+  "status.sent": "Wysłana",
+  "status.interview": "Rozmowa",
+  "status.offer": "Oferta",
+  "status.rejected": "Odrzucona",
+  "status.withdrawn": "Wycofana",
+  "prep.gap": "Brak zatwierdzonego faktu, który to potwierdza. Odpowiedz własnymi słowami, opierając się na swoim CV.",
+  "stopwords": [
+    "oraz", "przez", "jest", "jestem", "może", "tego", "tym", "dla", "które", "który",
+    "która", "gdzie", "kiedy", "bardzo", "również", "także", "czy", "się", "nie", "tak",
+    "jak", "przy", "przed", "albo", "ale", "bądź", "lub", "być", "mieć", "mam",
+    "with", "that", "this", "have", "from", "your", "will", "about", "what", "which",
+    "their", "they", "are", "and", "the", "for", "our", "you"
+  ]
+}
