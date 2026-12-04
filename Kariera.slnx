@@ -23,6 +23,7 @@
     <Project Path="tests/Kariera.Profile.Tests/Kariera.Profile.Tests.csproj" />
     <Project Path="tests/Kariera.Proxy.Tests/Kariera.Proxy.Tests.csproj" />
     <Project Path="tests/Kariera.Pseudonymization.Tests/Kariera.Pseudonymization.Tests.csproj" />
+    <Project Path="tests/Kariera.Shell.Tests/Kariera.Shell.Tests.csproj" />
     <Project Path="tests/Kariera.Signing.Tests/Kariera.Signing.Tests.csproj" />
     <Project Path="tests/Kariera.Storage.Tests/Kariera.Storage.Tests.csproj" />
     <Project Path="tests/Kariera.Tracking.Tests/Kariera.Tracking.Tests.csproj" />
