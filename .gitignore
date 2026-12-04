@@ -1,0 +1,11 @@
+bin/
+obj/
+dist/
+*.user
+.vs/
+.idea/
+TestResults/
+*.db
+*.sqlite
+secrets.env
+.env

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure, deterministic library: personal data in, realistic surrogates out, and back. No network, no model. -->
+  <ItemGroup><ProjectReference Include="..\Kariera.Contracts\Kariera.Contracts.csproj" /></ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\FirstNames.pl.json" LogicalName="FirstNames.pl.json" WithCulture="false" />
+    <EmbeddedResource Include="Resources\Surnames.pl.json" LogicalName="Surnames.pl.json" WithCulture="false" />
+  </ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Kariera.Pseudonymization.Tests" /></ItemGroup>
+</Project>

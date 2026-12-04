@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Kariera.Core\Kariera.Core.csproj" />
+    <ProjectReference Include="..\Kariera.Pseudonymization\Kariera.Pseudonymization.csproj" />
+  </ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Kariera.Profile.Tests" /></ItemGroup>
+</Project>

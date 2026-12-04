@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup><ProjectReference Include="..\Kariera.Contracts\Kariera.Contracts.csproj" /></ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Kariera.Proxy.Tests" /></ItemGroup>
+</Project>

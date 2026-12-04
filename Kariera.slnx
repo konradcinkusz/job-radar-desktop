@@ -1,0 +1,30 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Kariera.Contracts/Kariera.Contracts.csproj" />
+    <Project Path="src/Kariera.Core/Kariera.Core.csproj" />
+    <Project Path="src/Kariera.Documents/Kariera.Documents.csproj" />
+    <Project Path="src/Kariera.Gateway.Client/Kariera.Gateway.Client.csproj" />
+    <Project Path="src/Kariera.Host/Kariera.Host.csproj" />
+    <Project Path="src/Kariera.Offers/Kariera.Offers.csproj" />
+    <Project Path="src/Kariera.Profile/Kariera.Profile.csproj" />
+    <Project Path="src/Kariera.Proxy/Kariera.Proxy.csproj" />
+    <Project Path="src/Kariera.Pseudonymization/Kariera.Pseudonymization.csproj" />
+    <Project Path="src/Kariera.Shell/Kariera.Shell.csproj" />
+    <Project Path="src/Kariera.Signing/Kariera.Signing.csproj" />
+    <Project Path="src/Kariera.Storage/Kariera.Storage.csproj" />
+    <Project Path="src/Kariera.Tracking/Kariera.Tracking.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kariera.Core.Tests/Kariera.Core.Tests.csproj" />
+    <Project Path="tests/Kariera.Documents.Tests/Kariera.Documents.Tests.csproj" />
+    <Project Path="tests/Kariera.Gateway.Client.Tests/Kariera.Gateway.Client.Tests.csproj" />
+    <Project Path="tests/Kariera.Host.Tests/Kariera.Host.Tests.csproj" />
+    <Project Path="tests/Kariera.Offers.Tests/Kariera.Offers.Tests.csproj" />
+    <Project Path="tests/Kariera.Profile.Tests/Kariera.Profile.Tests.csproj" />
+    <Project Path="tests/Kariera.Proxy.Tests/Kariera.Proxy.Tests.csproj" />
+    <Project Path="tests/Kariera.Pseudonymization.Tests/Kariera.Pseudonymization.Tests.csproj" />
+    <Project Path="tests/Kariera.Signing.Tests/Kariera.Signing.Tests.csproj" />
+    <Project Path="tests/Kariera.Storage.Tests/Kariera.Storage.Tests.csproj" />
+    <Project Path="tests/Kariera.Tracking.Tests/Kariera.Tracking.Tests.csproj" />
+  </Folder>
+</Solution>
