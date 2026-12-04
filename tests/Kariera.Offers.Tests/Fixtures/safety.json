@@ -1,0 +1,54 @@
+[
+ {
+  "id": "fee",
+  "text": "Praca dla każdego! Wpłać opłatę wstępną 200 zł za szkolenie, zwrot po pierwszym miesiącu. Zaczynasz od zaraz, bez wymagań i bez doświadczenia, stawka godzinowa do ustalenia na miejscu.",
+  "rules": [
+   "UpfrontFee"
+  ]
+ },
+ {
+  "id": "nopay_vague",
+  "text": "Dodatkowy dochód z domu, elastyczny czas pracy. Napisz do nas.",
+  "rules": [
+   "NoPayVagueRole"
+  ]
+ },
+ {
+  "id": "highpay_vague",
+  "text": "Praca dla każdego, bez wymagań. Zarobki do 25 000 zł miesięcznie już od pierwszego miesiąca. Kontakt: rekrutacja@firma.example",
+  "rules": [
+   "PayFarAboveMarket"
+  ]
+ },
+ {
+  "id": "data",
+  "text": "Magazynier w centrum dystrybucji, praca na trzy zmiany, umowa o pracę, wynagrodzenie 5 000 zł brutto. Aby przyspieszyć rekrutację prześlij skan dowodu osobistego i numer konta przed rozmową.",
+  "rules": [
+   "PersonalDataDemand"
+  ]
+ },
+ {
+  "id": "messenger",
+  "text": "Pracownik biura, obsługa zamówień i dokumentów, wynagrodzenie 4 500 zł brutto, praca hybrydowa. Kontakt wyłącznie przez WhatsApp.",
+  "rules": [
+   "MessengerOnlyContact"
+  ]
+ },
+ {
+  "id": "messenger_with_email",
+  "text": "Pracownik biura, obsługa zamówień i dokumentów, wynagrodzenie 4 500 zł brutto, praca hybrydowa. Kontakt przez WhatsApp lub e-mail: biuro@firma.example",
+  "rules": []
+ },
+ {
+  "id": "mlm",
+  "text": "Doradca finansowy, wynagrodzenie 4 000 zł brutto plus prowizje. Zbuduj własną sieć, pasywny dochód z inwestycji w kryptowaluty i rekrutowanie znajomych do zespołu doradców.",
+  "rules": [
+   "InvestmentOrMlm"
+  ]
+ },
+ {
+  "id": "clean_cv_mail",
+  "text": "Spawacz MIG/MAG w zakładzie produkcyjnym w Gdańsku, praca na dwie zmiany, umowa o pracę, wynagrodzenie 7 000 zł brutto. Wyślij CV na adres rekrutacja@metalbud.example lub zadzwoń do działu kadr.",
+  "rules": []
+ }
+]

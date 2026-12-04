@@ -1,0 +1,361 @@
+[
+ {
+  "name": "welder",
+  "offer": "Spawacz MIG/MAG\nFirma: Metalbud Przykład Sp. z o.o.\nLokalizacja: Gdańsk\nWynagrodzenie: 6 500 - 8 000 zł brutto\n\nWymagania:\n- Uprawnienia spawalnicze MIG/MAG\n- Min. 2 lata doświadczenia na stanowisku spawacza\n- Prawo jazdy kat. B\n- Umiejętność czytania rysunku technicznego\n\nOferujemy umowę o pracę.",
+  "requirements": [
+   {
+    "text": "Uprawnienia spawalnicze MIG/MAG",
+    "category": "certification",
+    "quote": "Uprawnienia spawalnicze MIG/MAG"
+   },
+   {
+    "text": "min. 2 lata doświadczenia jako spawacz",
+    "category": "experience",
+    "quote": "Min. 2 lata doświadczenia na stanowisku spawacza"
+   },
+   {
+    "text": "prawo jazdy kat. B",
+    "category": "certification",
+    "quote": "Prawo jazdy kat. B"
+   },
+   {
+    "text": "czytanie rysunku technicznego",
+    "category": "skill",
+    "quote": "Umiejętność czytania rysunku technicznego"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "kind": "Certification",
+    "text": "Uprawnienia spawalnicze MIG/MAG (certyfikat)",
+    "quote": "certyfikat spawacza MIG/MAG",
+    "sourceId": "cv1",
+    "approved": true
+   },
+   {
+    "id": "f2",
+    "kind": "Experience",
+    "text": "Spawacz w Stal-Mont, MIG/MAG",
+    "quote": "Spawacz, Stal-Mont, 03.2019-06.2022",
+    "sourceId": "cv1",
+    "approved": true,
+    "from": "2019-03-01",
+    "to": "2022-06-30"
+   },
+   {
+    "id": "f3",
+    "kind": "Certification",
+    "text": "Prawo jazdy kategorii B",
+    "quote": "Prawo jazdy kat. B",
+    "sourceId": "cv1",
+    "approved": true
+   },
+   {
+    "id": "f4",
+    "kind": "Skill",
+    "text": "Obsługa spawarki inwertorowej",
+    "quote": "Obsługa spawarki inwertorowej",
+    "sourceId": "cv1",
+    "approved": true
+   },
+   {
+    "id": "f5",
+    "kind": "Skill",
+    "text": "Czytanie rysunku technicznego",
+    "quote": "rysunek techniczny",
+    "sourceId": "cv1",
+    "approved": false
+   }
+  ],
+  "expected": {
+   "score": 75,
+   "states": [
+    "Met",
+    "Met",
+    "Met",
+    "Missing"
+   ],
+   "evidence": [
+    "f1",
+    "f2",
+    "f3",
+    null
+   ]
+  }
+ },
+ {
+  "name": "driver",
+  "offer": "Kierowca C+E – trasy krajowe\nFirma: Trans-Przykład\nLokalizacja: Poznań\n\nWymagamy:\n- Prawo jazdy kat. C+E\n- Karta kierowcy i świadectwo kwalifikacji zawodowej\n- Min. 5 lat doświadczenia jako kierowca zawodowy\n\nOferujemy 9 000 zł netto.",
+  "requirements": [
+   {
+    "text": "prawo jazdy kat. C+E",
+    "category": "certification",
+    "quote": "Prawo jazdy kat. C+E"
+   },
+   {
+    "text": "karta kierowcy",
+    "category": "certification",
+    "quote": "Karta kierowcy"
+   },
+   {
+    "text": "min. 5 lat doświadczenia jako kierowca zawodowy",
+    "category": "experience",
+    "quote": "Min. 5 lat doświadczenia jako kierowca zawodowy"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "kind": "Certification",
+    "text": "Prawo jazdy kategorii B",
+    "quote": "Prawo jazdy kat. B",
+    "sourceId": "cv1",
+    "approved": true
+   },
+   {
+    "id": "f2",
+    "kind": "Certification",
+    "text": "Karta kierowcy",
+    "quote": "Karta kierowcy",
+    "sourceId": "cv1",
+    "approved": true
+   },
+   {
+    "id": "f3",
+    "kind": "Experience",
+    "text": "Kierowca kuriera",
+    "quote": "Kierowca kuriera, 02.2021-02.2023",
+    "sourceId": "cv1",
+    "approved": true,
+    "from": "2021-02-01",
+    "to": "2023-02-01"
+   }
+  ],
+  "expected": {
+   "score": 33,
+   "states": [
+    "Missing",
+    "Met",
+    "Missing"
+   ],
+   "evidence": [
+    null,
+    "f2",
+    null
+   ]
+  }
+ },
+ {
+  "name": "nurse",
+  "offer": "Pielęgniarka / Pielęgniarz – oddział internistyczny\nFirma: Szpital Przykładowy\nLokalizacja: Kraków\n\nWymagania:\n• Prawo wykonywania zawodu pielęgniarki\n• Znajomość języka angielskiego na poziomie B1\n• Gotowość do pracy w systemie zmianowym\n\nWynagrodzenie: 7 200 zł brutto.",
+  "requirements": [
+   {
+    "text": "prawo wykonywania zawodu pielęgniarki",
+    "category": "certification",
+    "quote": "Prawo wykonywania zawodu pielęgniarki"
+   },
+   {
+    "text": "język angielski B1",
+    "category": "language",
+    "quote": "Znajomość języka angielskiego na poziomie B1"
+   },
+   {
+    "text": "gotowość do pracy w systemie zmianowym",
+    "category": "availability",
+    "quote": "Gotowość do pracy w systemie zmianowym"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "kind": "Certification",
+    "text": "Prawo wykonywania zawodu pielęgniarki",
+    "quote": "Prawo wykonywania zawodu pielęgniarki",
+    "sourceId": "cv1",
+    "approved": true
+   },
+   {
+    "id": "f2",
+    "kind": "Language",
+    "text": "Język angielski B2",
+    "quote": "angielski B2",
+    "sourceId": "cv1",
+    "approved": true
+   }
+  ],
+  "expected": {
+   "score": 67,
+   "states": [
+    "Met",
+    "Met",
+    "Unknown"
+   ],
+   "evidence": [
+    "f1",
+    "f2",
+    null
+   ]
+  }
+ },
+ {
+  "name": "cook",
+  "offer": "Kucharz – restauracja hotelowa\nFirma: Hotel Przykład\nLokalizacja: Zakopane\n\nWymagamy:\n- Książeczka sanepidowska\n- Doświadczenie w kuchni polskiej i śródziemnomorskiej\n- Znajomość zasad HACCP\n\nOferta: stawka 28 zł/h.",
+  "requirements": [
+   {
+    "text": "książeczka sanepidowska",
+    "category": "certification",
+    "quote": "Książeczka sanepidowska"
+   },
+   {
+    "text": "doświadczenie w kuchni polskiej i śródziemnomorskiej",
+    "category": "experience",
+    "quote": "Doświadczenie w kuchni polskiej i śródziemnomorskiej"
+   },
+   {
+    "text": "znajomość zasad HACCP",
+    "category": "skill",
+    "quote": "Znajomość zasad HACCP"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "kind": "Certification",
+    "text": "Książeczka sanepidowska ważna do 2027",
+    "quote": "Książeczka sanepidowska",
+    "sourceId": "cv1",
+    "approved": true
+   },
+   {
+    "id": "f2",
+    "kind": "Experience",
+    "text": "Kucharz w restauracji, kuchnia polska",
+    "quote": "Kucharz, kuchnia polska",
+    "sourceId": "cv1",
+    "approved": true,
+    "from": "2018-05-01"
+   },
+   {
+    "id": "f3",
+    "kind": "Skill",
+    "text": "Szkolenie HACCP",
+    "quote": "Szkolenie HACCP",
+    "sourceId": "cv1",
+    "approved": true
+   }
+  ],
+  "expected": {
+   "score": 100,
+   "states": [
+    "Met",
+    "Met",
+    "Met"
+   ],
+   "evidence": [
+    "f1",
+    "f2",
+    "f3"
+   ]
+  }
+ },
+ {
+  "name": "warehouse",
+  "offer": "Magazynier – operator wózka widłowego\nFirma: LogiPrzykład\nLokalizacja: Łódź\n\nWymagania:\n- Uprawnienia UDT na wózki widłowe\n- Umiejętność obsługi skanera i systemu WMS\n- Doświadczenie 1 rok w pracy magazynowej",
+  "requirements": [
+   {
+    "text": "uprawnienia UDT na wózki widłowe",
+    "category": "certification",
+    "quote": "Uprawnienia UDT na wózki widłowe"
+   },
+   {
+    "text": "obsługa skanera i systemu WMS",
+    "category": "skill",
+    "quote": "Umiejętność obsługi skanera i systemu WMS"
+   },
+   {
+    "text": "doświadczenie 1 rok w pracy magazynowej",
+    "category": "experience",
+    "quote": "Doświadczenie 1 rok w pracy magazynowej"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "kind": "Certification",
+    "text": "Uprawnienia UDT na wózki jezdniowe (widłowe)",
+    "quote": "UDT wózki widłowe",
+    "sourceId": "cv1",
+    "approved": true
+   },
+   {
+    "id": "f2",
+    "kind": "Experience",
+    "text": "Pracownik magazynu",
+    "quote": "Pracownik magazynu, 01.2023-08.2023",
+    "sourceId": "cv1",
+    "approved": true,
+    "from": "2023-01-01",
+    "to": "2023-08-31"
+   }
+  ],
+  "expected": {
+   "score": 33,
+   "states": [
+    "Met",
+    "Missing",
+    "Missing"
+   ],
+   "evidence": [
+    "f1",
+    null,
+    "f2"
+   ]
+  }
+ },
+ {
+  "name": "hairdresser",
+  "offer": "Fryzjer/Fryzjerka damsko-męski\nFirma: Salon Przykład\nLokalizacja: Wrocław\n\nWymagania:\n- Dyplom czeladnika lub mistrza w zawodzie fryzjer\n- Umiejętność koloryzacji i strzyżenia",
+  "requirements": [
+   {
+    "text": "dyplom czeladnika lub mistrza w zawodzie fryzjer",
+    "category": "education",
+    "quote": "Dyplom czeladnika lub mistrza w zawodzie fryzjer"
+   },
+   {
+    "text": "umiejętność koloryzacji i strzyżenia",
+    "category": "skill",
+    "quote": "Umiejętność koloryzacji i strzyżenia"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "kind": "Education",
+    "text": "Dyplom czeladnika w zawodzie fryzjer",
+    "quote": "Dyplom czeladnika, fryzjer",
+    "sourceId": "cv1",
+    "approved": true
+   },
+   {
+    "id": "f2",
+    "kind": "Skill",
+    "text": "Strzyżenie damskie i męskie, koloryzacja",
+    "quote": "strzyżenie, koloryzacja",
+    "sourceId": "cv1",
+    "approved": true
+   }
+  ],
+  "expected": {
+   "score": 100,
+   "states": [
+    "Met",
+    "Met"
+   ],
+   "evidence": [
+    "f1",
+    "f2"
+   ]
+  }
+ }
+]
