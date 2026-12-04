@@ -1,5 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <!-- Shared framework only (no new package): supplies IServiceCollection and IHttpClientFactory for AddKarieraGateway. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="..\Kariera.Core\Kariera.Core.csproj" />
     <ProjectReference Include="..\Kariera.Pseudonymization\Kariera.Pseudonymization.csproj" />
   </ItemGroup>
