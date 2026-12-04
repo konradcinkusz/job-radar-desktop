@@ -24,6 +24,12 @@ internal sealed class OfferResources
     public IReadOnlySet<string> GenericTokens { get; private set; } = new HashSet<string>();
     public IReadOnlyDictionary<string, string> Aliases { get; private set; } = new Dictionary<string, string>();
     public IReadOnlyList<string> CompanySuffixes { get; private set; } = [];
+    public IReadOnlyList<string> TitleLabels { get; private set; } = [];
+    public IReadOnlyList<string> CompanyLabels { get; private set; } = [];
+    public IReadOnlyList<string> LocationLabels { get; private set; } = [];
+    public IReadOnlyList<string> SalaryLabels { get; private set; } = [];
+    public IReadOnlyList<string> RemoteMarkers { get; private set; } = [];
+    public IReadOnlyList<string> NoiseTokens { get; private set; } = [];
     public IReadOnlySet<string> YearUnits { get; private set; } = new HashSet<string>();
     public IReadOnlyList<string> ValidThroughMarkers { get; private set; } = [];
     public IReadOnlyList<string> Currencies { get; private set; } = [];
@@ -59,6 +65,13 @@ internal sealed class OfferResources
         r.GenericTokens = Strings(root, "genericTokens").Select(TextNormalizer.Fold).ToHashSet();
         r.Aliases = root.GetProperty("aliases").EnumerateObject().ToDictionary(p => TextNormalizer.Fold(p.Name), p => TextNormalizer.Fold(p.Value.GetString()!));
         r.CompanySuffixes = Strings(root, "companySuffixes").Select(TextNormalizer.Fold).ToList();
+        var imp = root.GetProperty("import");
+        r.TitleLabels = Strings(imp, "titleLabels").Select(TextNormalizer.Fold).ToList();
+        r.CompanyLabels = Strings(imp, "companyLabels").Select(TextNormalizer.Fold).ToList();
+        r.LocationLabels = Strings(imp, "locationLabels").Select(TextNormalizer.Fold).ToList();
+        r.SalaryLabels = Strings(imp, "salaryLabels").Select(TextNormalizer.Fold).ToList();
+        r.RemoteMarkers = Strings(imp, "remoteMarkers").Select(TextNormalizer.Fold).ToList();
+        r.NoiseTokens = Strings(imp, "noiseTokens").Select(TextNormalizer.Fold).ToList();
         r.YearUnits = Strings(root, "yearUnits").Select(TextNormalizer.Fold).ToHashSet();
         r.ValidThroughMarkers = Strings(root, "validThroughMarkers").Select(TextNormalizer.Fold).ToList();
         var salary = root.GetProperty("salary");

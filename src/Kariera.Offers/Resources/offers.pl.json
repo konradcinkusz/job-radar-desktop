@@ -293,8 +293,8 @@
     "gapYearsUnknown": "Wymagane co najmniej {0} lat, ale fakty nie mają dat, których kod mógłby zsumować.",
     "rankFresh": "Świeżość: {0} dni od publikacji.",
     "rankMatch": "Dopasowanie wymagań: {0}%.",
-    "rankCriteria": "Zgodność z kryteriami: {0}%.",
-    "rankCriteriaKeyword": "słowa kluczowe: {0}",
+    "rankCriteria": "Zgodność z kryteriami: {0}% ({1}).",
+    "rankCriteriaKeyword": "słowa kluczowe ({0})",
     "rankCriteriaLocation": "lokalizacja",
     "rankCriteriaRemote": "praca zdalna",
     "rankCriteriaContract": "forma umowy",
@@ -302,7 +302,10 @@
     "rankSalaryBelow": "Wynagrodzenie poniżej Twojego minimum ({0} zł).",
     "rankExcluded": "Oferta zawiera wykluczone słowo: {0}.",
     "rankBelowThreshold": "Dopasowanie {0}% jest poniżej progu {1}%.",
-    "rankSuspicious": "Oferta ma ostrzeżenia ({0}), więc jest niżej na liście."
+    "rankSuspicious": "Oferta ma ostrzeżenia ({0}), więc jest niżej na liście.",
+    "rankCriteriaNone": "brak kryteriów do porównania, wartość neutralna",
+    "rankScore": "Pozycja na liście: {0} (dopasowanie, świeżość i kryteria; wagi stałe).",
+    "rankCriteriaNoneMet": "żadne z kryteriów nie jest spełnione"
   },
   "companySuffixes": [
     "sp z o o",
@@ -316,5 +319,63 @@
     "ltd",
     "llc",
     "inc"
-  ]
+  ],
+  "import": {
+    "titleLabels": [
+      "stanowisko",
+      "position",
+      "job title",
+      "title",
+      "tytul"
+    ],
+    "companyLabels": [
+      "firma",
+      "pracodawca",
+      "company",
+      "employer"
+    ],
+    "locationLabels": [
+      "lokalizacja",
+      "miejsce pracy",
+      "location",
+      "place of work"
+    ],
+    "salaryLabels": [
+      "wynagrodzenie",
+      "zarobki",
+      "stawka",
+      "salary",
+      "pay"
+    ],
+    "noiseTokens": [
+      "unsubscribe",
+      "wypisz",
+      "privacy",
+      "polityka prywatnosci",
+      "preferences",
+      "preferencje",
+      "settings",
+      "ustawienia",
+      "optout",
+      "opt-out",
+      "regulamin",
+      "terms",
+      "manage alert",
+      "zarzadzaj",
+      "view in browser",
+      "zobacz w przegladarce",
+      "facebook.com",
+      "linkedin.com/company",
+      "twitter.com",
+      "instagram.com",
+      "mailto:"
+    ],
+    "remoteMarkers": [
+      "zdaln",
+      "remote",
+      "praca z domu",
+      "home office",
+      "hybryd"
+    ]
+  }
 }
