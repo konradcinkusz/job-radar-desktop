@@ -1,0 +1,46 @@
+# Paths are relative to this file. No secret values here: see flyio/SECRETS.md.
+app = "kariera-proxy-prod"
+primary_region = "fra"
+
+[build]
+  dockerfile = "../src/Kariera.Proxy/Dockerfile"
+  context = ".."
+
+[env]
+  ASPNETCORE_ENVIRONMENT = "Production"
+  ASPNETCORE_URLS = "http://+:8080"
+  LICENSE_MODE = "mock"
+  DB_PATH = "/data/kariera.db"
+  MODEL_CHEAP = "claude-haiku-5-5"
+  MODEL_STRONG = "claude-sonnet-5-5"
+  INCLUDED_GROSZE = "2200"
+  USD_PLN = "4.0"
+  PRICES = "claude-haiku-5-5:1:5,claude-sonnet-5-5:3:15"
+  RATE_LIMIT_PER_MINUTE = "20"
+
+[[mounts]]
+  source = "kariera_proxy_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0   # mock stage; use 1 in production
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 20
+    hard_limit = 40
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
