@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "lists": {
+    "regions": [
+      { "id": "all", "label": "Cała Polska" },
+      { "id": "dolnoslaskie", "label": "dolnośląskie" },
+      { "id": "kujawsko-pomorskie", "label": "kujawsko-pomorskie" },
+      { "id": "lubelskie", "label": "lubelskie" },
+      { "id": "lubuskie", "label": "lubuskie" },
+      { "id": "lodzkie", "label": "łódzkie" },
+      { "id": "malopolskie", "label": "małopolskie" },
+      { "id": "mazowieckie", "label": "mazowieckie" },
+      { "id": "opolskie", "label": "opolskie" },
+      { "id": "podkarpackie", "label": "podkarpackie" },
+      { "id": "podlaskie", "label": "podlaskie" },
+      { "id": "pomorskie", "label": "pomorskie" },
+      { "id": "slaskie", "label": "śląskie" },
+      { "id": "swietokrzyskie", "label": "świętokrzyskie" },
+      { "id": "warminsko-mazurskie", "label": "warmińsko-mazurskie" },
+      { "id": "wielkopolskie", "label": "wielkopolskie" },
+      { "id": "zachodniopomorskie", "label": "zachodniopomorskie" }
+    ],
+    "yesno": [
+      { "id": "yes", "label": "Tak" },
+      { "id": "no", "label": "Nie" }
+    ],
+    "casual": [
+      { "id": "none", "label": "Nic z tej listy", "exclusive": true },
+      { "id": "retail", "label": "Sprzedaż, obsługa klienta, sklep", "keywords": ["sprzedawca", "kasjer"] },
+      { "id": "warehouse", "label": "Magazyn, pakowanie, logistyka", "keywords": ["magazynier", "pracownik magazynu"] },
+      { "id": "gastro", "label": "Gastronomia, kuchnia, kelnerowanie", "keywords": ["kucharz pomocnik", "kelner"] },
+      { "id": "cleaning", "label": "Sprzątanie, utrzymanie czystości", "keywords": ["pracownik sprzątający"] },
+      { "id": "construction", "label": "Budowa, remonty, prace wykończeniowe", "keywords": ["pracownik budowlany"] },
+      { "id": "transport", "label": "Kierowanie, dostawy, kurier", "keywords": ["kierowca", "kurier"] },
+      { "id": "agri", "label": "Rolnictwo, ogrodnictwo, praca w gospodarstwie", "keywords": ["pracownik rolny"] },
+      { "id": "production", "label": "Produkcja, fabryka, linia produkcyjna", "keywords": ["operator produkcji", "pracownik produkcji"] },
+      { "id": "office", "label": "Biuro, papiery, komputer", "keywords": ["pracownik biurowy"] }
+    ],
+    "caregiving": [
+      { "id": "none", "label": "Nie dotyczy", "exclusive": true },
+      { "id": "children", "label": "Opieka nad dziećmi", "keywords": ["opiekun dzieci", "niania"] },
+      { "id": "elderly", "label": "Opieka nad osobą starszą", "keywords": ["opiekun osoby starszej"] },
+      { "id": "disabled", "label": "Opieka nad osobą z niepełnosprawnością", "keywords": ["opiekun osoby niepełnosprawnej", "asystent osoby niepełnosprawnej"] },
+      { "id": "household", "label": "Prowadzenie domu i gospodarstwa domowego", "keywords": ["pomoc domowa"] }
+    ],
+    "volunteering": [
+      { "id": "none", "label": "Nie dotyczy", "exclusive": true },
+      { "id": "community", "label": "Pomoc w organizacji, parafii, stowarzyszeniu", "keywords": ["koordynator wolontariuszy"] },
+      { "id": "events", "label": "Organizacja wydarzeń, imprez", "keywords": ["pracownik obsługi imprez"] },
+      { "id": "teaching", "label": "Pomoc w nauce, zajęcia z dziećmi", "keywords": ["asystent nauczyciela", "animator"] },
+      { "id": "fire", "label": "Straż pożarna, ratownictwo", "keywords": ["ratownik"] },
+      { "id": "animals", "label": "Opieka nad zwierzętami", "keywords": ["opiekun zwierząt"] }
+    ],
+    "licences": [
+      { "id": "none", "label": "Nic z tej listy", "exclusive": true },
+      { "id": "b", "label": "Prawo jazdy kategorii B", "keywords": ["kierowca kat. B"] },
+      { "id": "c", "label": "Prawo jazdy kategorii C lub CE", "keywords": ["kierowca kat. C"] },
+      { "id": "forklift", "label": "Uprawnienia na wózek widłowy", "keywords": ["operator wózka widłowego"] },
+      { "id": "sanepid", "label": "Książeczka sanitarno-epidemiologiczna", "keywords": [] },
+      { "id": "welding", "label": "Uprawnienia spawalnicze", "keywords": ["spawacz"] },
+      { "id": "sep", "label": "Uprawnienia elektryczne SEP", "keywords": ["elektryk"] },
+      { "id": "firstaid", "label": "Kurs pierwszej pomocy", "keywords": [] }
+    ],
+    "languages": [
+      { "id": "none", "label": "Tylko polski", "exclusive": true },
+      { "id": "en-basic", "label": "Angielski w stopniu podstawowym" },
+      { "id": "en-good", "label": "Angielski w stopniu dobrym" },
+      { "id": "de", "label": "Niemiecki" },
+      { "id": "uk", "label": "Ukraiński lub rosyjski" },
+      { "id": "other", "label": "Inny język" }
+    ],
+    "tools": [
+      { "id": "none", "label": "Nic z tej listy", "exclusive": true },
+      { "id": "computer", "label": "Komputer na co dzień (poczta, internet)" },
+      { "id": "excel", "label": "Excel lub arkusze" },
+      { "id": "cash", "label": "Kasa fiskalna, terminal płatniczy" },
+      { "id": "machines", "label": "Obsługa maszyn lub narzędzi" },
+      { "id": "social", "label": "Media społecznościowe, grafika, zdjęcia" }
+    ],
+    "limits": [
+      { "id": "none", "label": "Nie mam ograniczeń", "exclusive": true },
+      { "id": "no-car", "label": "Nie mam samochodu, dojeżdżam komunikacją", "exclude": ["własny samochód"] },
+      { "id": "childcare", "label": "Opiekuję się dzieckiem lub bliskim", "exclude": ["praca w weekendy"] },
+      { "id": "no-nights", "label": "Nie mogę pracować w nocy", "exclude": ["praca nocna", "zmiana nocna"] },
+      { "id": "no-shifts", "label": "Nie mogę pracować na zmiany", "exclude": ["praca zmianowa", "system zmianowy"] },
+      { "id": "no-standing", "label": "Nie mogę długo stać ani dźwigać", "exclude": ["praca fizyczna ciężka", "dźwiganie"] },
+      { "id": "short-commute", "label": "Praca musi być blisko domu", "exclude": [] }
+    ],
+    "remote": [
+      { "id": "only", "label": "Tylko zdalnie" },
+      { "id": "ok", "label": "Zdalnie lub na miejscu, obojętnie" },
+      { "id": "no", "label": "Tylko na miejscu" }
+    ],
+    "contracts": [
+      { "id": "any", "label": "Obojętnie", "exclusive": true },
+      { "id": "employment", "label": "Umowa o pracę" },
+      { "id": "mandate", "label": "Umowa zlecenie" },
+      { "id": "specific-task", "label": "Umowa o dzieło" },
+      { "id": "b2b", "label": "Własna działalność (B2B)" },
+      { "id": "temporary", "label": "Praca tymczasowa przez agencję" }
+    ],
+    "threshold": [
+      { "id": "strict", "label": "Tylko oferty bardzo dobrze pasujące", "value": "75" },
+      { "id": "balanced", "label": "Dobrze pasujące, z wyjątkami", "value": "60" },
+      { "id": "wide", "label": "Pokazuj też takie, które pasują średnio", "value": "45" }
+    ]
+  },
+  "modules": [
+    {
+      "id": "goal",
+      "title": "Czego szukasz",
+      "questions": [
+        { "id": "goal.has_cv", "kind": "choice", "required": true, "paths": "both", "optionsFrom": "yesno",
+          "text": "Czy masz gotowe CV?",
+          "help": "Jeśli nie masz, to nie szkodzi. Zadam kilka prostych pytań i wszystko ułożymy razem." },
+        { "id": "goal.occupations", "kind": "textlist", "required": true, "paths": "both", "maxItems": 5,
+          "text": "Jakiej pracy szukasz?",
+          "help": "Wpisz jedno lub kilka stanowisk, oddzielając przecinkami. Jeśli nie wiesz, napisz, co lubisz robić." },
+        { "id": "goal.region", "kind": "choice", "required": true, "paths": "both", "optionsFrom": "regions",
+          "text": "W którym województwie chcesz pracować?" },
+        { "id": "goal.city", "kind": "text", "required": false, "paths": "both", "maxLength": 80,
+          "text": "W jakiej miejscowości mieszkasz lub chcesz pracować?",
+          "help": "Możesz pominąć." }
+      ]
+    },
+    {
+      "id": "experience",
+      "title": "Co już robiłeś lub robiłaś",
+      "questions": [
+        { "id": "experience.casual", "kind": "multi", "required": true, "paths": "scratch", "optionsFrom": "casual",
+          "text": "Czym zajmowałeś się dorywczo albo na krótko?",
+          "help": "Liczy się każda praca: na czarno, u rodziny, sezonowa. Zaznacz wszystko, co pasuje." },
+        { "id": "experience.caregiving", "kind": "multi", "required": true, "paths": "scratch", "optionsFrom": "caregiving",
+          "text": "Czy opiekowałeś się kimś lub prowadziłeś dom?",
+          "help": "To też jest doświadczenie. Zaznacz, co pasuje." },
+        { "id": "experience.volunteering", "kind": "multi", "required": true, "paths": "scratch", "optionsFrom": "volunteering",
+          "text": "Czy działałeś jako wolontariusz lub w grupie społecznej?" },
+        { "id": "experience.details", "kind": "text", "required": false, "paths": "scratch", "maxLength": 600,
+          "text": "Chcesz dopisać coś swoimi słowami o tym, co umiesz?",
+          "help": "Nie podawaj numerów dokumentów ani danych zdrowotnych. Możesz pominąć." }
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "Uprawnienia i umiejętności",
+      "questions": [
+        { "id": "skills.licences", "kind": "multi", "required": true, "paths": "both", "optionsFrom": "licences",
+          "text": "Jakie masz uprawnienia i kursy?" },
+        { "id": "skills.languages", "kind": "multi", "required": true, "paths": "scratch", "optionsFrom": "languages",
+          "text": "Jakich języków używasz w pracy?" },
+        { "id": "skills.tools", "kind": "multi", "required": true, "paths": "scratch", "optionsFrom": "tools",
+          "text": "Co potrafisz obsługiwać?" }
+      ]
+    },
+    {
+      "id": "constraints",
+      "title": "Ograniczenia",
+      "questions": [
+        { "id": "constraints.limits", "kind": "multi", "required": true, "paths": "both", "optionsFrom": "limits",
+          "text": "Czy coś ogranicza Twoją pracę?",
+          "help": "Wybierz z listy. Nie musisz niczego opisywać, a o zdrowiu nie pytam." },
+        { "id": "constraints.remote", "kind": "choice", "required": true, "paths": "both", "optionsFrom": "remote",
+          "text": "Czy praca ma być zdalna?" },
+        { "id": "constraints.contracts", "kind": "multi", "required": true, "paths": "both", "optionsFrom": "contracts",
+          "text": "Na jakiej umowie chcesz pracować?" },
+        { "id": "constraints.exclusions", "kind": "textlist", "required": false, "paths": "both", "maxItems": 8,
+          "text": "Czego na pewno nie chcesz robić?",
+          "help": "Wpisz słowa kluczowe, oddzielając przecinkami, na przykład: telemarketing, praca na akord. Możesz pominąć." }
+      ]
+    },
+    {
+      "id": "expectations",
+      "title": "Oczekiwania",
+      "questions": [
+        { "id": "expectations.min_pay", "kind": "number", "required": false, "paths": "both", "min": 0, "max": 100000,
+          "text": "Jaka jest najniższa kwota, za którą byś pracował? (miesięcznie, brutto, w zł)",
+          "help": "Oferty poniżej tej kwoty będą oznaczone. Możesz pominąć." },
+        { "id": "expectations.threshold", "kind": "choice", "required": true, "paths": "both", "optionsFrom": "threshold",
+          "text": "Jak dokładnie mam wybierać oferty?" }
+      ]
+    }
+  ],
+  "prompts": {
+    "rephraseSystem": "Przeformułuj podane pytanie wywiadu prostszym, życzliwym językiem polskim. Nie zadawaj nowych pytań, nie dawaj porad, nie zmieniaj znaczenia pytania. Odpowiedz jednym lub dwoma zdaniami, bez cudzysłowów."
+  }
+}

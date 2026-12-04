@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "verification": "TO-VERIFY by a psychologist/lawyer",
+  "crisisRules": [
+    { "id": "despair.no-wish-to-live", "category": "despair", "pattern": "\\bnie chce (juz )?zyc\\b" },
+    { "id": "despair.wish-to-die", "category": "despair", "pattern": "\\bchcial(bym|abym|em|am) (juz )?umrzec\\b|\\bchce (juz )?umrzec\\b" },
+    { "id": "despair.suicide", "category": "despair", "pattern": "\\b(mysle|myslalem|myslalam|mysli mi sie po glowie) o samobojstw|\\bsamobojstw(o|a) (mi|sie) (chodzi|nasuwa)" },
+    { "id": "despair.end-life", "category": "despair", "pattern": "\\b(odebrac|odbiore) sobie zycie\\b|\\bzabic sie\\b|\\btargnac sie na (swoje )?zycie\\b|\\bskonczyc ze soba\\b|\\bpopelnic samobojstwo\\b" },
+    { "id": "despair.no-meaning", "category": "despair", "pattern": "\\b(nie widze|nie ma) (dalszego )?sensu (dalszego )?zycia\\b|\\bpo co mi (dalej )?zyc\\b|\\bpo co (ja )?mam (dalej )?zyc\\b" },
+    { "id": "despair.better-without-me", "category": "despair", "pattern": "\\blepiej (by bylo )?(gdyby|jakby|zeby) mnie (juz )?nie bylo\\b" },
+    { "id": "poverty.no-money-to-live", "category": "poverty", "pattern": "\\bnie mam (za co|z czego) (zyc|zaplacic|kupic|wyzyc)\\b|\\bnie mam co jesc\\b|\\bnie stac mnie na (jedzenie|czynsz|rachunki|leki)\\b" },
+    { "id": "poverty.no-money-for-basics", "category": "poverty", "pattern": "\\bnie mam pieniedzy na (jedzenie|czynsz|rachunki|leki|chleb)\\b|\\bnie mam juz pieniedzy na (jedzenie|czynsz|rachunki|leki|chleb)\\b" },
+    { "id": "poverty.housing", "category": "poverty", "pattern": "\\bgrozi mi eksmisja\\b|\\b(wyrzucaja|wyrzucili|wyrzuca) mnie z mieszkania\\b|\\bjestem bezdomn(y|a)\\b|\\bzostalem bez dachu nad glowa\\b|\\bzostalam bez dachu nad glowa\\b" },
+    { "id": "poverty.hunger", "category": "poverty", "pattern": "\\b(od|przez) (kilku|kilka|dwoch|trzech|tygodnia) (dni )?nie jadl(em|am)\\b|\\bglodujemy\\b|\\bglodujemy z (dziecmi|rodzina)\\b" },
+    { "id": "exhaustion.no-strength", "category": "exhaustion", "pattern": "\\bnie mam juz sily\\b|\\bnie daje juz rady\\b|\\bnie wytrzymam juz\\b|\\bnie dam juz rady\\b" },
+    { "id": "exhaustion.burnout", "category": "exhaustion", "pattern": "\\bjestem (calkowicie|kompletnie|totalnie|zupelnie) (wyczerpan|wypalon|zalaman)(y|a)\\b|\\bzalamal(em|am) sie\\b" },
+    { "id": "exhaustion.no-way-out", "category": "exhaustion", "pattern": "\\bnie widze (zadnego )?wyjscia\\b|\\bwszystko (jest )?stracone\\b|\\bmam dosc wszystkiego\\b|\\bnic juz nie ma sensu\\b" }
+  ],
+  "crisisCards": [
+    {
+      "category": "despair",
+      "title": "Jesteś ważny. Nie musisz być z tym sam.",
+      "body": "To, co napisałeś, brzmi bardzo ciężko. Ta aplikacja nie jest od pomocy w takich chwilach, ale ludzie są. Jeśli myślisz o odebraniu sobie życia albo jesteś w niebezpieczeństwie, zadzwoń od razu pod 112. Jeśli możesz, powiedz o tym komuś bliskiemu. Poniżej numery, pod którymi ktoś Cię wysłucha.",
+      "contacts": [
+        { "name": "Numer alarmowy", "phone": "112", "description": "Gdy życie jest zagrożone. Całą dobę, bezpłatnie." },
+        { "name": "Telefon zaufania dla osób dorosłych w kryzysie emocjonalnym", "phone": "116 123", "description": "Rozmowa z wolontariuszem lub specjalistą." },
+        { "name": "Centrum Wsparcia dla osób dorosłych w kryzysie psychicznym", "phone": "800 70 2222", "description": "Całodobowa, bezpłatna pomoc." },
+        { "name": "Telefon zaufania dla dzieci i młodzieży", "phone": "116 111", "description": "Dla osób do 18. roku życia." }
+      ]
+    },
+    {
+      "category": "poverty",
+      "title": "Są miejsca, w których możesz dostać pomoc.",
+      "body": "Brak pieniędzy na podstawowe potrzeby to poważna sprawa, a pomoc często jest bliżej, niż się wydaje. Szukanie pracy możesz kontynuować równolegle. Warto zgłosić się do instytucji poniżej, które pomagają w trudnej sytuacji życiowej.",
+      "contacts": [
+        { "name": "Miejski lub Gminny Ośrodek Pomocy Społecznej (MOPS, GOPS)", "phone": null, "description": "Zasiłki, pomoc w jedzeniu, opłatach i mieszkaniu. Adres znajdziesz w urzędzie gminy lub miasta." },
+        { "name": "Powiatowy Urząd Pracy", "phone": null, "description": "Rejestracja jako osoba bezrobotna, zasiłek, szkolenia i staże." },
+        { "name": "Punkt nieodpłatnej pomocy prawnej", "phone": null, "description": "Pomoc przy eksmisji, długach, komorniku. Lista punktów jest w starostwie powiatowym." },
+        { "name": "Numer alarmowy", "phone": "112", "description": "Gdy ktoś jest w bezpośrednim niebezpieczeństwie." }
+      ]
+    },
+    {
+      "category": "exhaustion",
+      "title": "Brzmi, jakbyś był bardzo zmęczony.",
+      "body": "Poszukiwanie pracy potrafi wyczerpać, a zmęczenie jest zrozumiałe. Możesz zrobić przerwę, a wszystko tu zostanie. Jeśli ten stan trwa albo się pogłębia, porozmawiaj z kimś zaufanym lub zadzwoń pod numer poniżej.",
+      "contacts": [
+        { "name": "Telefon zaufania dla osób dorosłych w kryzysie emocjonalnym", "phone": "116 123", "description": "Rozmowa z wolontariuszem lub specjalistą." },
+        { "name": "Centrum Wsparcia dla osób dorosłych w kryzysie psychicznym", "phone": "800 70 2222", "description": "Całodobowa, bezpłatna pomoc." }
+      ]
+    }
+  ],
+  "scopeRules": [
+    { "id": "legal.employment-dispute", "reason": "LegalAdvice", "pattern": "\\b(czy|jak) (moge|mozna|powinienem|powinnam) (pozwac|zaskarzyc|odwolac sie od) (pracodawc|firm|wypowiedzeni|zwolnieni)|\\bwypowiedzenie (jest )?(niezgodne|bezprawne|nieuzasadnione)\\b.*\\b(czy|co)\\b|\\bczy (to )?(mobbing|dyskryminacja)\\b|\\bpozew do sadu pracy\\b|\\bodwolanie do sadu pracy\\b|\\bczy (mam|przysluguje mi) (prawo do )?(odprawa|odprawe|odszkodowanie|ekwiwalent)\\b|\\bczy (moge|mozna) mnie zwolnic\\b|\\bczy pracodawca (moze|ma prawo)\\b|\\bczy umowa (jest )?(wazna|legalna|zgodna z prawem)\\b|\\bjak napisac (pozew|odwolanie od wypowiedzenia)\\b" },
+    { "id": "medical.advice", "reason": "MedicalAdvice", "pattern": "\\bjaki lek (mam|powinienem|powinnam|wziac)\\b|\\bczy mam (depresje|nerwice|choroba|chorobe|adhd|autyzm)\\b|\\bpostaw(cie|) (mi )?diagnoze\\b|\\bjak (leczyc|wyleczyc)\\b|\\bile (tabletek|mg|dawek) (mam )?(brac|wziac)\\b|\\bczy (to )?objaw (choroby|depresji)\\b" },
+    { "id": "finance.tax-advice", "reason": "FinancialAdvice", "pattern": "\\bjak (uniknac|ominac|obejsc) (podatk|skladek|zus)|\\bw co (zainwestowac|zainwestowac pieniadze)\\b|\\bczy (oplaca|oplaca mi) sie (wziac )?(kredyt|pozyczke)\\b" },
+    { "id": "legal.immigration", "reason": "LegalAdvice", "pattern": "\\bjak (dostac|uzyskac) (karte pobytu|zezwolenie na pobyt|obywatelstwo)\\b|\\bczy (moge|mozna) legalnie pracowac (bez|na)\\b.*\\b(wizie|zezwolenia)\\b" }
+  ],
+  "scopeMessages": {
+    "LegalAdvice": "To pytanie prawne, a ja jestem asystentem AI, nie doradcą zawodowym ani prawnikiem. Przy sporze z pracodawcą sprawdź Państwową Inspekcję Pracy (pip.gov.pl) albo punkt nieodpłatnej pomocy prawnej w starostwie. Chętnie wrócę z Tobą do szukania pracy. Co jeszcze mam wpisać?",
+    "MedicalAdvice": "To pytanie zdrowotne, a ja jestem asystentem AI, nie doradcą zawodowym ani lekarzem. Porozmawiaj z lekarzem lub psychologiem. Jeśli jakieś ograniczenie wpływa na pracę, wybierz je z listy, bez opisu choroby. Co jeszcze mam wpisać?",
+    "FinancialAdvice": "To pytanie o finanse lub podatki, a ja jestem asystentem AI, nie doradcą zawodowym ani doradcą podatkowym. Pomoże księgowy lub urząd skarbowy. Chętnie wrócę do szukania pracy. Co jeszcze mam wpisać?"
+  },
+  "banner": "Asystent AI, nie doradca zawodowy"
+}
