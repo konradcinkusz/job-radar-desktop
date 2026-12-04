@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kariera.invalid/schemas/update-manifest.schema.json",
+  "title": "Kariera update manifest",
+  "description": "Describes one released installer. The manifest is signed with minisign; the app verifies the signature with Kariera.Signing before it trusts any field. See docs/INSTALLER.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "version", "url", "sha256", "size", "notes", "minimumVersion", "publishedAt", "signature"],
+  "properties": {
+    "schemaVersion": {
+      "description": "Format version of this manifest. Only 1 is defined.",
+      "const": 1
+    },
+    "version": {
+      "description": "Version of the released app, in MAJOR.MINOR.PATCH form. Compared by code, never as text.",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "url": {
+      "description": "HTTPS address of the installer exe. Only https is accepted.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "sha256": {
+      "description": "SHA-256 of the installer file, lowercase hex. The app compares it with the downloaded file before it runs anything.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "size": {
+      "description": "Size of the installer file in bytes. Checked before the hash.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "notes": {
+      "description": "Short release notes shown to the user. Plain text. Polish and English may be given as separate lines.",
+      "type": "string",
+      "maxLength": 4000
+    },
+    "minimumVersion": {
+      "description": "Oldest installed version that may update directly to this release. Older installs must install an intermediate release first.",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "publishedAt": {
+      "description": "UTC time of publication, ISO 8601 (for example 2026-12-04T10:00:00Z).",
+      "type": "string",
+      "format": "date-time"
+    },
+    "signature": {
+      "description": "Where the detached minisign signature of this manifest file is stored.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "file"],
+      "properties": {
+        "format": {
+          "const": "minisign"
+        },
+        "file": {
+          "description": "Name of the .minisig file, next to the manifest, relative, with no path separators.",
+          "type": "string",
+          "pattern": "^[^/\\\\]+\\.minisig$"
+        }
+      }
+    }
+  }
+}
