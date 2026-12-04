@@ -51,7 +51,7 @@ internal static class PolandFilter
         {
             if (string.IsNullOrWhiteSpace(raw)) continue;
             var folded = Fold(raw);
-            foreach (var token in Regex.Split(folded, @"[,;/|()\-–]+").Select(t => t.Trim()))
+            foreach (var token in Regex.Split(folded, @"[,;/|()\-\u2013]+").Select(t => t.Trim()))
                 if (Data.Value.Codes.Contains(token)) return true;
             foreach (var marker in Data.Value.Markers)
                 if (Regex.IsMatch(folded, @"(?<![a-z])" + Regex.Escape(marker) + @"(?![a-z])")) return true;
@@ -65,7 +65,7 @@ internal static class PolandFilter
         foreach (var ch in s.ToLowerInvariant().Normalize(NormalizationForm.FormD))
         {
             if (char.GetUnicodeCategory(ch) == UnicodeCategory.NonSpacingMark) continue;
-            sb.Append(ch == 'ł' ? 'l' : ch);
+            sb.Append(ch == '\u0142' ? 'l' : ch);
         }
         return sb.ToString().Trim();
     }

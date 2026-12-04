@@ -97,7 +97,7 @@ public static class SearchKit
         var sb = new StringBuilder();
         foreach (var ch in s.Normalize(NormalizationForm.FormD).Where(c => char.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.NonSpacingMark))
         {
-            var c = ch switch { 'ł' => 'l', 'Ł' => 'L', _ => ch };
+            var c = ch switch { '\u0142' => 'l', '\u0141' => 'L', _ => ch };
             sb.Append(char.IsLetterOrDigit(c) ? char.ToLowerInvariant(c) : '-');
         }
         return Regex.Replace(sb.ToString(), "-+", "-").Trim('-');
