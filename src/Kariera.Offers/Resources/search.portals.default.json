@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "issuedAt": "2026-12-01T00:00:00Z",
+  "portals": [
+    { "id": "pracuj", "displayName": "Pracuj.pl", "enabledByDefault": true, "status": "browser-local", "termsNoticeKey": "terms.generic",
+      "searchUrlTemplate": "https://www.pracuj.pl/praca/{queryPath};kw[/{cityPath};wp]",
+      "supportsExclusions": false, "rateLimits": { "maxPagesPerRun": 3, "maxOffersPerRun": 60, "maxPagesPerDay": 10, "minDelayMs": 6000, "jitterMs": 4000 } },
+    { "id": "olx", "displayName": "OLX Praca", "enabledByDefault": true, "status": "browser-local", "termsNoticeKey": "terms.generic",
+      "searchUrlTemplate": "https://www.olx.pl/praca/[{cityPath}/]q-{queryPath}/",
+      "supportsExclusions": false, "rateLimits": { "maxPagesPerRun": 3, "maxOffersPerRun": 60, "maxPagesPerDay": 10, "minDelayMs": 6000, "jitterMs": 4000 } },
+    { "id": "indeed", "displayName": "Indeed Polska", "enabledByDefault": true, "status": "browser-local", "termsNoticeKey": "terms.generic",
+      "searchUrlTemplate": "https://pl.indeed.com/jobs?q={query}[&l={city}]",
+      "supportsExclusions": true, "rateLimits": { "maxPagesPerRun": 2, "maxOffersPerRun": 40, "maxPagesPerDay": 6, "minDelayMs": 8000, "jitterMs": 5000 } },
+    { "id": "nofluffjobs", "displayName": "No Fluff Jobs", "enabledByDefault": true, "status": "browser-local", "termsNoticeKey": "terms.generic",
+      "searchUrlTemplate": "https://nofluffjobs.com/pl/praca-it?criteria=keyword%3D{queryPath}[%20city%3D{cityPath}]",
+      "supportsExclusions": false, "rateLimits": { "maxPagesPerRun": 2, "maxOffersPerRun": 40, "maxPagesPerDay": 6, "minDelayMs": 6000, "jitterMs": 4000 } },
+    { "id": "justjoin", "displayName": "Just Join IT", "enabledByDefault": true, "status": "browser-local", "termsNoticeKey": "terms.generic",
+      "searchUrlTemplate": "https://justjoin.it/job-offers/[{cityPath}][?keyword={query}]",
+      "supportsExclusions": false, "rateLimits": { "maxPagesPerRun": 2, "maxOffersPerRun": 40, "maxPagesPerDay": 6, "minDelayMs": 6000, "jitterMs": 4000 } },
+    { "id": "gowork", "displayName": "GoWork.pl", "enabledByDefault": true, "status": "browser-local", "termsNoticeKey": "terms.generic",
+      "searchUrlTemplate": "https://www.gowork.pl/praca?q={query}[&l={city}]",
+      "supportsExclusions": false, "rateLimits": { "maxPagesPerRun": 2, "maxOffersPerRun": 40, "maxPagesPerDay": 6, "minDelayMs": 6000, "jitterMs": 4000 } },
+    { "id": "cbop", "displayName": "Centralna Baza Ofert Pracy (praca.gov.pl)", "enabledByDefault": true, "status": "official", "termsNoticeKey": "terms.cbop",
+      "searchUrlTemplate": "https://oferty.praca.gov.pl/portal/index.cbop#/listaOfert",
+      "supportsExclusions": false, "rateLimits": { "maxPagesPerRun": 0, "maxOffersPerRun": 0, "maxPagesPerDay": 0, "minDelayMs": 0, "jitterMs": 0 } },
+    { "id": "greenhouse", "displayName": "Greenhouse job boards", "enabledByDefault": true, "status": "official", "termsNoticeKey": "terms.ats",
+      "searchUrlTemplate": "", "supportsExclusions": false, "rateLimits": { "maxPagesPerRun": 20, "maxOffersPerRun": 500, "maxPagesPerDay": 60, "minDelayMs": 1000, "jitterMs": 500 } },
+    { "id": "ashby", "displayName": "Ashby job boards", "enabledByDefault": true, "status": "official", "termsNoticeKey": "terms.ats",
+      "searchUrlTemplate": "", "supportsExclusions": false, "rateLimits": { "maxPagesPerRun": 20, "maxOffersPerRun": 500, "maxPagesPerDay": 60, "minDelayMs": 1000, "jitterMs": 500 } },
+    { "id": "lever", "displayName": "Lever job boards", "enabledByDefault": true, "status": "official", "termsNoticeKey": "terms.ats",
+      "searchUrlTemplate": "", "supportsExclusions": false, "rateLimits": { "maxPagesPerRun": 20, "maxOffersPerRun": 500, "maxPagesPerDay": 60, "minDelayMs": 1000, "jitterMs": 500 } }
+  ]
+}
