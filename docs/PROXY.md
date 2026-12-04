@@ -51,12 +51,13 @@ Cost of a call = `(input_tokens x inUsd + output_tokens x outUsd) / 1e6 x USD_PL
 
 ## Deploy
 
+Config: `flyio/kariera-proxy.fly.toml` (build context is the repository root). Secrets: `flyio/SECRETS.md`. `/health` does not call the provider.
+
 ```
-cd src/Kariera.Proxy
-fly launch --no-deploy --copy-config --dockerfile Dockerfile   # first time; build context is the repo root
-fly volumes create kariera_data --region fra --size 1
-fly secrets set ANTHROPIC_API_KEY=...
-fly deploy --config src/Kariera.Proxy/fly.toml --dockerfile src/Kariera.Proxy/Dockerfile .   # from the repository root
+fly apps create kariera-proxy-prod
+fly volumes create kariera_proxy_data --region fra --size 1 -a kariera-proxy-prod
+fly secrets set ANTHROPIC_API_KEY=... -a kariera-proxy-prod
+fly deploy -c flyio/kariera-proxy.fly.toml --ha=false
 ```
 
-The SQLite volume is bound to one machine; keep a single machine (credits live in that file).
+A volume pins one machine and credits live in that SQLite file, so keep a single machine (`--ha=false`). `min_machines_running` is 0 for the mock stage; set it to 1 in production.
