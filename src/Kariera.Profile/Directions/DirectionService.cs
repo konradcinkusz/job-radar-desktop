@@ -93,7 +93,7 @@ public sealed class DirectionService(IOccupationCatalog catalog, IGatewayClient?
         return new DirectionDetail(direction,
             m.EvidencedSkills.Select(e => new EvidencedSkill(e.Name, e.FactIds)).ToList(),
             training, support,
-            m.Occupation.Related.Select(r => titles[r]).ToList(),
+            m.Occupation.Related.Where(titles.ContainsKey).Select(r => titles[r]).ToList(),
             explanation, gapText, TextOrigin.Code, TextOrigin.Code);
     }
 
