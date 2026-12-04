@@ -17,6 +17,7 @@ internal sealed class ShellApplication : ApplicationContext
     private readonly ShellText _text;
     private readonly ShellPaths _paths;
     private readonly IKarieraHostLauncher _launcher;
+    private readonly Kariera.Host.Composition.PlatformServices _platform;
     private readonly NotifyIcon _tray = new();
     private readonly Icon _icon = TrayIconFactory.Create();
     private ShellSettings _settings;
@@ -26,12 +27,13 @@ internal sealed class ShellApplication : ApplicationContext
     private WebView2BrowserDriver? _browser;
     private bool _quitting;
 
-    /// <summary>Available to the host composition root once it can accept them (see report).</summary>
+    /// <summary>The same engines, also handed to the host through <see cref="Kariera.Host.Composition.PlatformServices"/>.</summary>
     public static IPdfRenderer? PdfRenderer { get; private set; }
     public static IBrowserDriver? BrowserDriver { get; private set; }
 
-    public ShellApplication(ShellText text, ShellPaths paths, IKarieraHostLauncher launcher)
+    public ShellApplication(ShellText text, ShellPaths paths, IKarieraHostLauncher launcher, Kariera.Host.Composition.PlatformServices platform)
     {
+        _platform = platform;
         _text = text;
         _paths = paths;
         _launcher = launcher;
@@ -57,6 +59,8 @@ internal sealed class ShellApplication : ApplicationContext
             _browser = new WebView2BrowserDriver(_paths.SearchUserData, ui);
             PdfRenderer = _pdf;
             BrowserDriver = _browser;
+            _platform.Pdf = _pdf; // the host reads these on every call: PDF export and local portal search now use WebView2
+            _platform.Browser = _browser;
 
             Directory.CreateDirectory(_paths.WebView2UserData);
             _form = new MainForm(_host.BaseUri, token, _paths.WebView2UserData, _text, _icon, () => _settings.CloseToTray, () => _ = QuitAsync());
@@ -109,6 +113,8 @@ internal sealed class ShellApplication : ApplicationContext
         _form?.CloseForReal();
         PdfRenderer = null;
         BrowserDriver = null;
+        _platform.Pdf = null;
+        _platform.Browser = null;
         _pdf?.Dispose();
         _browser?.Dispose();
         if (_host is not null)

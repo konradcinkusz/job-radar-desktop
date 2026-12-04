@@ -1,0 +1,6 @@
+Magazynier
+Firma: Magazyny Przykładowe
+Lokalizacja: Zgierz
+
+Wymagamy:
+- obsługa wózka widłowego

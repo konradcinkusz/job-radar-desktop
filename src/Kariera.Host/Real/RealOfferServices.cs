@@ -82,8 +82,17 @@ internal sealed class RealOffersService(OfferRepository repository, OfferImporte
         var parsed = string.IsNullOrWhiteSpace(request.Url) ? importer.FromPastedText(request.Text) : importer.FromLinkText(request.Url, request.Text);
         var upsert = await repository.UpsertAsync(parsed, ct);
         var existing = upsert.IsNew ? null : await evaluations.GetAsync(upsert.Offer.Id, ct);
-        var assessment = existing ?? await evaluations.EvaluateAsync(upsert.Offer, ct); // a pasted offer that is already known is not charged twice
-        return evaluations.Detail(upsert.Offer, assessment);
+        try
+        {
+            var assessment = existing ?? await evaluations.EvaluateAsync(upsert.Offer, ct); // a pasted offer that is already known is not charged twice
+            return evaluations.Detail(upsert.Offer, assessment);
+        }
+        catch when (upsert.IsNew)
+        {
+            // The request fails as a whole (no credits, no network, ...): the offer is not left behind half done, the user can paste it again.
+            await store.DeleteAsync(OfferRepository.Collection, upsert.Offer.Id, CancellationToken.None);
+            throw;
+        }
     }
 
     public async Task<OfferSummaryDto> DismissAsync(string id, CancellationToken ct = default)

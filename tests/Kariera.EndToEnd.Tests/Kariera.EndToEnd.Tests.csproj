@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The whole product on Linux, over HTTP: the real proxy (fake Anthropic upstream) and the real host (Real mode) talking to each other in memory. No network. -->
+  <PropertyGroup><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="DocumentFormat.OpenXml" />
+    <PackageReference Include="NSec.Cryptography" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Kariera.Host\Kariera.Host.csproj" />
+    <!-- Both web projects define a global Program class; the proxy is reached through the extern alias ProxyApp. -->
+    <ProjectReference Include="..\..\src\Kariera.Proxy\Kariera.Proxy.csproj" Aliases="ProxyApp" />
+  </ItemGroup>
+  <ItemGroup><Using Include="Xunit" /><Using Include="Shouldly" /></ItemGroup>
+  <ItemGroup><None Include="Fixtures\**\*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+</Project>

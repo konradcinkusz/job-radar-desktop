@@ -29,7 +29,8 @@ internal static class Program
         }
 
         using var activate = new EventWaitHandle(false, EventResetMode.AutoReset, SingleInstanceNames.ActivateEvent);
-        var app = new ShellApplication(text, paths, new EntryPointHostLauncher(System.Reflection.Assembly.Load("Kariera.Host")));
+        var platform = new Kariera.Host.Composition.PlatformServices();
+        var app = new ShellApplication(text, paths, new InProcessHostLauncher(platform, Path.Combine(paths.Root, "data")), platform);
         var waiter = new Thread(() =>
         {
             while (activate.WaitOne()) app.BeginInvokeActivate();
