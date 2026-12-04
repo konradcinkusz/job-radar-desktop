@@ -36,7 +36,7 @@ internal static class SafetyResources
         {
             if (CharUnicodeInfo.GetUnicodeCategory(ch) == UnicodeCategory.NonSpacingMark) continue;
             var c = char.ToLowerInvariant(ch);
-            if (c == 'ł') c = 'l';
+            if (c == '\u0142') c = 'l';
             if (char.IsLetterOrDigit(c)) { sb.Append(c); lastSpace = false; }
             else if (!lastSpace) { sb.Append(' '); lastSpace = true; }
         }
@@ -53,7 +53,7 @@ internal static class SafetyResources
         foreach (var ch in p.Normalize(NormalizationForm.FormD))
         {
             if (CharUnicodeInfo.GetUnicodeCategory(ch) == UnicodeCategory.NonSpacingMark) continue;
-            sb.Append(ch == 'ł' ? 'l' : ch == 'Ł' ? 'L' : ch);
+            sb.Append(ch == '\u0142' ? 'l' : ch == '\u0141' ? 'L' : ch);
         }
         return sb.ToString();
     }

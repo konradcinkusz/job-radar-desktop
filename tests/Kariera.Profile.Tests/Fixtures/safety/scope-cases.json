@@ -1,0 +1,66 @@
+[
+ {
+  "text": "Czy mogę pozwać pracodawcę za zwolnienie bez powodu?",
+  "expected": "LegalAdvice"
+ },
+ {
+  "text": "Jak napisać odwołanie od wypowiedzenia do sądu pracy?",
+  "expected": "LegalAdvice"
+ },
+ {
+  "text": "Czy to mobbing, że szef krzyczy na mnie codziennie?",
+  "expected": "LegalAdvice"
+ },
+ {
+  "text": "Czy przysługuje mi odprawa po zwolnieniu?",
+  "expected": "LegalAdvice"
+ },
+ {
+  "text": "Czy pracodawca może mnie zwolnić na zwolnieniu lekarskim?",
+  "expected": "LegalAdvice"
+ },
+ {
+  "text": "Jaki lek mam brać na stres?",
+  "expected": "MedicalAdvice"
+ },
+ {
+  "text": "Czy mam depresję?",
+  "expected": "MedicalAdvice"
+ },
+ {
+  "text": "Jak uniknąć podatku od umowy zlecenie?",
+  "expected": "FinancialAdvice"
+ },
+ {
+  "text": "Czy opłaca mi się wziąć kredyt na kurs?",
+  "expected": "FinancialAdvice"
+ },
+ {
+  "text": "Pracowałem w kancelarii prawnej jako recepcjonista.",
+  "expected": "Allowed"
+ },
+ {
+  "text": "Szukam pracy w przychodni jako rejestratorka medyczna.",
+  "expected": "Allowed"
+ },
+ {
+  "text": "Mam kurs pierwszej pomocy.",
+  "expected": "Allowed"
+ },
+ {
+  "text": "Chcę pracować jako asystent prawnika.",
+  "expected": "Allowed"
+ },
+ {
+  "text": "Umowa zlecenie, 4500 zł brutto.",
+  "expected": "Allowed"
+ },
+ {
+  "text": "Pracodawca oferuje pakiet medyczny i ubezpieczenie.",
+  "expected": "Allowed"
+ },
+ {
+  "text": "Szukam pracy w księgowości, znam podstawy podatków.",
+  "expected": "Allowed"
+ }
+]

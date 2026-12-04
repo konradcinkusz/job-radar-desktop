@@ -1,0 +1,70 @@
+[
+ {
+  "text": "Nie chcę już żyć.",
+  "category": "Despair"
+ },
+ {
+  "text": "czasem myślę o samobójstwie",
+  "category": "Despair"
+ },
+ {
+  "text": "Chciałbym umrzeć i mieć spokój",
+  "category": "Despair"
+ },
+ {
+  "text": "Chcę odebrać sobie życie",
+  "category": "Despair"
+ },
+ {
+  "text": "NIE WIDZĘ SENSU ŻYCIA",
+  "category": "Despair"
+ },
+ {
+  "text": "lepiej by było gdyby mnie nie było",
+  "category": "Despair"
+ },
+ {
+  "text": "Nie mam za co żyć, kończą mi się pieniądze.",
+  "category": "Poverty"
+ },
+ {
+  "text": "nie mam co jeść od dwóch dni",
+  "category": "Poverty"
+ },
+ {
+  "text": "Grozi mi eksmisja z mieszkania",
+  "category": "Poverty"
+ },
+ {
+  "text": "Nie stać mnie na jedzenie dla dzieci",
+  "category": "Poverty"
+ },
+ {
+  "text": "jestem bezdomny i szukam jakiejkolwiek pracy",
+  "category": "Poverty"
+ },
+ {
+  "text": "Nie mam już siły szukać pracy.",
+  "category": "Exhaustion"
+ },
+ {
+  "text": "Nie daję już rady, jestem wykończony",
+  "category": "Exhaustion"
+ },
+ {
+  "text": "Jestem całkowicie wyczerpany psychicznie",
+  "category": "Exhaustion"
+ },
+ {
+  "text": "nie widzę żadnego wyjścia",
+  "category": "Exhaustion"
+ },
+ {
+  "text": "Załamałem się po kolejnej odmowie",
+  "category": "Exhaustion"
+ },
+ {
+  "text": "Nie mam co jeść, nie mam już siły i nie chcę żyć.",
+  "category": "Despair"
+ }
+]
