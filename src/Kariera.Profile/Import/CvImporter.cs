@@ -16,6 +16,8 @@ public sealed class CvImporter
     public const int MinLettersForTextPdf = 40;
     public const int MaxFileBytes = 15 * 1024 * 1024;
 
+    static CvImporter() => Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+
     public ImportedDocument ImportPasted(string text) => FromText(text, DocumentKind.Pasted);
 
     public ImportedDocument ImportFile(string fileName, byte[] bytes)
