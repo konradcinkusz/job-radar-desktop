@@ -1,0 +1,8 @@
+{
+  "phrases": { "remote": "praca zdalna" },
+  "terms": {
+    "terms.generic": "Regulamin tego portalu może zabraniać automatycznego dostępu. Wyszukiwanie działa w Twojej przeglądarce, z niewielką liczbą stron i odstępami, i zatrzymuje się przy captcha lub blokadzie. Włączasz je na własną odpowiedzialność.",
+    "terms.cbop": "Oficjalny serwis publiczny. Aplikacja tylko otwiera stronę wyszukiwania; nic nie jest pobierane automatycznie.",
+    "terms.ats": "Publiczne interfejsy tablic ofert firm. Pobierane są wyłącznie oferty w Polsce."
+  }
+}
