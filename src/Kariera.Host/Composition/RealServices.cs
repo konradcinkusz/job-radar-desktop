@@ -103,6 +103,8 @@ public static class RealServices
         services.AddSingleton<ILicenseService, RealLicenseService>();
         services.AddSingleton<ISettingsService, RealSettingsService>();
         services.AddSingleton<IProfileService, RealProfileService>();
+        services.AddSingleton<ContactStore>();
+        services.AddSingleton<IContactService, RealContactService>();
         services.AddSingleton<IFactsService, RealFactsService>();
         services.AddSingleton<IDirectionsService, RealDirectionsService>();
         services.AddSingleton<IOffersService, RealOffersService>();

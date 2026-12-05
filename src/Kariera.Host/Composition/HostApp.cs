@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Kariera.Core.Abstractions;
+using Kariera.Host.Diagnostics;
 using Kariera.Host.Endpoints;
 using Kariera.Host.Security;
 using Kariera.Host.Services;
@@ -26,15 +27,19 @@ public static class HostApp
         // Resolved lazily so a test or the shell can supply the token through configuration.
         builder.Services.AddSingleton(sp => new HostAccess(sp.GetRequiredService<IConfiguration>()[TokenSetting] is { Length: > 0 } t ? t : HostAccess.Generate()));
         builder.Services.AddSingleton<OnboardingService>();
+        builder.Services.AddKarieraUpdates(builder.Configuration);
         composition(builder.Services, builder.Configuration);
+        builder.Services.AddKarieraDiagnostics(builder.Configuration);
 
         var app = builder.Build();
         LoopbackGuard.Validate((app.Configuration["urls"] ?? LoopbackGuard.DefaultUrl).Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
 
         app.UseExceptionHandler(errors => errors.Run(HandleError));
         app.UseKarieraSecurity();
+        app.UseKarieraDiagnostics();
         app.UseDefaultFiles();
         app.UseStaticFiles();
+        app.MapDiagnosticsEndpoints();
         app.MapKarieraApi();
         return app;
     }

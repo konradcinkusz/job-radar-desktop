@@ -16,6 +16,7 @@ Status key: `[ ]` open, `[x]` done.
 - [ ] Buy or obtain a **code-signing certificate** for Windows (EV or standard, per the decision in C-00.12). Store the private key in a password manager or hardware token, not in the repository. Blocks: C-06.01 (SmartScreen).
 - [ ] Create and store the **minisign key pair** for licence files, portal configuration and update manifests (`Kariera.Signing`). Keep the secret key offline. Back up the public key in the app's build. Record the key id. Blocks: C-02.04, C-04.09, C-06.02.
 - [ ] Put the **vendor minisign public key** into the release configuration (`Kariera:PortalConfig:PublicKey`, see `docs/RUNNING.md`), and sign and publish the portal configuration next to the proxy (`PORTAL_CONFIG_PATH` and its `.sig`). Until then the app uses only the embedded portal list and the vendor kill switch cannot reach installed apps. Blocks: C-04.09.
+- [ ] Put the **update manifest URL and the update public key** into the release configuration (`Kariera:Updates:ManifestUrl`, `Kariera:Updates:PublicKey`, and `Kariera:Updates:DownloadHosts` if the installer is on another host), then publish a signed `update.json` per `docs/INSTALLER.md` section 6. Until both are set the in-app update check stays off. Test on Windows: a tampered manifest and a tampered installer are refused, and the installer starts only after the confirmation.
 - [ ] Decide the installer tool (Inno Setup or MSIX; `TO-VERIFY`) per C-00.12. Blocks: C-06.01.
 
 ## C. Windows tests (blocks release)
@@ -23,6 +24,7 @@ Status key: `[ ]` open, `[x]` done.
 - [ ] Prepare **W10**, **W11** and **WEAK** test machines as described in `docs/MANUAL-TESTS.md`.
 - [ ] Run sections 1–11 of `docs/MANUAL-TESTS.md` and record results. Blocks: C-06.05, release.
 - [ ] Validate the portal adapters **on real pages** (with the portal's consent or within the lawyer's answer) and record the breakage rate. Synthetic fixtures are provisional (plan C-04.08). Blocks: any browser search in sale.
+- [ ] **Save 2–3 result pages per portal by hand and run `tools/Kariera.PortalProbe`** (guide: `docs/PORTAL-VALIDATION.md`; the tool never fetches anything). Send back the table, the reasons and the `--json` report, not the pages. Blocks: tuning the probe thresholds and the adapters (C-04.08).
 
 ## D. Legal (blocks sale)
 
@@ -39,6 +41,7 @@ Status key: `[ ]` open, `[x]` done.
 - [ ] **Ministry enquiry about CBOP** (Ministerstwo Rodziny, Pracy i Polityki Społecznej): an official route for the offers feed, licence, and whether the product may show and score offers. Written request, answer kept. Blocks: C-04.11 (no CBOP adapter until consent).
 - [ ] Ask the chosen portals for a feed or agreement where that is the better route (plan C-00.08). Optional but recommended.
 - [ ] **Real KZiS, ESCO and Barometr data licences** (plan C-00.09): check the licence terms of each dataset, record them, and only then replace the synthetic occupation pack. Blocks: C-03.05 with real data.
+- [ ] **Occupation data pack: licence check and first real build** (`docs/OCCUPATION-DATA.md`): verify the ESCO, Barometr, BUR and KZiS terms (all `TO-VERIFY` in that document), confirm the ESCO file names and columns against the current download, build the pack with `tools/Kariera.OccupationTool` outside the repository, and set `Kariera:Occupations:PackPath`. Blocks: real occupation data in the app (directions module, C-03.05).
 - [ ] Check the licence and currency of the training and funding data (Baza Usług Rozwojowych, BUR, urzędy pracy) before any course or funding is recommended to users (plan C-03.07). `TO-VERIFY`.
 
 ## F. Business decisions
@@ -73,3 +76,4 @@ Status key: `[ ]` open, `[x]` done.
 
 - [ ] Re-check this list at each release and each change of provider, region, portal or sub-processor.
 - [ ] Keep the portal kill switch and the signed configuration process ready before the first sale.
+- [ ] Support intake: choose the support address, who opens diagnostics packs, how long received packs are kept and that they are deleted afterwards; add it to the privacy text. Decide whether the "check the connection" box of the pack is on or off by default ([SUPPORT.md](SUPPORT.md)). Check the WebView2 version line on a Windows machine.

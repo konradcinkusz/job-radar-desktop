@@ -20,13 +20,12 @@ internal static class HostCollections
     public const string Prep = "host.prep";
     public const string Sources = "host.sources";
 
-    public const string ConsentId = "consent", LicenseId = "license", CriteriaId = "criteria", InterviewId = "interview", ContactId = "contact";
+    public const string ConsentId = "consent", LicenseId = "license", CriteriaId = "criteria", InterviewId = "interview", ContactId = "contact", ContactSkippedId = "contact.skipped", ContactGuessId = "contact.guess";
 }
 
 internal sealed record ConsentRecord(bool AiProcessing, DateTimeOffset? GivenAt);
 internal sealed record LicenseRecord(string Key, string? LicenseId, DateTimeOffset? Expires);
 internal sealed record InterviewRecord(bool Started, InterviewSession Session);
-internal sealed record ContactRecord(string FullName, string? Email, string? Phone, string? City);
 
 /// <summary>The licence key lives in the encrypted store; the gateway client asks for it on every request.</summary>
 internal sealed class StoreLicenseTokenProvider(IKarieraStore store) : ILicenseTokenProvider
@@ -51,16 +50,13 @@ internal sealed class CreditsCache : ICreditsSink
     public void Clear() => _last = null;
 }
 
-/// <summary>Feeds the pseudonymiser with the person the user told us about, so a name the patterns cannot recognise is masked as well.</summary>
-internal sealed class StoreKnownEntities(IKarieraStore store) : IKnownEntitiesProvider
+/// <summary>
+/// Feeds the pseudonymiser with the user's own contact details (name, e-mail, phone, city, links), so they are masked in EVERY outgoing model call
+/// and restored locally. Source: <see cref="ContactStore.EffectiveAsync"/>, i.e. the saved <see cref="ContactProfile"/>, or only when none exists the fallback name guess.
+/// </summary>
+internal sealed class StoreKnownEntities(ContactStore contacts) : IKnownEntitiesProvider
 {
-    public async Task<PseudonymContext> GetAsync(CancellationToken ct = default)
-    {
-        var c = await store.GetAsync<ContactRecord>(HostCollections.Settings, HostCollections.ContactId, ct);
-        if (c is null || string.IsNullOrWhiteSpace(c.FullName)) return PseudonymContext.Empty;
-        var parts = c.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        return parts.Length < 2 ? PseudonymContext.Empty : new PseudonymContext([new Kariera.Pseudonymization.PersonEntity(parts[0], parts[^1])], []);
-    }
+    public async Task<PseudonymContext> GetAsync(CancellationToken ct = default) => ContactEntities.From(await contacts.EffectiveAsync(ct));
 }
 
 /// <summary>PDF through the shell's renderer when there is one, else the fake renderer (headless Linux, tests): the PDF then carries a marker instead of pages.</summary>
@@ -97,7 +93,7 @@ internal sealed class RejectingPortalConfigVerifier : IPortalConfigVerifier
 }
 
 /// <summary>Shared reads used by several services.</summary>
-internal sealed class HostData(IKarieraStore store, FactApprovalService facts)
+internal sealed class HostData(IKarieraStore store, FactApprovalService facts, ContactStore contacts)
 {
     public Task<IReadOnlyList<Fact>> ApprovedFactsAsync(CancellationToken ct) => facts.ApprovedFactsAsync(ct);
 
@@ -107,10 +103,10 @@ internal sealed class HostData(IKarieraStore store, FactApprovalService facts)
 
     public async Task<Kariera.Documents.CvContact> ContactAsync(CancellationToken ct)
     {
-        var c = await store.GetAsync<ContactRecord>(HostCollections.Settings, HostCollections.ContactId, ct);
-        return c is null || string.IsNullOrWhiteSpace(c.FullName)
+        var c = await contacts.EffectiveAsync(ct);
+        return c is null
             ? new Kariera.Documents.CvContact(HostText.Get("doc.contact.placeholder"))
-            : new Kariera.Documents.CvContact(c.FullName, c.Email, c.Phone, c.City);
+            : new Kariera.Documents.CvContact(c.FullName, c.Email, c.Phone, c.City, c.LinkList);
     }
 }
 
