@@ -67,7 +67,7 @@ All paths are under `/api`. JSON is camelCase; enums are camelCase strings. `Api
 | Method, path | Request | Response | Notes |
 |---|---|---|---|
 | `GET /health` | | `{status:"ok"}` | |
-| `GET /onboarding` | | `OnboardingState` | `nextStep`: `license`, `consent`, `interview`, `cv`, `facts`, `done`. When the interview was completed "from scratch" the CV step is skipped. |
+| `GET /onboarding` | | `OnboardingState` | `nextStep`: `license`, `consent`, `interview`, `contact`, `cv`, `facts`, `done` (`contact` is skippable; `contactDecided` is true once saved or skipped). When the interview was completed "from scratch" the CV step is skipped. |
 
 ### Licence, consent, settings
 
@@ -93,6 +93,9 @@ All paths are under `/api`. JSON is camelCase; enums are camelCase strings. `Api
 | `POST /interview/answer` **AI** | `InterviewAnswerRequest` (for `choice`/`multi` the text is the option id or ids, comma separated) | `InterviewStateDto` (`safetyNotice:"crisis"` when the scope guard stops; nothing is stored) | 400 `interview_not_started`, `question_unexpected`, `answer_invalid`, `answer_out_of_scope` |
 | `GET /cv/sources` | | `SourceDto[]` | |
 | `POST /cv/import` **AI** | `CvImportRequest` (exactly one of `text`, `contentBase64`; text up to 200 000 characters) | `CvImportResult` | 400 `input_missing`, 413 `input_too_large` |
+| `GET /profile/contact` | | `ContactStateDto` (`saved`, `skipped`, `fullName`, `email`, `phone`, `city`, `links`) | The user's own contact details, encrypted in the store. They head the CV and letter locally and are masked in every model call; never sent to the proxy. |
+| `PUT /profile/contact` | `ContactProfile` (`fullName` required, two or more words, up to 80; `email` up to 120; `phone` 9-15 digits; `city` up to 60; `links` up to 5 http(s) addresses, a missing scheme becomes https) | `ContactStateDto` | 400 `contact_name_invalid`, `contact_email_invalid`, `contact_phone_invalid`, `contact_city_invalid`, `contact_link_invalid`, `contact_too_many_links` |
+| `POST /profile/contact/skip` | | `ContactStateDto` | Wizard: continue without contact details. A saved profile is never replaced by a skip. Without a profile the host falls back to masking a name-like first line of an imported CV (fallback only). |
 
 ### Facts, directions
 

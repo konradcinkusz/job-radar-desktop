@@ -11,7 +11,7 @@ namespace Kariera.EndToEnd.Tests;
 /// <summary>The whole product over HTTP with the host token: wizard, CV, facts, directions, offer, scoring, documents, application, interview preparation, export, wipe.</summary>
 public sealed class JourneyTests
 {
-    private static readonly string[] Pii = ["44051401359", "anna.testowa@example.com", "601 234 567", "601234567", "+48601"];
+    private static readonly string[] Pii = ["44051401359", "anna.testowa@example.com", "601 234 567", "601234567", "+48601", "example.com/anna-testowa"];
     // Names are matched as whole words: a surrogate first name such as "Hanna" legitimately contains "anna".
     private static readonly System.Text.RegularExpressions.Regex Name = new(@"\b(Anna|Testowa)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
@@ -65,6 +65,13 @@ public sealed class JourneyTests
         criteria.GetProperty("keywords").EnumerateArray().Select(k => k.GetString()).ShouldContain("kasjer");
         criteria.GetProperty("city").GetString().ShouldBe("Łódź");
         criteria.GetProperty("minMonthlyGross").GetDecimal().ShouldBe(4000);
+        (await api.GetJson("/api/onboarding")).GetProperty("nextStep").GetString().ShouldBe("contact");
+
+        // --- contact details: validated, saved encrypted, they head the documents and are masked in every model call ---------------
+        (await api.PutAsJsonAsync("/api/profile/contact", new { fullName = "Anna", email = "x" })).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        var contact = await api.PutJson("/api/profile/contact", new { fullName = "Anna Testowa", email = "anna.testowa@example.com", phone = "+48 601 234 567", city = "Łódź", links = new[] { "https://example.com/anna-testowa" } });
+        contact.GetProperty("saved").GetBoolean().ShouldBeTrue();
+        (await api.GetJson("/api/profile/contact")).GetProperty("email").GetString().ShouldBe("anna.testowa@example.com");
         (await api.GetJson("/api/onboarding")).GetProperty("nextStep").GetString().ShouldBe("cv");
 
         // --- CV: paste, extract, quote check, approve -------------------------------------------------------------------
@@ -127,7 +134,11 @@ public sealed class JourneyTests
 
         var docx = await api.GetAsync($"/api/documents/{cvId}/download?format=docx");
         docx.StatusCode.ShouldBe(HttpStatusCode.OK);
-        AssertDocx(await docx.Content.ReadAsByteArrayAsync(), "Kasjer");
+        var docxBytes = await docx.Content.ReadAsByteArrayAsync();
+        AssertDocx(docxBytes, "Kasjer");
+        AssertDocx(docxBytes, "Anna Testowa"); // the header comes from the contact profile, inserted locally
+        AssertDocx(docxBytes, "anna.testowa@example.com");
+        AssertDocx(docxBytes, "+48 601 234 567");
         var pdf = await api.GetAsync($"/api/documents/{cvId}/download?format=pdf");
         Encoding.ASCII.GetString((await pdf.Content.ReadAsByteArrayAsync()).Take(FakePdfRenderer.Marker.Length).ToArray()).ShouldBe(FakePdfRenderer.Marker);
         app.Pdf.Rendered.Count.ShouldBe(1);
@@ -181,6 +192,7 @@ public sealed class JourneyTests
         (await api.GetJson("/api/offers")).GetArrayLength().ShouldBe(0);
         (await api.GetJson("/api/license")).GetProperty("activated").GetBoolean().ShouldBeFalse();
         (await api.GetJson("/api/onboarding")).GetProperty("nextStep").GetString().ShouldBe("license");
+        (await api.GetJson("/api/profile/contact")).GetProperty("saved").GetBoolean().ShouldBeFalse(); // the profile went with the key
         AssertNothingReadable(app.DataDir, "Kasjer", "Testowa", JourneyApp.LicenseKey, "anna");
 
         var wrong = new ByteArrayContent(exported);
@@ -192,6 +204,7 @@ public sealed class JourneyTests
         (await (await api.PostAsync("/api/settings/import", right)).Json()).GetProperty("items").GetInt32().ShouldBeGreaterThan(0);
         (await api.GetJson("/api/facts?status=approved")).GetArrayLength().ShouldBe(5);
         (await api.GetJson("/api/license")).GetProperty("activated").GetBoolean().ShouldBeTrue();
+        (await api.GetJson("/api/profile/contact")).GetProperty("fullName").GetString().ShouldBe("Anna Testowa"); // the profile travels with the export
     }
 
     [Fact]

@@ -1,15 +1,16 @@
 import { api } from '../api.js';
 import { t, td } from '../i18n.js';
+import { contactForm } from '../contact-form.js';
 import { h, clear, btn, field, check, notice, section, title, run, money, fmtDate, badge } from '../ui.js';
 
 const CONTRACTS = ['uop', 'uz', 'uod', 'b2b'];
 
 export async function render(container, ctx) {
-  const [lic, consent, criteria, portals, challenge] = await Promise.all([
-    api.get('/license'), api.get('/consent'), api.get('/settings/criteria'), api.get('/search/portals'), api.get('/wipe/challenge'),
+  const [lic, consent, contact, criteria, portals, challenge] = await Promise.all([
+    api.get('/license'), api.get('/consent'), api.get('/profile/contact'), api.get('/settings/criteria'), api.get('/search/portals'), api.get('/wipe/challenge'),
   ]);
   container.append(title(t('settings.title')),
-    accountSection(lic), consentSection(consent, ctx), criteriaSection(criteria), portalsSection(portals), dataSection(ctx), wipeSection(challenge.phrase));
+    accountSection(lic), consentSection(consent, ctx), section(t('contact.title'), h('p', { class: 'muted' }, t('contact.explain')), contactForm(contact).el), criteriaSection(criteria), portalsSection(portals), dataSection(ctx), wipeSection(challenge.phrase));
 }
 
 function accountSection(lic) {

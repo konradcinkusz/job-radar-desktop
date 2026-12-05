@@ -2,6 +2,7 @@ import { api } from '../api.js';
 import { t, td } from '../i18n.js';
 import { h, clear, btn, link, field, notice, section, title, run, fmtDate, badge, quote } from '../ui.js';
 import { renderFactReview, factList } from './facts.js';
+import { contactForm } from '../contact-form.js';
 
 export async function render(container, ctx) {
   const [sub, id] = ctx.args;
@@ -11,8 +12,8 @@ export async function render(container, ctx) {
 }
 
 async function renderOverview(container, ctx) {
-  const [facts, docs, templates, directions, offers] = await Promise.all([
-    api.get('/facts'), api.get('/documents'), api.get('/documents/templates'), api.get('/directions'), api.get('/offers?view=all'),
+  const [facts, docs, templates, directions, offers, contact] = await Promise.all([
+    api.get('/facts'), api.get('/documents'), api.get('/documents/templates'), api.get('/directions'), api.get('/offers?view=all'), api.get('/profile/contact'),
   ]);
   const pending = facts.filter((f) => f.status === 'proposed');
   const approved = facts.filter((f) => f.status === 'approved');
@@ -25,6 +26,8 @@ async function renderOverview(container, ctx) {
       h('p', { class: 'muted' }, t('cv.docMeta', { kind: td('docKind', d.kind), version: d.version, date: fmtDate(d.updatedAt) })),
       d.pendingChanges > 0 ? badge('warn', t('cv.pendingChanges', { count: d.pendingChanges })) : null))),
     newDocumentForm(ctx, templates, directions, offers, approved.length)));
+
+  container.append(section(t('contact.title'), h('p', { class: 'muted' }, t('contact.explainCv')), contactForm(contact).el));
 
   container.append(section(t('cv.factsTitle'),
     pending.length > 0 ? notice('warn', t('cv.pendingFacts', { count: pending.length }), ' ', link(t('cv.reviewFacts'), '#/cv/facts', 'primary')) : null,

@@ -48,7 +48,7 @@ public static class CvHtmlRenderer
 
     private static string ContactBlock(CvContact c, string tag, string cls)
     {
-        var items = new[] { c.Email, c.Phone, c.City }.Where(x => !string.IsNullOrWhiteSpace(x)).Select(x => Html.Esc(x!)).ToList();
+        var items = c.HeaderItems().Select(Html.Esc).ToList();
         return items.Count == 0 ? "" : $"<{tag} class=\"{cls}\">{string.Join(" <span class=\"sep\">|</span> ", items)}</{tag}>\n";
     }
 
