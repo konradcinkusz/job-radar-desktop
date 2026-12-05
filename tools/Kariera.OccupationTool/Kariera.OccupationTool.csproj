@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Command-line wrapper around Kariera.Profile.Directions.Import.OccupationPackCli. Builds and checks occupation packs; never talks to the network. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>kariera-occupations</AssemblyName>
+    <RootNamespace>Kariera.OccupationTool</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Kariera.Profile\Kariera.Profile.csproj" />
+  </ItemGroup>
+</Project>
