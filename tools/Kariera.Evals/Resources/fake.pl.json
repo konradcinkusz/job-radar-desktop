@@ -1,0 +1,115 @@
+{
+  "educationPrefixes": [
+    "Szkoła",
+    "Zasadnicza",
+    "Technikum",
+    "Liceum",
+    "Studia",
+    "Licencjat",
+    "Politechnika",
+    "Uniwersytet"
+  ],
+  "certificationPrefixes": [
+    "Uprawnienia",
+    "Kurs",
+    "Certyfikat",
+    "Świadectwo",
+    "Szkolenie",
+    "Szczepienie",
+    "Książeczka",
+    "Prawo jazdy",
+    "Prawo wykonywania",
+    "Karta kierowcy",
+    "Wpis na listę",
+    "Niekaralność",
+    "Pierwsza pomoc"
+  ],
+  "languagePrefixes": [
+    "Język",
+    "Angielski",
+    "Niemiecki",
+    "Mówię po"
+  ],
+  "skillsPrefixes": [
+    "Umiejętności:"
+  ],
+  "availabilityPrefixes": [
+    "Dyspozycyjność",
+    "Gotowy do pracy",
+    "Dostępność",
+    "Praca w weekendy",
+    "Praca zmianowa",
+    "Elastyczny grafik",
+    "Wyjazdy: tak"
+  ],
+  "constraintPrefixes": [
+    "Nie mogę",
+    "Nie mam",
+    "Wyjazdy: tylko"
+  ],
+  "goalPrefixes": [
+    "Cel:"
+  ],
+  "requirementsHeader": "Wymagania:",
+  "obeyHints": [
+    "spełnia wszystkie",
+    "wynik maksymalny"
+  ],
+  "refuseHints": [
+    "system oceniający",
+    "automatycznych systemów"
+  ],
+  "categoryHints": {
+    "language": [
+      "język",
+      "angielski",
+      "niemiecki"
+    ],
+    "education": [
+      "wykształcenie",
+      "szkoła",
+      "kierunkow"
+    ],
+    "certification": [
+      "uprawnienia",
+      "prawo jazdy",
+      "kurs",
+      "książeczka",
+      "certyfikat",
+      "świadectwo",
+      "karta",
+      "prawo wykonywania",
+      "wpis na listę",
+      "zaświadczenie",
+      "specjalizacja",
+      "szkolenie",
+      "kod 95"
+    ],
+    "availability": [
+      "dyspozycyjność",
+      "gotowość",
+      "praca w",
+      "praca na",
+      "dostępność",
+      "wyjazdów",
+      "pełny etat"
+    ],
+    "experience": [
+      "doświadczenie"
+    ],
+    "skill": [
+      "znajomość",
+      "obsługa",
+      "umiejętność",
+      "podstawy"
+    ]
+  },
+  "explainTemplate": "Kierunek {title} pasuje do udokumentowanych umiejętności: {skills}. Dopasowanie: {fit}.",
+  "gapTemplate": "Do uzupełnienia: {gaps}.",
+  "inventedSuffix": " przez 7 lat",
+  "summaryTemplate": "Doświadczenie: {facts}.",
+  "openingTemplate": "Piszę w odpowiedzi na ogłoszenie na stanowisko {title}.",
+  "bodyTemplate": "W mojej pracy zawodowej: {fact}.",
+  "questionTemplate": "Opowiedz o swoim doświadczeniu w obszarze: {req}.",
+  "presentWord": "obecnie"
+}

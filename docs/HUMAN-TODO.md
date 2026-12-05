@@ -60,6 +60,7 @@ Status key: `[ ]` open, `[x]` done.
 - [ ] Pilot with about five people who are looking for work, with their written consent and synthetic or agreed data (plan C-07.04). Record the results against the success measures in the plan.
 - [ ] Review the DPIA after the pilot and before any paid sale.
 - [ ] Measure detector recall on realistic Polish CVs (pseudonymisation) and record it. Blocks: release.
+- [ ] **Run the model evaluation with a real key** (plan C-00.05 and C-00.06): follow `docs/EVALS.md` (staging proxy with `LICENSE_MODE=mock`, a larger `INCLUDED_GROSZE`, `tools/Kariera.Evals run --proxy-url ... --license KARIERA-DEMO-...`, tiers compared with `--proxy-url-cheap` and `--proxy-url-strong`). Commit the report to `docs/spikes/`, then set the step tiers in `StepCatalog`, `MODEL_CHEAP`/`MODEL_STRONG` and the included credits from the numbers, and fill the unit-economics inputs (payment fee, hosting, users) with real values. Blocks: C-07.02 (price and credits decision).
 
 ## I. Orders and signed licences (blocks sale; the mock stays the default until these are done)
 
