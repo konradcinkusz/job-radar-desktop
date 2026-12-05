@@ -12,13 +12,17 @@ A thin product endpoint between the Kariera app and the Anthropic Messages API. 
 | `GET /v1/portal-config` | none | portal configuration JSON, served as-is |
 | `GET /v1/portal-config.sig` | none | detached signature of the file above, 404 if none |
 
-Licence token: `Authorization: Bearer <token>` (or header `X-Kariera-License`). With `LICENSE_MODE=mock` tokens `KARIERA-DEMO-*` are valid; anything else, and every token in any other mode, is `license_invalid`. The licence id is the first 16 hex characters of SHA-256 of the token.
+Licence token: `Authorization: Bearer <token>` (or header `X-Kariera-License`). With `LICENSE_MODE=mock` (default) tokens `KARIERA-DEMO-*` are valid; with `LICENSE_MODE=signed` only signed `KARIERA1.*` tokens (below) are valid; anything else, and every token in any other mode, is `license_invalid`. For mock tokens the licence id is the first 16 hex characters of SHA-256 of the token; for signed tokens it is the licence id inside the token (`lic_…`), so a resent token keeps the same credit balance.
+
+### Signed licences (`LICENSE_MODE=signed`)
+
+Token: `KARIERA1.<base64url payload JSON>.<base64url Ed25519 signature>`; the signature covers the ASCII text `KARIERA1.<base64url payload>`. Payload: `v` (1), `id` (licence id), `iat` and `exp` (Unix seconds), `credits` (included grosze), `plan`. The proxy verifies it with `LICENSE_PUBLIC_KEY` (base64 of the raw 32-byte Ed25519 public key) and uses `credits` as the starting balance of that licence instead of `INCLUDED_GROSZE`. Forged, tampered, malformed or foreign-key tokens, and every token when the public key is missing or unusable, are `license_invalid`; a genuine token past `exp` is `license_expired` (on `/v1/license` too). The format and the verification are in `Kariera.Signing` (`LicenseToken`); the private key lives only in the orders service (`docs/ORDERS.md`).
 
 Errors are `ProxyError(code, message)`:
 
 | Code | HTTP | When |
 |---|---|---|
-| `license_invalid` / `license_expired` | 401 | bad or missing token / expired (mock licences do not expire) |
+| `license_invalid` / `license_expired` | 401 | bad, forged or missing token / expired (mock licences do not expire; signed ones expire at `exp`) |
 | `step_unknown` | 400 | step id not in the catalogue |
 | `blocked` | 400 | malformed request (no messages, role other than user/assistant) |
 | `input_too_large` | 413 | system + messages characters over the step's `MaxInputChars` |
@@ -34,7 +38,8 @@ Errors are `ProxyError(code, message)`:
 |---|---|---|
 | `ANTHROPIC_API_KEY` | none | provider key (secret) |
 | `ANTHROPIC_BASE_URL` | `https://api.anthropic.com` | override for tests |
-| `LICENSE_MODE` | `mock` | only `mock` exists; other values reject every licence |
+| `LICENSE_MODE` | `mock` | `mock` (`KARIERA-DEMO-*`) or `signed` (`KARIERA1.*`); other values reject every licence |
+| `LICENSE_PUBLIC_KEY` | none | base64 raw Ed25519 public key for `signed` mode (public, not a secret; set it in `[env]`) |
 | `MODEL_CHEAP` / `MODEL_STRONG` | `claude-haiku-5-5` / `claude-sonnet-5-5` | tier to model |
 | `DB_PATH` | `/data/kariera.db` | SQLite file (credit meter) |
 | `INCLUDED_GROSZE` | `2200` | included balance per licence |
