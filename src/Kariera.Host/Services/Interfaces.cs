@@ -106,3 +106,13 @@ public interface IWipeService
 {
     Task WipeAsync(CancellationToken ct = default);
 }
+
+/// <summary>The user's own contact details (name, e-mail, phone, city, links). Stored encrypted; feeds the CV header locally and the pseudonymiser's list of known identifiers.</summary>
+public interface IContactService
+{
+    Task<ContactStateDto> GetAsync(CancellationToken ct = default);
+    /// <summary>Validates (throws <c>contact_*_invalid</c>) and saves. Replaces what was saved before.</summary>
+    Task<ContactStateDto> SaveAsync(ContactProfile profile, CancellationToken ct = default);
+    /// <summary>The user chose to continue the wizard without contact details (they can add them later in Settings).</summary>
+    Task<ContactStateDto> SkipAsync(CancellationToken ct = default);
+}

@@ -15,7 +15,7 @@ namespace Kariera.Host.Real;
 /// The short interview (<see cref="InterviewEngine"/>: schema, scope guard, crisis protocol) and CV import (<see cref="CvImporter"/>, <see cref="FactExtractor"/>).
 /// An answer that trips the crisis protocol is never stored; extracted facts stay proposed until the user approves them.
 /// </summary>
-internal sealed class RealProfileService(IKarieraStore store, InterviewEngine engine, CvImporter importer, FactExtractor extractor, FactApprovalService facts, IClock clock) : IProfileService
+internal sealed class RealProfileService(IKarieraStore store, InterviewEngine engine, CvImporter importer, FactExtractor extractor, FactApprovalService facts, IClock clock, ContactStore contacts) : IProfileService
 {
     public async Task<InterviewStateDto> GetInterviewAsync(CancellationToken ct = default) => State(await LoadAsync(ct), null);
 
@@ -72,7 +72,7 @@ internal sealed class RealProfileService(IKarieraStore store, InterviewEngine en
         else throw ApiException.Invalid(ErrorCodes.InputMissing);
         if (!doc.IsOk) throw ApiException.Invalid((doc.MessageKey ?? "import.failed").Replace('.', '_'));
 
-        await RememberNameAsync(doc.Text, ct); // so the pseudonymiser masks the surname too, in this very call
+        await contacts.RememberGuessFromCvAsync(doc.Text, ct); // FALLBACK only: when the user saved no contact profile, mask a name-like first line
         var source = new SourceDocument("src-" + Guid.NewGuid().ToString("N")[..12], request.Name.Trim(), doc.Text, clock.UtcNow);
         var extraction = await extractor.ExtractAsync(source, ct); // before anything is stored: a failed extraction leaves no half-imported CV
         if (extraction.ReplyUnparseable) throw new ApiException("extraction_failed", 502);
@@ -84,17 +84,6 @@ internal sealed class RealProfileService(IKarieraStore store, InterviewEngine en
     public async Task<IReadOnlyList<SourceDto>> ListSourcesAsync(CancellationToken ct = default) =>
         (await store.ListAsync<SourceDocument>(HostCollections.Sources, ct)).OrderBy(s => s.AddedAt)
             .Select(s => new SourceDto(s.Id, s.Name, s.AddedAt, s.Text.Length)).ToList();
-
-    // The first line of a CV is usually the person's name. Used only to mask it before anything is sent and to head the CV; a wrong guess costs nothing (an extra word is masked).
-    private async Task RememberNameAsync(string cvText, CancellationToken ct)
-    {
-        if (await store.GetAsync<ContactRecord>(HostCollections.Settings, HostCollections.ContactId, ct) is not null) return;
-        var first = cvText.Split('\n').Select(l => l.Trim()).FirstOrDefault(l => l.Length > 0);
-        if (first is null) return;
-        var words = first.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        var looksLikeName = words.Length is >= 2 and <= 3 && words.All(w => w.Length <= 30 && char.IsUpper(w[0]) && w.All(c => char.IsLetter(c) || c == '-'));
-        if (looksLikeName) await store.SaveAsync(HostCollections.Settings, HostCollections.ContactId, new ContactRecord(first, null, null, null), ct);
-    }
 
     private async Task<InterviewRecord> LoadAsync(CancellationToken ct) =>
         await store.GetAsync<InterviewRecord>(HostCollections.Settings, HostCollections.InterviewId, ct)

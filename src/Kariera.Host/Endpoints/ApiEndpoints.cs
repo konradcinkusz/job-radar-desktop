@@ -14,6 +14,7 @@ public static class ApiEndpoints
         api.MapLicenseEndpoints();
         api.MapSettingsEndpoints();
         api.MapProfileEndpoints();
+        api.MapContactEndpoints();
         api.MapFactsEndpoints();
         api.MapDirectionsEndpoints();
         api.MapOffersEndpoints();
