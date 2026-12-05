@@ -27,6 +27,7 @@ public static class HostApp
         // Resolved lazily so a test or the shell can supply the token through configuration.
         builder.Services.AddSingleton(sp => new HostAccess(sp.GetRequiredService<IConfiguration>()[TokenSetting] is { Length: > 0 } t ? t : HostAccess.Generate()));
         builder.Services.AddSingleton<OnboardingService>();
+        builder.Services.AddKarieraUpdates(builder.Configuration);
         composition(builder.Services, builder.Configuration);
         builder.Services.AddKarieraDiagnostics(builder.Configuration);
 

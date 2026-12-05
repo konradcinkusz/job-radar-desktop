@@ -2,8 +2,9 @@ import { api } from '../api.js';
 import { t, td } from '../i18n.js';
 import { h, clear, btn, field, check, notice, run, title, readFileBase64, readFileText, errorText } from '../ui.js';
 import { renderFactReview } from './facts.js';
+import { contactForm } from '../contact-form.js';
 
-const STEPS = ['intro', 'license', 'consent', 'interview', 'cv', 'facts'];
+const STEPS = ['intro', 'license', 'consent', 'interview', 'contact', 'cv', 'facts'];
 let introSeen = false;
 
 export async function render(container, ctx) {
@@ -20,6 +21,7 @@ export async function render(container, ctx) {
     license: () => license(frame, ctx, again),
     consent: () => consent(frame, ctx, again),
     interview: () => interview(frame, ctx, again),
+    contact: () => contactStep(frame, again),
     cv: () => cvStep(frame, ctx, again),
     facts: () => facts(frame, container, ctx),
   };
@@ -126,6 +128,12 @@ function safety(code, onBack) {
       h('ul', { class: 'big-list' }, [`${code}.line1`, `${code}.line2`, `${code}.line3`].map((k) => h('li', null, td('safety', k)))),
       h('p', null, td('safety', `${code}.note`))),
     btn(t('safety.back'), onBack, 'secondary'));
+}
+
+async function contactStep(frame, again) {
+  const form = contactForm(await api.get('/profile/contact'), { onSaved: again, onSkip: again });
+  frame(h('div', null, title(t('wizard.contact.title')), h('p', { class: 'lead' }, t('wizard.contact.lead')), form.el));
+  form.focus();
 }
 
 function cvStep(frame, ctx, again) {

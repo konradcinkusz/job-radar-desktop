@@ -9,6 +9,7 @@
     <ProjectReference Include="..\Kariera.Offers\Kariera.Offers.csproj" />
     <ProjectReference Include="..\Kariera.Tracking\Kariera.Tracking.csproj" />
     <ProjectReference Include="..\Kariera.Signing\Kariera.Signing.csproj" />
+    <ProjectReference Include="..\Kariera.Updates\Kariera.Updates.csproj" />
     <ProjectReference Include="..\Kariera.Pseudonymization\Kariera.Pseudonymization.csproj" />
     <ProjectReference Include="..\Kariera.Diagnostics\Kariera.Diagnostics.csproj" />
   </ItemGroup>

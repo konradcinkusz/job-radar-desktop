@@ -57,3 +57,18 @@ dotnet run --project src/Kariera.Shell        # needs the WebView2 runtime (Wind
 ```
 
 Data lives in `%LOCALAPPDATA%\Kariera\data`, encrypted with a key that only Windows DPAPI of the same user can unwrap ("Usuń wszystko" destroys the key). To build the installer see [INSTALLER.md](INSTALLER.md); what has to be tried by hand on Windows is in [MANUAL-TESTS.md](MANUAL-TESTS.md).
+
+## Aspire dev (developer-only)
+
+`dev/Kariera.AppHost` (Aspire 13.6.5) shows the server-side services in the Aspire dashboard. It is a developer tool: nothing in it ships, and the desktop shell (Windows only) is not a resource.
+
+```bash
+dotnet user-secrets --project dev/Kariera.AppHost set Parameters:anthropic-api-key "sk-..."
+dotnet user-secrets --project dev/Kariera.AppHost set Parameters:host-access-token "<at least 16 random characters>"
+dotnet run --project dev/Kariera.AppHost      # opens the dashboard; nothing is started yet
+```
+
+- Resources: `kariera-proxy` (`LICENSE_MODE=mock`, `MODEL_CHEAP`/`MODEL_STRONG`, credits DB in a temporary folder) and `kariera-host` (Real mode, `Kariera:Gateway:BaseUrl` taken from the proxy endpoint). Both carry **explicit start**: press Start in the dashboard. Starting the host also waits for the proxy to be healthy.
+- `kariera-orders` is not there yet: `src/Kariera.Orders` was not on `main` when this was written (see the TODO in `dev/Kariera.AppHost`).
+- `dev/Kariera.AppHost.Tests` checks the model (resource names, explicit-start annotation on each, no shell resource) without starting anything. It does not prove that the projects start under the orchestrator; try that by hand.
+- Excluded from shipping: `scripts/publish-win.*` and `scripts/build-installer.ps1` publish `src/Kariera.Shell` only, so the AppHost and its tests never reach the installer.

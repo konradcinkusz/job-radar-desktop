@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- In-app update check: signed manifest, version rules, verified installer download. Talks to the network only through IUpdateTransport. -->
+  <ItemGroup><ProjectReference Include="..\Kariera.Signing\Kariera.Signing.csproj" /></ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Kariera.Updates.Tests" /></ItemGroup>
+</Project>

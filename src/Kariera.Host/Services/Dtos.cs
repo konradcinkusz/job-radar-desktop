@@ -7,8 +7,8 @@ namespace Kariera.Host.Services;
 
 // ---- onboarding, licence, consent --------------------------------------------------------------------------------
 
-/// <summary>Where the first-run wizard stands. Computed by the host from the services; <see cref="NextStep"/> is one of license, consent, interview, cv, facts, done.</summary>
-public sealed record OnboardingState(bool LicenseActivated, bool ConsentGiven, bool InterviewCompleted, bool CvAdded, int FactsPending, bool Complete, string NextStep);
+/// <summary>Where the first-run wizard stands. Computed by the host from the services; <see cref="NextStep"/> is one of license, consent, interview, contact, cv, facts, done.</summary>
+public sealed record OnboardingState(bool LicenseActivated, bool ConsentGiven, bool InterviewCompleted, bool CvAdded, int FactsPending, bool Complete, string NextStep, bool ContactDecided = false);
 
 public sealed record LicenseDto(bool Activated, string? LicenseId, DateTimeOffset? Expires, CreditsInfo Credits);
 public sealed record ActivateLicenseRequest(string Key);

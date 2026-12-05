@@ -20,6 +20,7 @@ public static class StubServicesRegistration
         services.AddStub<ILicenseService, StubLicenseService>();
         services.AddStub<ISettingsService, StubSettingsService>();
         services.AddStub<IProfileService, StubProfileService>();
+        services.AddStub<IContactService, StubContactService>();
         services.AddStub<IFactsService, StubFactsService>();
         services.AddStub<IDirectionsService, StubDirectionsService>();
         services.AddStub<IOffersService, StubOffersService>();
