@@ -29,4 +29,7 @@
     <Project Path="tests/Kariera.Storage.Tests/Kariera.Storage.Tests.csproj" />
     <Project Path="tests/Kariera.Tracking.Tests/Kariera.Tracking.Tests.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Kariera.OccupationTool/Kariera.OccupationTool.csproj" />
+  </Folder>
 </Solution>
