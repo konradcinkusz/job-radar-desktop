@@ -27,5 +27,8 @@
     <!-- shell -->
     <!-- installer -->
     <!-- tracking -->
+    <!-- apphost (developer-only Aspire AppHost) -->
+    <PackageVersion Include="Aspire.Hosting.Testing" Version="13.6.5" />
+    <!-- /apphost -->
   </ItemGroup>
 </Project>

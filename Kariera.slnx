@@ -14,6 +14,10 @@
     <Project Path="src/Kariera.Storage/Kariera.Storage.csproj" />
     <Project Path="src/Kariera.Tracking/Kariera.Tracking.csproj" />
   </Folder>
+  <Folder Name="/dev/">
+    <Project Path="dev/Kariera.AppHost/Kariera.AppHost.csproj" />
+    <Project Path="dev/Kariera.AppHost.Tests/Kariera.AppHost.Tests.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Kariera.Core.Tests/Kariera.Core.Tests.csproj" />
     <Project Path="tests/Kariera.Documents.Tests/Kariera.Documents.Tests.csproj" />
