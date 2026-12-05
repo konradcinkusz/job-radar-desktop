@@ -15,6 +15,7 @@
     <Project Path="src/Kariera.Tracking/Kariera.Tracking.csproj" />
   </Folder>
   <Folder Name="/tools/">
+    <Project Path="tools/Kariera.OccupationTool/Kariera.OccupationTool.csproj" />
     <Project Path="tools/Kariera.PortalProbe/Kariera.PortalProbe.csproj" />
   </Folder>
   <Folder Name="/tests/">
@@ -32,8 +33,5 @@
     <Project Path="tests/Kariera.Signing.Tests/Kariera.Signing.Tests.csproj" />
     <Project Path="tests/Kariera.Storage.Tests/Kariera.Storage.Tests.csproj" />
     <Project Path="tests/Kariera.Tracking.Tests/Kariera.Tracking.Tests.csproj" />
-  </Folder>
-  <Folder Name="/tools/">
-    <Project Path="tools/Kariera.OccupationTool/Kariera.OccupationTool.csproj" />
   </Folder>
 </Solution>
