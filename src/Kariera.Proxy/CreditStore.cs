@@ -23,16 +23,17 @@ public sealed class CreditStore
         Exec(c, "CREATE TABLE IF NOT EXISTS credits (license_id TEXT PRIMARY KEY, charged_micro INTEGER NOT NULL DEFAULT 0)");
     }
 
-    public CreditsInfo Get(string licenseId)
+    /// <param name="included">Starting balance of this licence (signed licences carry their own); null uses the default.</param>
+    public CreditsInfo Get(string licenseId, long? included = null)
     {
         using var c = Open();
         using var cmd = c.CreateCommand();
         cmd.CommandText = "SELECT charged_micro FROM credits WHERE license_id = $id";
         cmd.Parameters.AddWithValue("$id", licenseId);
-        return ToInfo(cmd.ExecuteScalar() is long v ? v : 0);
+        return ToInfo(cmd.ExecuteScalar() is long v ? v : 0, included);
     }
 
-    public CreditsInfo Debit(string licenseId, long micro)
+    public CreditsInfo Debit(string licenseId, long micro, long? included = null)
     {
         using var c = Open();
         using var cmd = c.CreateCommand();
@@ -43,13 +44,14 @@ public sealed class CreditStore
             """;
         cmd.Parameters.AddWithValue("$id", licenseId);
         cmd.Parameters.AddWithValue("$m", micro);
-        return ToInfo((long)cmd.ExecuteScalar()!);
+        return ToInfo((long)cmd.ExecuteScalar()!, included);
     }
 
-    private CreditsInfo ToInfo(long chargedMicro)
+    private CreditsInfo ToInfo(long chargedMicro, long? included)
     {
+        var total = included ?? _included;
         var charged = (chargedMicro + Micro - 1) / Micro;
-        return new CreditsInfo(Math.Max(0, _included - charged), _included, charged);
+        return new CreditsInfo(Math.Max(0, total - charged), total, charged);
     }
 
     private SqliteConnection Open() { var c = new SqliteConnection(_cs); c.Open(); return c; }

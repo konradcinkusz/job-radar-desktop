@@ -126,10 +126,27 @@ public class ApiTests
         (await c.Get("/api/search/kit")).GetProperty("links").GetArrayLength().ShouldBeGreaterThan(0);
         (await c.Post("/api/search/run")).GetProperty("stopped")[0].GetProperty("reason").GetString().ShouldBe("captcha");
 
+        // diagnostics: the content-free support pack (the content rules are tested in Kariera.Diagnostics.Tests)
+        (await c.Get("/api/diagnostics/preview")).GetProperty("items").GetArrayLength().ShouldBeGreaterThan(0);
+        (await c.Send(HttpMethod.Post, "/api/diagnostics/export", body: new { checkProxy = false })).StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await c.Send(HttpMethod.Delete, "/api/diagnostics/logs")).StatusCode.ShouldBe(HttpStatusCode.NoContent);
+
+        // contact details
+        (await c.Get("/api/profile/contact")).GetProperty("saved").GetBoolean().ShouldBeFalse();
+        (await c.Send(HttpMethod.Put, "/api/profile/contact", body: new { fullName = "Jan", email = "nie-email" })).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        (await c.Put("/api/profile/contact", body: new { fullName = "Jan Przykładowy", email = "jan@example.com", phone = "601 234 567", city = "Poznań", links = new[] { "example.com/jan" } }))
+            .GetProperty("links")[0].GetString().ShouldBe("https://example.com/jan");
+        (await c.Post("/api/profile/contact/skip")).GetProperty("saved").GetBoolean().ShouldBeTrue(); // a saved profile is never replaced by a skip
+
         // wipe
         (await c.Get("/api/wipe/challenge")).GetProperty("phrase").GetString().ShouldNotBeNullOrWhiteSpace();
         var phrase = (await c.Get("/api/wipe/challenge")).GetProperty("phrase").GetString();
         (await c.Send(HttpMethod.Post, "/api/wipe", body: new { confirmation = phrase })).StatusCode.ShouldBe(HttpStatusCode.NoContent);
+
+        // updates (disabled by default in the demo: nothing is fetched)
+        (await c.Get("/api/updates/status")).GetProperty("state").GetString().ShouldBe("disabled");
+        (await c.Post("/api/updates/check")).GetProperty("state").GetString().ShouldBe("disabled");
+        (await c.Send(HttpMethod.Post, "/api/updates/install", body: new { confirm = true })).StatusCode.ShouldBe(HttpStatusCode.Conflict);
 
         // The catch-all for unknown paths is not an endpoint of the UI.
         var routes = host.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>()
@@ -156,6 +173,8 @@ public class ApiTests
         await api.PostAsJsonAsync("/api/interview/start", new { fromScratch = false });
         foreach (var id in new[] { "goal", "experience", "skills", "constraints", "expectations" })
             await api.PostAsJsonAsync("/api/interview/answer", new { questionId = id, skip = true });
+        (await Next()).ShouldBe("contact");
+        (await api.PostAsJsonAsync("/api/profile/contact/skip", new { })).EnsureSuccessStatusCode();
         (await Next()).ShouldBe("cv");
         (await api.PostAsJsonAsync("/api/cv/import", new { name = "cv.txt", text = "x" })).EnsureSuccessStatusCode();
         (await Next()).ShouldBe("facts");

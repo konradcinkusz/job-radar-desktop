@@ -26,7 +26,7 @@ public static class CvDocxExporter
             wd.PackageProperties.Title = string.Format(t.PageTitle, doc.Contact.FullName);
 
             body.Append(Para("Title", doc.Contact.FullName));
-            var contact = string.Join(" | ", new[] { doc.Contact.Email, doc.Contact.Phone, doc.Contact.City }.Where(x => !string.IsNullOrWhiteSpace(x)));
+            var contact = string.Join(" | ", doc.Contact.HeaderItems());
             if (contact.Length > 0) body.Append(Para(null, contact));
 
             if (doc.Summary is { } s)

@@ -63,7 +63,11 @@ public static class LetterHtmlRenderer
           .Append(Html.Esc(string.Format(t.LetterTitle, contact.FullName))).Append("</title>\n<style>")
           .Append("@page{size:A4;margin:0}html,body{margin:0;background:#fff;color:#111}body{font-family:\"Segoe UI\",Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}")
           .Append(".page{width:210mm;min-height:297mm;margin:0 auto;padding:22mm}p{margin:0 0 4mm}@media print{.page{margin:0;width:auto;min-height:0}}")
-          .Append("</style>\n</head>\n<body>\n<div class=\"page\">\n<p>").Append(Html.Esc(letter.Greeting)).Append("</p>\n");
+          .Append("</style>\n</head>\n<body>\n<div class=\"page\">\n");
+        // Sender block from the user's contact profile: inserted here, locally; it was never part of the model request.
+        var header = contact.HeaderItems();
+        if (header.Count > 0) sb.Append("<p class=\"sender\">").Append(Html.Esc(contact.FullName)).Append("<br>").Append(string.Join("<br>", header.Select(Html.Esc))).Append("</p>\n");
+        sb.Append("<p>").Append(Html.Esc(letter.Greeting)).Append("</p>\n");
         foreach (var p in letter.Paragraphs) sb.Append("<p>").Append(Html.Esc(p.Text)).Append("</p>\n");
         sb.Append("<p>").Append(Html.Esc(letter.Closing)).Append("<br>").Append(Html.Esc(letter.SignedBy)).Append("</p>\n</div>\n</body>\n</html>\n");
         return sb.ToString();

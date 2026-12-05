@@ -1,0 +1,15 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsPublishable>false</IsPublishable>
+    <!-- Developer tool run with `dotnet run`; the Aspire CLI bundle is not required. -->
+    <NoWarn>$(NoWarn);ASPIRE010</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Kariera.Proxy\Kariera.Proxy.csproj" />
+    <ProjectReference Include="..\..\src\Kariera.Host\Kariera.Host.csproj" />
+    <!-- TODO(orders): add src/Kariera.Orders once it exists on main. -->
+  </ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Kariera.AppHost.Tests" /></ItemGroup>
+</Project>

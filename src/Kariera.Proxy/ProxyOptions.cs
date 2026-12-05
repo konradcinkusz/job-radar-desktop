@@ -8,7 +8,10 @@ public sealed record ModelPrice(decimal InputUsdPerMillion, decimal OutputUsdPer
 /// <summary>All proxy settings, read once from configuration (environment variables in production).</summary>
 public sealed class ProxyOptions
 {
+    /// <summary><c>mock</c> (default, <c>KARIERA-DEMO-*</c>) or <c>signed</c> (<c>KARIERA1.*</c> tokens checked with <see cref="LicensePublicKey"/>).</summary>
     public string LicenseMode { get; init; } = "mock";
+    /// <summary>Base64 of the raw 32-byte Ed25519 public key that signed licences are verified with (<c>LICENSE_PUBLIC_KEY</c>). Public, not a secret.</summary>
+    public string LicensePublicKey { get; init; } = "";
     public string AnthropicApiKey { get; init; } = "";
     public string AnthropicBaseUrl { get; init; } = "https://api.anthropic.com";
     public string ModelCheap { get; init; } = "claude-haiku-5-5";
@@ -45,6 +48,7 @@ public sealed class ProxyOptions
         return new ProxyOptions
         {
             LicenseMode = c["LICENSE_MODE"] ?? d.LicenseMode,
+            LicensePublicKey = c["LICENSE_PUBLIC_KEY"]?.Trim() ?? "",
             AnthropicApiKey = c["ANTHROPIC_API_KEY"] ?? "",
             AnthropicBaseUrl = c["ANTHROPIC_BASE_URL"] ?? d.AnthropicBaseUrl,
             ModelCheap = c["MODEL_CHEAP"] ?? d.ModelCheap,

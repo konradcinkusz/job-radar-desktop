@@ -26,10 +26,18 @@ public static class ErrorCodes
     public const string LicenseRequired = "license_required";
     public const string ConsentRequired = "consent_required";
     public const string LicenseInvalid = "license_invalid";
+    public const string LicenseExpired = "license_expired";
     public const string CreditsExhausted = "credits_exhausted";
     public const string WipeNotConfirmed = "wipe_not_confirmed";
     public const string InputMissing = "input_missing";
     public const string InputTooLarge = "input_too_large";
     public const string ImportInvalid = "import_invalid";
     public const string UnknownFormat = "unknown_format";
+    // Contact details validation (the field is named by the code).
+    public const string NameInvalid = "contact_name_invalid";
+    public const string EmailInvalid = "contact_email_invalid";
+    public const string PhoneInvalid = "contact_phone_invalid";
+    public const string CityInvalid = "contact_city_invalid";
+    public const string LinkInvalid = "contact_link_invalid";
+    public const string TooManyLinks = "contact_too_many_links";
 }

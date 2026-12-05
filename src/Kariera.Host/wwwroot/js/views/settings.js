@@ -1,15 +1,18 @@
 import { api } from '../api.js';
 import { t, td } from '../i18n.js';
+import { contactForm } from '../contact-form.js';
 import { h, clear, btn, field, check, notice, section, title, run, money, fmtDate, badge } from '../ui.js';
+import { updatesSection } from '../updates-card.js';
+import { diagnosticsSection } from '../diagnostics.js';
 
 const CONTRACTS = ['uop', 'uz', 'uod', 'b2b'];
 
 export async function render(container, ctx) {
-  const [lic, consent, criteria, portals, challenge] = await Promise.all([
-    api.get('/license'), api.get('/consent'), api.get('/settings/criteria'), api.get('/search/portals'), api.get('/wipe/challenge'),
+  const [lic, consent, contact, criteria, portals, challenge] = await Promise.all([
+    api.get('/license'), api.get('/consent'), api.get('/profile/contact'), api.get('/settings/criteria'), api.get('/search/portals'), api.get('/wipe/challenge'),
   ]);
   container.append(title(t('settings.title')),
-    accountSection(lic), consentSection(consent, ctx), criteriaSection(criteria), portalsSection(portals), dataSection(ctx), wipeSection(challenge.phrase));
+    accountSection(lic), consentSection(consent, ctx), section(t('contact.title'), h('p', { class: 'muted' }, t('contact.explain')), contactForm(contact).el), criteriaSection(criteria), portalsSection(portals), await updatesSection(ctx), dataSection(ctx), diagnosticsSection(), wipeSection(challenge.phrase));
 }
 
 function accountSection(lic) {
@@ -17,7 +20,7 @@ function accountSection(lic) {
   return section(t('settings.accountTitle'),
     h('dl', null,
       h('dt', null, t('settings.licenseId')), h('dd', null, lic.licenseId ?? t('settings.none')),
-      h('dt', null, t('settings.expires')), h('dd', null, lic.expires ? fmtDate(lic.expires) : t('settings.none')),
+      h('dt', null, t('settings.expires')), h('dd', null, lic.expires ? fmtDate(lic.expires) + (new Date(lic.expires) < new Date() ? ' (' + t('settings.expired') + ')' : '') : t('settings.none')),
       h('dt', null, t('settings.credits')), h('dd', null, t('credits.remaining', { amount: money(c.remainingGrosze), included: money(c.includedGrosze) }))),
     h('meter', { min: '0', max: String(c.includedGrosze), value: String(c.remainingGrosze), 'aria-label': t('settings.creditsMeter') }),
     h('p', { class: 'muted' }, t('settings.creditsExplain')));

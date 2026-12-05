@@ -33,7 +33,7 @@ var app = HostApp.Create(args, (services, configuration) => services.AddKarieraS
 
 | Interface | Real implementation | Modules behind it |
 |---|---|---|
-| `ILicenseService` | `RealLicenseService`: stores the key, validates it with `GET /v1/license`, credits from the proxy (cached from every step reply) | Gateway.Client |
+| `ILicenseService` | `RealLicenseService`: stores the key, validates it with `GET /v1/license`, credits from the proxy (cached from every step reply). A signed `KARIERA1.*` key is first verified offline (signature and expiry, public key `Kariera:License:PublicKey`) | Gateway.Client, Signing |
 | `ISettingsService` | `RealSettingsService`: criteria, consent, passphrase-protected export/import | Storage |
 | `IProfileService` | `RealProfileService`: interview (`InterviewEngine`, scope guard, crisis protocol), CV import (`CvImporter`, `FactExtractor`) | Profile |
 | `IFactsService` | `RealFactsService` over `FactApprovalService` | Profile |
@@ -67,14 +67,14 @@ All paths are under `/api`. JSON is camelCase; enums are camelCase strings. `Api
 | Method, path | Request | Response | Notes |
 |---|---|---|---|
 | `GET /health` | | `{status:"ok"}` | |
-| `GET /onboarding` | | `OnboardingState` | `nextStep`: `license`, `consent`, `interview`, `cv`, `facts`, `done`. When the interview was completed "from scratch" the CV step is skipped. |
+| `GET /onboarding` | | `OnboardingState` | `nextStep`: `license`, `consent`, `interview`, `contact`, `cv`, `facts`, `done` (`contact` is skippable; `contactDecided` is true once saved or skipped). When the interview was completed "from scratch" the CV step is skipped. |
 
 ### Licence, consent, settings
 
 | Method, path | Request | Response | Errors |
 |---|---|---|---|
 | `GET /license` | | `LicenseDto` | |
-| `POST /license/activate` | `ActivateLicenseRequest` | `LicenseDto` | 400 `input_missing`, 400 `license_invalid` (stub accepts `KARIERA-DEMO-<3..32 alphanumerics>`) |
+| `POST /license/activate` | `ActivateLicenseRequest` | `LicenseDto` | 400 `input_missing`, 400 `license_invalid`, 400 `license_expired` (signed key past its expiry, refused offline before the proxy is called); stub accepts `KARIERA-DEMO-<3..32 alphanumerics>` |
 | `GET /consent` | | `ConsentDto` | |
 | `PUT /consent` | `SetConsentRequest` | `ConsentDto` | |
 | `GET /settings/criteria` | | `SearchCriteria` (Core) | |
@@ -93,6 +93,9 @@ All paths are under `/api`. JSON is camelCase; enums are camelCase strings. `Api
 | `POST /interview/answer` **AI** | `InterviewAnswerRequest` (for `choice`/`multi` the text is the option id or ids, comma separated) | `InterviewStateDto` (`safetyNotice:"crisis"` when the scope guard stops; nothing is stored) | 400 `interview_not_started`, `question_unexpected`, `answer_invalid`, `answer_out_of_scope` |
 | `GET /cv/sources` | | `SourceDto[]` | |
 | `POST /cv/import` **AI** | `CvImportRequest` (exactly one of `text`, `contentBase64`; text up to 200 000 characters) | `CvImportResult` | 400 `input_missing`, 413 `input_too_large` |
+| `GET /profile/contact` | | `ContactStateDto` (`saved`, `skipped`, `fullName`, `email`, `phone`, `city`, `links`) | The user's own contact details, encrypted in the store. They head the CV and letter locally and are masked in every model call; never sent to the proxy. |
+| `PUT /profile/contact` | `ContactProfile` (`fullName` required, two or more words, up to 80; `email` up to 120; `phone` 9-15 digits; `city` up to 60; `links` up to 5 http(s) addresses, a missing scheme becomes https) | `ContactStateDto` | 400 `contact_name_invalid`, `contact_email_invalid`, `contact_phone_invalid`, `contact_city_invalid`, `contact_link_invalid`, `contact_too_many_links` |
+| `POST /profile/contact/skip` | | `ContactStateDto` | Wizard: continue without contact details. A saved profile is never replaced by a skip. Without a profile the host falls back to masking a name-like first line of an imported CV (fallback only). |
 
 ### Facts, directions
 
@@ -142,6 +145,30 @@ All paths are under `/api`. JSON is camelCase; enums are camelCase strings. `Api
 | `DELETE /applications/{id}` | | 204 | 404 |
 | `GET /prep/{offerId}` | | `InterviewPrepDto` | 404 |
 | `PUT /prep/{offerId}/answers/{questionId}` | `SaveAnswerRequest` | `InterviewPrepDto` | 404 |
+
+### Diagnostics (support pack)
+
+Content-free support pack, see [SUPPORT.md](SUPPORT.md). Both endpoints need the host token like every other route. The app never uploads the pack.
+
+| Method, path | Request | Response | Errors |
+|---|---|---|---|
+| `GET /diagnostics/preview` | | `{ fileName, zipBytes, fileLogging, items: [{ id, fileName, content }] }`: every file of the pack with its full content; no network call | 500 `diagnostics_blocked` |
+| `POST /diagnostics/export` | `{ checkProxy?: bool }` (default `false`; `true` makes one `GET /health` to the proxy, no body, no licence token) | `application/zip` attachment `kariera-diagnostics-<yyyyMMdd-HHmm>.zip` | 500 `diagnostics_blocked` (the leak guard refused the pack) |
+| `DELETE /diagnostics/logs` | | 204; empties the log files and the in-memory buffer | |
+
+### Updates (in-app update)
+
+Implemented by `Kariera.Updates`; the host only exposes it. **Disabled by default**: with an empty `Kariera:Updates:ManifestUrl` or `Kariera:Updates:PublicKey` nothing is fetched. Configuration: `ManifestUrl` (HTTPS address of `update.json`), `PublicKey` (text of the minisign `.pub` file), `DownloadHosts` (comma-separated extra hosts the installer may come from; the manifest host is always allowed, no other host is), `CurrentVersion` (override of the assembly version, for tests).
+
+| Method, path | Request | Response | Errors |
+|---|---|---|---|
+| `GET /updates/status` | | `UpdateStatusDto` (last known state, no network) | |
+| `POST /updates/check` | | `UpdateStatusDto` (fetches manifest and signature, plain GET) | |
+| `POST /updates/install` | `InstallUpdateRequest(Confirm)` | 204 after the verified installer was started | 400 `update_confirmation_required` unless `confirm` is `true`; 409 `update_disabled`, `update_not_available`; 502 `update_network`, `update_signature_invalid`, `update_manifest_invalid`, `update_host_not_allowed`, `update_too_large`, `update_hash_mismatch`; 500 `update_launch_failed` |
+
+`UpdateStatusDto(Enabled, InstalledVersion, State, LatestVersion?, Notes?, Size?, PublishedAt?, Error?)`; `State` is `disabled`, `notChecked`, `upToDate`, `available`, `intermediateRequired`, `rejected` or `failed`. `Notes`, `Size` and `PublishedAt` are filled only when the release is `available` or `intermediateRequired`.
+
+Rules (all tested): the manifest is trusted only after the minisign signature verifies with the configured key (`Kariera.Signing`) and the trusted comment equals `kariera <version> <sha256>`; every field is validated (schema 1, strict `MAJOR.MINOR.PATCH`, HTTPS URL, 64 lowercase hex, size within the limit, installer host allowed). A bad manifest means no installer download. The installer goes to a new temporary folder, is cut off at the announced size (limit 300 MiB), and its length and SHA-256 must match; on any mismatch the file is deleted and nothing runs. A version older than `minimumVersion` is `intermediateRequired` and cannot be installed directly (see `docs/INSTALLER.md` section 6). The installer is started only by `POST /updates/install` with `confirm: true` (the UI requires a ticked confirmation box), and the install re-checks the manifest instead of trusting an earlier result. Requests carry no body, cookies, headers or identifiers and follow no redirects. On Windows `WindowsInstallerLauncher` starts the installer; elsewhere `FakeInstallerLauncher` records the path and starts nothing.
 
 ## DTOs
 
@@ -204,9 +231,10 @@ Static files, no build step, no external resource.
 | `wwwroot/i18n/pl.json` | **all** UI texts; `{name}` placeholders; families such as `factKind.*`, `warning.*`, `error.*` for texts built from codes |
 | `wwwroot/js/main.js` | hash router (`#/today`, `#/offers/O-1`, `#/cv/doc/doc-1` …), credits bar, focus and announcement of each screen's `h1` |
 | `wwwroot/js/{api,i18n,ui}.js` | API client (sends the CSRF header), `t()`/`td()` lookups, DOM helpers (`h`, `field`, `check` always produce labelled controls; text is never inserted as HTML) |
+| `wwwroot/js/diagnostics.js` | the "Pomoc techniczna" card of Ustawienia: list of pack files first, then save (see SUPPORT.md) |
 | `wwwroot/js/views/*.js` | `wizard`, `facts` (one fact per screen with its quote), `today`, `offers`, `cv`, `paths`, `applications`, `interview`, `settings` |
 
-Screens: first-run wizard (introduction, licence key, consent with a plain explanation of what leaves the computer, short interview with "no CV" path and the crisis card, CV upload or paste, fact approval) shown until `onboarding.complete`; then **Dzisiaj** (to-do, new offers with the reason, search now), **Oferty** (list by view, import of pasted text, offer detail with warnings, requirement → evidence → gap table, actions), **Moje CV** (documents, facts with quotes, new document, document preview with per-change approval, PDF/DOCX download), **Ścieżki** (directions with evidence, gaps, demand with source, trainings, support), **Aplikacje** (reminders, board by status, add), **Rozmowa** (questions from the offer, answers only from approved facts, coverage), **Ustawienia** (licence and credits, AI consent switch, criteria, portal switches, export/import, "Usuń wszystko" with the typed phrase).
+Screens: first-run wizard (introduction, licence key, consent with a plain explanation of what leaves the computer, short interview with "no CV" path and the crisis card, CV upload or paste, fact approval) shown until `onboarding.complete`; then **Dzisiaj** (to-do, new offers with the reason, search now), **Oferty** (list by view, import of pasted text, offer detail with warnings, requirement → evidence → gap table, actions), **Moje CV** (documents, facts with quotes, new document, document preview with per-change approval, PDF/DOCX download), **Ścieżki** (directions with evidence, gaps, demand with source, trainings, support), **Aplikacje** (reminders, board by status, add), **Rozmowa** (questions from the offer, answers only from approved facts, coverage), **Ustawienia** (licence and credits, AI consent switch, criteria, portal switches, updates card, export/import, "Usuń wszystko" with the typed phrase).
 
 Accessibility: `lang="pl"`, skip link, landmarks (`banner` region, `nav`, `main`), every control has a `<label>` (a test forbids building controls without the helpers), `aria-current` on the active tab, `aria-pressed` on toggles, `role="switch"` on switches, `role="alert"` on errors, a polite live region, focus moved to the screen title after navigation, the whole UI is usable with the keyboard (native buttons, links, inputs), visible focus ring, no animation.
 

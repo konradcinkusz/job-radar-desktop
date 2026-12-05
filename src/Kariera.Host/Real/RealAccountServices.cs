@@ -2,6 +2,8 @@ using Kariera.Contracts;
 using Kariera.Core.Abstractions;
 using Kariera.Core.Domain;
 using Kariera.Gateway.Client;
+using Kariera.Host.Composition;
+using Kariera.Signing;
 using Kariera.Host.Services;
 using Kariera.Offers.Identity;
 using Kariera.Profile.Facts;
@@ -10,8 +12,8 @@ using Kariera.Tracking;
 
 namespace Kariera.Host.Real;
 
-/// <summary>Licence activation against the proxy (<c>GET /v1/license</c>) and the credits display. The key is kept in the encrypted store; credits come from the proxy, never from local counting.</summary>
-internal sealed class RealLicenseService(IKarieraStore store, IGatewayClient gateway, CreditsCache credits) : ILicenseService
+/// <summary>Licence activation against the proxy (<c>GET /v1/license</c>) and the credits display. The key is kept in the encrypted store; credits come from the proxy, never from local counting. A signed <c>KARIERA1.*</c> key is verified offline (signature and expiry, public key from <see cref="KarieraOptions.LicensePublicKey"/>) before the proxy is called; <c>KARIERA-DEMO-*</c> keys skip that step.</summary>
+internal sealed class RealLicenseService(IKarieraStore store, IGatewayClient gateway, CreditsCache credits, KarieraOptions options, IClock clock) : ILicenseService
 {
     private static readonly CreditsInfo Zero = new(0, 0, 0);
     private static readonly TimeSpan RetryAfterFailure = TimeSpan.FromMinutes(1);
@@ -34,6 +36,7 @@ internal sealed class RealLicenseService(IKarieraStore store, IGatewayClient gat
     {
         key = key?.Trim() ?? "";
         if (key.Length == 0) throw ApiException.Invalid(ErrorCodes.InputMissing);
+        var offline = VerifyOffline(key);
         var previous = await store.GetAsync<LicenseRecord>(HostCollections.Settings, HostCollections.LicenseId, ct);
         // The gateway client reads the key from the store, so the candidate is stored first and rolled back when the proxy refuses it.
         await store.SaveAsync(HostCollections.Settings, HostCollections.LicenseId, new LicenseRecord(key, null, null), ct);
@@ -41,7 +44,7 @@ internal sealed class RealLicenseService(IKarieraStore store, IGatewayClient gat
         {
             var status = await gateway.GetLicenseAsync(ct);
             if (!status.Valid) throw new LicenseException(GatewayErrorCodes.LicenseInvalid, status.Reason ?? "The licence is not valid.");
-            var record = new LicenseRecord(key, status.LicenseId, status.Expires);
+            var record = new LicenseRecord(key, status.LicenseId, status.Expires ?? offline?.ExpiresAt);
             await store.SaveAsync(HostCollections.Settings, HostCollections.LicenseId, record, ct);
             credits.Report(status.Credits);
             return new LicenseDto(true, record.LicenseId, record.Expires, status.Credits);
@@ -54,6 +57,16 @@ internal sealed class RealLicenseService(IKarieraStore store, IGatewayClient gat
             if (GatewayErrorMapping.Map(e) is { } mapped) throw mapped;
             throw;
         }
+    }
+
+    /// <summary>For a signed key: checks signature and expiry without the network and returns the payload. A forged, malformed or unverifiable key is <c>license_invalid</c>, an expired one <c>license_expired</c>. Other keys return null.</summary>
+    private LicensePayload? VerifyOffline(string key)
+    {
+        if (!LicenseToken.LooksSigned(key)) return null;
+        if (!LicenseKeys.TryParsePublicKey(options.LicensePublicKey, out var publicKey)) throw ApiException.Invalid(ErrorCodes.LicenseInvalid);
+        var result = LicenseToken.Verify(key, publicKey, clock.UtcNow);
+        return result.IsValid ? result.Payload
+            : throw ApiException.Invalid(result.Failure == LicenseTokenFailure.Expired ? ErrorCodes.LicenseExpired : ErrorCodes.LicenseInvalid);
     }
 }
 

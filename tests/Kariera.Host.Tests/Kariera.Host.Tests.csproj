@@ -8,4 +8,9 @@
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
   </ItemGroup>
   <ItemGroup><ProjectReference Include="..\..\src\Kariera.Host\Kariera.Host.csproj" /></ItemGroup>
+  <!-- Synthetic signed releases for the updater endpoint tests, shared with Kariera.Updates.Tests. -->
+  <ItemGroup>
+    <Compile Include="..\Kariera.Updates.Tests\Support.cs" LinkBase="Shared" />
+    <Compile Include="..\Kariera.Updates.Tests\TestMinisignSigner.cs" LinkBase="Shared" />
+  </ItemGroup>
 </Project>

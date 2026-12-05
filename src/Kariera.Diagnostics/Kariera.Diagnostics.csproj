@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Content-free diagnostics: a whitelisted structured log and a support pack that holds numbers, versions and codes only. No network, no model. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Kariera.Core\Kariera.Core.csproj" />
+    <ProjectReference Include="..\Kariera.Pseudonymization\Kariera.Pseudonymization.csproj" />
+  </ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Kariera.Diagnostics.Tests" /></ItemGroup>
+</Project>
