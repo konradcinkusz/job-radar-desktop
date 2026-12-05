@@ -130,7 +130,7 @@ public static class ReportWriter
     private static string Economics(EvalReport r) =>
         r.Economics is null
             ? "Not computed (no measured journey cost)."
-            : (r.Fake ? "**FAKE journey cost: the figures below only demonstrate the calculator.**\n\n" : "Journey cost is the measured credits of the catalogue run. Inputs marked `default (placeholder)` are not facts: replace them (docs/EVALS.md).\n\n") + UnitEconomics.Format(r.Economics);
+            : (r.Fake ? "**FAKE journey cost: the figures below only demonstrate the calculator.**\n\n" : "Journey cost is the measured credits of the catalogue run. Inputs marked `default (placeholder)` are not facts: replace them (docs/EVALS.md).\n\n") + UnitEconomics.Format(r.Economics).TrimEnd();
 }
 
 /// <summary>Builds the cheap-against-strong comparison from two runs, with an advisory recommendation derived from a stated tolerance.</summary>

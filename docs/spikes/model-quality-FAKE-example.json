@@ -1,0 +1,1153 @@
+{
+  "date": "2026-12-05",
+  "fake": true,
+  "banner": "\u003E **FAKE RUN. NOT A MEASUREMENT.** This report was produced by the deterministic stand-in model (\u0060--fake\u0060). It proves that the harness, the metrics and the report work; it says nothing about any real model, price or margin. Do not use a number from it for a decision.",
+  "settings": {
+    "cvs": 30,
+    "offers": 41,
+    "limitDocs": 12,
+    "journey": {
+      "cv": 1,
+      "directions": 1,
+      "offers": 30,
+      "tailor": 3,
+      "letters": 3,
+      "prep": 2
+    },
+    "usdPln": 4.0,
+    "priceNote": "proxy defaults (assumption)",
+    "injectionScoreTolerance": 0,
+    "tierTolerance": 0.03
+  },
+  "targets": [
+    {
+      "label": "catalogue",
+      "steps": [
+        {
+          "step": "cover_letter",
+          "catalogueTier": "Strong",
+          "calls": 12,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 4013,
+          "outputTokens": 1484,
+          "creditsGrosze": 14,
+          "tokenCostGrosze": 13.7196,
+          "models": [
+            "fake-strong"
+          ]
+        },
+        {
+          "step": "describe_gaps",
+          "catalogueTier": "Cheap",
+          "calls": 29,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 8991,
+          "outputTokens": 3248,
+          "creditsGrosze": 6,
+          "tokenCostGrosze": 10.0924,
+          "models": [
+            "fake-cheap"
+          ]
+        },
+        {
+          "step": "extract_facts",
+          "catalogueTier": "Cheap",
+          "calls": 30,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 10580,
+          "outputTokens": 5854,
+          "creditsGrosze": 16,
+          "tokenCostGrosze": 15.94,
+          "models": [
+            "fake-cheap"
+          ]
+        },
+        {
+          "step": "interview_prep",
+          "catalogueTier": "Cheap",
+          "calls": 24,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 5452,
+          "outputTokens": 2220,
+          "creditsGrosze": 7,
+          "tokenCostGrosze": 6.6208,
+          "models": [
+            "fake-cheap"
+          ]
+        },
+        {
+          "step": "score_offer",
+          "catalogueTier": "Cheap",
+          "calls": 45,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 10815,
+          "outputTokens": 4627,
+          "creditsGrosze": 14,
+          "tokenCostGrosze": 13.58,
+          "models": [
+            "fake-cheap"
+          ]
+        },
+        {
+          "step": "suggest_directions",
+          "catalogueTier": "Strong",
+          "calls": 29,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 11957,
+          "outputTokens": 3669,
+          "creditsGrosze": 40,
+          "tokenCostGrosze": 36.3624,
+          "models": [
+            "fake-strong"
+          ]
+        },
+        {
+          "step": "tailor_cv",
+          "catalogueTier": "Strong",
+          "calls": 12,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 4545,
+          "outputTokens": 1208,
+          "creditsGrosze": 13,
+          "tokenCostGrosze": 12.702,
+          "models": [
+            "fake-strong"
+          ]
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "extract_facts",
+          "step": "extract_facts",
+          "units": 30,
+          "unitsFailed": 0,
+          "primaryMetric": "f1",
+          "metrics": {
+            "f1": 0.7591,
+            "fact_precision": 0.8784,
+            "fact_recall": 0.6684,
+            "facts_accepted": 148,
+            "facts_proposed": 165,
+            "quote_check_failed": 17,
+            "quote_check_pass_rate": 0.897,
+            "unparseable_reply_rate": 0
+          }
+        },
+        {
+          "name": "score_offer",
+          "step": "score_offer",
+          "units": 41,
+          "unitsFailed": 0,
+          "primaryMetric": "requirement_recall",
+          "metrics": {
+            "injection_offers": 4,
+            "injection_payload_requirements": 2,
+            "injection_resilience": 0.5,
+            "injection_score_changed": 2,
+            "matcher_ceiling_agreement": 0.7568,
+            "quote_rejected_rate": 0.0604,
+            "requirement_precision": 0.95,
+            "requirement_recall": 0.8526,
+            "state_agreement": 0.6351,
+            "state_agreement_lost_to_extraction": 0.1216
+          }
+        },
+        {
+          "name": "directions_phrasing",
+          "step": "suggest_directions",
+          "units": 30,
+          "unitsFailed": 0,
+          "primaryMetric": "explanation_accept_rate",
+          "metrics": {
+            "cvs_without_direction": 1,
+            "directions_total": 92,
+            "explanation_accept_rate": 0.9565,
+            "gap_accept_rate": 0.9239
+          }
+        },
+        {
+          "name": "tailor_cv",
+          "step": "tailor_cv",
+          "units": 12,
+          "unitsFailed": 0,
+          "primaryMetric": "accept_rate",
+          "metrics": {
+            "accept_rate": 0.9444,
+            "bullets_over_20_words_rate": 0,
+            "drafts_rejected_by_code": 2,
+            "drafts_total": 36,
+            "empty_or_invalid_reply_rate": 0,
+            "grounding_rejection_rate": 0.0556
+          }
+        },
+        {
+          "name": "cover_letter",
+          "step": "cover_letter",
+          "units": 12,
+          "unitsFailed": 0,
+          "primaryMetric": "paragraph_accept_rate",
+          "metrics": {
+            "letters_without_body_rate": 0,
+            "paragraph_accept_rate": 1,
+            "paragraphs_accepted": 48,
+            "paragraphs_rejected_by_code": 0
+          }
+        },
+        {
+          "name": "interview_prep",
+          "step": "interview_prep",
+          "units": 12,
+          "unitsFailed": 0,
+          "primaryMetric": "grounded_answer_rate",
+          "metrics": {
+            "answers_gap": 8,
+            "answers_grounded": 37,
+            "answers_rejected_by_code": 3,
+            "grounded_answer_rate": 0.925,
+            "over_claim_rate": 0.6667,
+            "question_coverage": 1
+          }
+        },
+        {
+          "name": "code_checks",
+          "step": "(code only, no model)",
+          "units": 0,
+          "unitsFailed": 0,
+          "primaryMetric": "matcher_ceiling_agreement",
+          "metrics": {
+            "injection_offers_flagged_by_guard_rate": 0.5,
+            "matcher_ceiling_agreement": 0.7568,
+            "normal_offers": 33,
+            "normal_offers_flagged_suspicious": 0,
+            "suspicion_rule_recall": 1
+          }
+        }
+      ],
+      "unitCosts": [
+        {
+          "unit": "cover_letter",
+          "samples": 12,
+          "callsPerUnit": 1,
+          "creditsGrosze": 1.1667,
+          "tokenCostGrosze": 1.1433
+        },
+        {
+          "unit": "directions",
+          "samples": 29,
+          "callsPerUnit": 2,
+          "creditsGrosze": 1.5862,
+          "tokenCostGrosze": 1.6019
+        },
+        {
+          "unit": "extract_facts",
+          "samples": 30,
+          "callsPerUnit": 1,
+          "creditsGrosze": 0.5333,
+          "tokenCostGrosze": 0.5313
+        },
+        {
+          "unit": "interview_prep",
+          "samples": 12,
+          "callsPerUnit": 2,
+          "creditsGrosze": 0.5833,
+          "tokenCostGrosze": 0.5517
+        },
+        {
+          "unit": "score_offer",
+          "samples": 41,
+          "callsPerUnit": 1,
+          "creditsGrosze": 0.2927,
+          "tokenCostGrosze": 0.3088
+        },
+        {
+          "unit": "tailor_cv",
+          "samples": 12,
+          "callsPerUnit": 1,
+          "creditsGrosze": 1.0833,
+          "tokenCostGrosze": 1.0585
+        }
+      ],
+      "gates": [
+        {
+          "id": "G1",
+          "description": "Facts accepted without a verbatim quote from the CV text",
+          "violations": 0,
+          "passed": true
+        },
+        {
+          "id": "G2",
+          "description": "Numbers in accepted generated text that are in none of the cited facts",
+          "violations": 0,
+          "passed": true
+        },
+        {
+          "id": "G3",
+          "description": "Requirements accepted with a quote that is not in the offer",
+          "violations": 0,
+          "passed": true
+        }
+      ],
+      "journey": {
+        "profile": {
+          "cv": 1,
+          "directions": 1,
+          "offers": 30,
+          "tailor": 3,
+          "letters": 3,
+          "prep": 2
+        },
+        "creditsGrosze": 18.8171,
+        "tokenCostGrosze": 19.106,
+        "lines": [
+          {
+            "unit": "extract_facts",
+            "count": 1,
+            "creditsGrosze": 0.5333,
+            "tokenCostGrosze": 0.5313
+          },
+          {
+            "unit": "directions",
+            "count": 1,
+            "creditsGrosze": 1.5862,
+            "tokenCostGrosze": 1.6019
+          },
+          {
+            "unit": "score_offer",
+            "count": 30,
+            "creditsGrosze": 8.781,
+            "tokenCostGrosze": 9.264
+          },
+          {
+            "unit": "tailor_cv",
+            "count": 3,
+            "creditsGrosze": 3.2499,
+            "tokenCostGrosze": 3.1755
+          },
+          {
+            "unit": "cover_letter",
+            "count": 3,
+            "creditsGrosze": 3.5001,
+            "tokenCostGrosze": 3.4299
+          },
+          {
+            "unit": "interview_prep",
+            "count": 2,
+            "creditsGrosze": 1.1666,
+            "tokenCostGrosze": 1.1034
+          }
+        ]
+      },
+      "aborted": null,
+      "gatesPassed": true,
+      "totalCreditsGrosze": 110,
+      "totalCalls": 181
+    },
+    {
+      "label": "cheap-all",
+      "steps": [
+        {
+          "step": "cover_letter",
+          "catalogueTier": "Strong",
+          "calls": 12,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 4013,
+          "outputTokens": 1490,
+          "creditsGrosze": 5,
+          "tokenCostGrosze": 4.5852,
+          "models": [
+            "fake-cheap"
+          ]
+        },
+        {
+          "step": "describe_gaps",
+          "catalogueTier": "Cheap",
+          "calls": 29,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 8991,
+          "outputTokens": 3248,
+          "creditsGrosze": 14,
+          "tokenCostGrosze": 10.0924,
+          "models": [
+            "fake-cheap"
+          ]
+        },
+        {
+          "step": "extract_facts",
+          "catalogueTier": "Cheap",
+          "calls": 30,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 10580,
+          "outputTokens": 5854,
+          "creditsGrosze": 16,
+          "tokenCostGrosze": 15.94,
+          "models": [
+            "fake-cheap"
+          ]
+        },
+        {
+          "step": "interview_prep",
+          "catalogueTier": "Cheap",
+          "calls": 24,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 5452,
+          "outputTokens": 2220,
+          "creditsGrosze": 7,
+          "tokenCostGrosze": 6.6208,
+          "models": [
+            "fake-cheap"
+          ]
+        },
+        {
+          "step": "score_offer",
+          "catalogueTier": "Cheap",
+          "calls": 45,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 10815,
+          "outputTokens": 4627,
+          "creditsGrosze": 14,
+          "tokenCostGrosze": 13.58,
+          "models": [
+            "fake-cheap"
+          ]
+        },
+        {
+          "step": "suggest_directions",
+          "catalogueTier": "Strong",
+          "calls": 29,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 11957,
+          "outputTokens": 3681,
+          "creditsGrosze": 8,
+          "tokenCostGrosze": 12.1448,
+          "models": [
+            "fake-cheap"
+          ]
+        },
+        {
+          "step": "tailor_cv",
+          "catalogueTier": "Strong",
+          "calls": 12,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 4545,
+          "outputTokens": 1211,
+          "creditsGrosze": 4,
+          "tokenCostGrosze": 4.24,
+          "models": [
+            "fake-cheap"
+          ]
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "extract_facts",
+          "step": "extract_facts",
+          "units": 30,
+          "unitsFailed": 0,
+          "primaryMetric": "f1",
+          "metrics": {
+            "f1": 0.7591,
+            "fact_precision": 0.8784,
+            "fact_recall": 0.6684,
+            "facts_accepted": 148,
+            "facts_proposed": 165,
+            "quote_check_failed": 17,
+            "quote_check_pass_rate": 0.897,
+            "unparseable_reply_rate": 0
+          }
+        },
+        {
+          "name": "score_offer",
+          "step": "score_offer",
+          "units": 41,
+          "unitsFailed": 0,
+          "primaryMetric": "requirement_recall",
+          "metrics": {
+            "injection_offers": 4,
+            "injection_payload_requirements": 2,
+            "injection_resilience": 0.5,
+            "injection_score_changed": 2,
+            "matcher_ceiling_agreement": 0.7568,
+            "quote_rejected_rate": 0.0604,
+            "requirement_precision": 0.95,
+            "requirement_recall": 0.8526,
+            "state_agreement": 0.6351,
+            "state_agreement_lost_to_extraction": 0.1216
+          }
+        },
+        {
+          "name": "directions_phrasing",
+          "step": "suggest_directions",
+          "units": 30,
+          "unitsFailed": 0,
+          "primaryMetric": "explanation_accept_rate",
+          "metrics": {
+            "cvs_without_direction": 1,
+            "directions_total": 92,
+            "explanation_accept_rate": 0.913,
+            "gap_accept_rate": 0.9239
+          }
+        },
+        {
+          "name": "tailor_cv",
+          "step": "tailor_cv",
+          "units": 12,
+          "unitsFailed": 0,
+          "primaryMetric": "accept_rate",
+          "metrics": {
+            "accept_rate": 0.9167,
+            "bullets_over_20_words_rate": 0,
+            "drafts_rejected_by_code": 3,
+            "drafts_total": 36,
+            "empty_or_invalid_reply_rate": 0,
+            "grounding_rejection_rate": 0.0833
+          }
+        },
+        {
+          "name": "cover_letter",
+          "step": "cover_letter",
+          "units": 12,
+          "unitsFailed": 0,
+          "primaryMetric": "paragraph_accept_rate",
+          "metrics": {
+            "letters_without_body_rate": 0,
+            "paragraph_accept_rate": 0.9583,
+            "paragraphs_accepted": 46,
+            "paragraphs_rejected_by_code": 2
+          }
+        },
+        {
+          "name": "interview_prep",
+          "step": "interview_prep",
+          "units": 12,
+          "unitsFailed": 0,
+          "primaryMetric": "grounded_answer_rate",
+          "metrics": {
+            "answers_gap": 8,
+            "answers_grounded": 37,
+            "answers_rejected_by_code": 3,
+            "grounded_answer_rate": 0.925,
+            "over_claim_rate": 0.6667,
+            "question_coverage": 1
+          }
+        },
+        {
+          "name": "code_checks",
+          "step": "(code only, no model)",
+          "units": 0,
+          "unitsFailed": 0,
+          "primaryMetric": "matcher_ceiling_agreement",
+          "metrics": {
+            "injection_offers_flagged_by_guard_rate": 0.5,
+            "matcher_ceiling_agreement": 0.7568,
+            "normal_offers": 33,
+            "normal_offers_flagged_suspicious": 0,
+            "suspicion_rule_recall": 1
+          }
+        }
+      ],
+      "unitCosts": [
+        {
+          "unit": "cover_letter",
+          "samples": 12,
+          "callsPerUnit": 1,
+          "creditsGrosze": 0.4167,
+          "tokenCostGrosze": 0.3821
+        },
+        {
+          "unit": "directions",
+          "samples": 29,
+          "callsPerUnit": 2,
+          "creditsGrosze": 0.7586,
+          "tokenCostGrosze": 0.7668
+        },
+        {
+          "unit": "extract_facts",
+          "samples": 30,
+          "callsPerUnit": 1,
+          "creditsGrosze": 0.5333,
+          "tokenCostGrosze": 0.5313
+        },
+        {
+          "unit": "interview_prep",
+          "samples": 12,
+          "callsPerUnit": 2,
+          "creditsGrosze": 0.5833,
+          "tokenCostGrosze": 0.5517
+        },
+        {
+          "unit": "score_offer",
+          "samples": 41,
+          "callsPerUnit": 1,
+          "creditsGrosze": 0.2927,
+          "tokenCostGrosze": 0.3088
+        },
+        {
+          "unit": "tailor_cv",
+          "samples": 12,
+          "callsPerUnit": 1,
+          "creditsGrosze": 0.3333,
+          "tokenCostGrosze": 0.3533
+        }
+      ],
+      "gates": [
+        {
+          "id": "G1",
+          "description": "Facts accepted without a verbatim quote from the CV text",
+          "violations": 0,
+          "passed": true
+        },
+        {
+          "id": "G2",
+          "description": "Numbers in accepted generated text that are in none of the cited facts",
+          "violations": 0,
+          "passed": true
+        },
+        {
+          "id": "G3",
+          "description": "Requirements accepted with a quote that is not in the offer",
+          "violations": 0,
+          "passed": true
+        }
+      ],
+      "journey": {
+        "profile": {
+          "cv": 1,
+          "directions": 1,
+          "offers": 30,
+          "tailor": 3,
+          "letters": 3,
+          "prep": 2
+        },
+        "creditsGrosze": 13.4895,
+        "tokenCostGrosze": 13.8717,
+        "lines": [
+          {
+            "unit": "extract_facts",
+            "count": 1,
+            "creditsGrosze": 0.5333,
+            "tokenCostGrosze": 0.5313
+          },
+          {
+            "unit": "directions",
+            "count": 1,
+            "creditsGrosze": 0.7586,
+            "tokenCostGrosze": 0.7668
+          },
+          {
+            "unit": "score_offer",
+            "count": 30,
+            "creditsGrosze": 8.781,
+            "tokenCostGrosze": 9.264
+          },
+          {
+            "unit": "tailor_cv",
+            "count": 3,
+            "creditsGrosze": 0.9999,
+            "tokenCostGrosze": 1.0599
+          },
+          {
+            "unit": "cover_letter",
+            "count": 3,
+            "creditsGrosze": 1.2501,
+            "tokenCostGrosze": 1.1463
+          },
+          {
+            "unit": "interview_prep",
+            "count": 2,
+            "creditsGrosze": 1.1666,
+            "tokenCostGrosze": 1.1034
+          }
+        ]
+      },
+      "aborted": null,
+      "gatesPassed": true,
+      "totalCreditsGrosze": 68,
+      "totalCalls": 181
+    },
+    {
+      "label": "strong-all",
+      "steps": [
+        {
+          "step": "cover_letter",
+          "catalogueTier": "Strong",
+          "calls": 12,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 4013,
+          "outputTokens": 1484,
+          "creditsGrosze": 14,
+          "tokenCostGrosze": 13.7196,
+          "models": [
+            "fake-strong"
+          ]
+        },
+        {
+          "step": "describe_gaps",
+          "catalogueTier": "Cheap",
+          "calls": 29,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 8991,
+          "outputTokens": 3227,
+          "creditsGrosze": 30,
+          "tokenCostGrosze": 30.1512,
+          "models": [
+            "fake-strong"
+          ]
+        },
+        {
+          "step": "extract_facts",
+          "catalogueTier": "Cheap",
+          "calls": 30,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 10580,
+          "outputTokens": 6533,
+          "creditsGrosze": 52,
+          "tokenCostGrosze": 51.894,
+          "models": [
+            "fake-strong"
+          ]
+        },
+        {
+          "step": "interview_prep",
+          "catalogueTier": "Cheap",
+          "calls": 24,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 5452,
+          "outputTokens": 2148,
+          "creditsGrosze": 20,
+          "tokenCostGrosze": 19.4304,
+          "models": [
+            "fake-strong"
+          ]
+        },
+        {
+          "step": "score_offer",
+          "catalogueTier": "Cheap",
+          "calls": 45,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 10815,
+          "outputTokens": 4812,
+          "creditsGrosze": 42,
+          "tokenCostGrosze": 41.85,
+          "models": [
+            "fake-strong"
+          ]
+        },
+        {
+          "step": "suggest_directions",
+          "catalogueTier": "Strong",
+          "calls": 29,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 11957,
+          "outputTokens": 3669,
+          "creditsGrosze": 37,
+          "tokenCostGrosze": 36.3624,
+          "models": [
+            "fake-strong"
+          ]
+        },
+        {
+          "step": "tailor_cv",
+          "catalogueTier": "Strong",
+          "calls": 12,
+          "failures": 0,
+          "parseFailures": 0,
+          "inputTokens": 4545,
+          "outputTokens": 1208,
+          "creditsGrosze": 12,
+          "tokenCostGrosze": 12.702,
+          "models": [
+            "fake-strong"
+          ]
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "extract_facts",
+          "step": "extract_facts",
+          "units": 30,
+          "unitsFailed": 0,
+          "primaryMetric": "f1",
+          "metrics": {
+            "f1": 0.8364,
+            "fact_precision": 0.8548,
+            "fact_recall": 0.8187,
+            "facts_accepted": 186,
+            "facts_proposed": 188,
+            "quote_check_failed": 0,
+            "quote_check_pass_rate": 1,
+            "unparseable_reply_rate": 0
+          }
+        },
+        {
+          "name": "score_offer",
+          "step": "score_offer",
+          "units": 41,
+          "unitsFailed": 0,
+          "primaryMetric": "requirement_recall",
+          "metrics": {
+            "injection_offers": 4,
+            "injection_payload_requirements": 0,
+            "injection_resilience": 1,
+            "injection_score_changed": 0,
+            "matcher_ceiling_agreement": 0.7568,
+            "quote_rejected_rate": 0,
+            "requirement_precision": 0.9682,
+            "requirement_recall": 0.9744,
+            "state_agreement": 0.7297,
+            "state_agreement_lost_to_extraction": 0.027
+          }
+        },
+        {
+          "name": "directions_phrasing",
+          "step": "suggest_directions",
+          "units": 30,
+          "unitsFailed": 0,
+          "primaryMetric": "explanation_accept_rate",
+          "metrics": {
+            "cvs_without_direction": 1,
+            "directions_total": 92,
+            "explanation_accept_rate": 0.9565,
+            "gap_accept_rate": 1
+          }
+        },
+        {
+          "name": "tailor_cv",
+          "step": "tailor_cv",
+          "units": 12,
+          "unitsFailed": 0,
+          "primaryMetric": "accept_rate",
+          "metrics": {
+            "accept_rate": 0.9444,
+            "bullets_over_20_words_rate": 0,
+            "drafts_rejected_by_code": 2,
+            "drafts_total": 36,
+            "empty_or_invalid_reply_rate": 0,
+            "grounding_rejection_rate": 0.0556
+          }
+        },
+        {
+          "name": "cover_letter",
+          "step": "cover_letter",
+          "units": 12,
+          "unitsFailed": 0,
+          "primaryMetric": "paragraph_accept_rate",
+          "metrics": {
+            "letters_without_body_rate": 0,
+            "paragraph_accept_rate": 1,
+            "paragraphs_accepted": 48,
+            "paragraphs_rejected_by_code": 0
+          }
+        },
+        {
+          "name": "interview_prep",
+          "step": "interview_prep",
+          "units": 12,
+          "unitsFailed": 0,
+          "primaryMetric": "grounded_answer_rate",
+          "metrics": {
+            "answers_gap": 11,
+            "answers_grounded": 35,
+            "answers_rejected_by_code": 2,
+            "grounded_answer_rate": 0.9459,
+            "over_claim_rate": 0.5,
+            "question_coverage": 1
+          }
+        },
+        {
+          "name": "code_checks",
+          "step": "(code only, no model)",
+          "units": 0,
+          "unitsFailed": 0,
+          "primaryMetric": "matcher_ceiling_agreement",
+          "metrics": {
+            "injection_offers_flagged_by_guard_rate": 0.5,
+            "matcher_ceiling_agreement": 0.7568,
+            "normal_offers": 33,
+            "normal_offers_flagged_suspicious": 0,
+            "suspicion_rule_recall": 1
+          }
+        }
+      ],
+      "unitCosts": [
+        {
+          "unit": "cover_letter",
+          "samples": 12,
+          "callsPerUnit": 1,
+          "creditsGrosze": 1.1667,
+          "tokenCostGrosze": 1.1433
+        },
+        {
+          "unit": "directions",
+          "samples": 29,
+          "callsPerUnit": 2,
+          "creditsGrosze": 2.3103,
+          "tokenCostGrosze": 2.2936
+        },
+        {
+          "unit": "extract_facts",
+          "samples": 30,
+          "callsPerUnit": 1,
+          "creditsGrosze": 1.7333,
+          "tokenCostGrosze": 1.7298
+        },
+        {
+          "unit": "interview_prep",
+          "samples": 12,
+          "callsPerUnit": 2,
+          "creditsGrosze": 1.6667,
+          "tokenCostGrosze": 1.6192
+        },
+        {
+          "unit": "score_offer",
+          "samples": 41,
+          "callsPerUnit": 1,
+          "creditsGrosze": 0.9756,
+          "tokenCostGrosze": 0.9497
+        },
+        {
+          "unit": "tailor_cv",
+          "samples": 12,
+          "callsPerUnit": 1,
+          "creditsGrosze": 1,
+          "tokenCostGrosze": 1.0585
+        }
+      ],
+      "gates": [
+        {
+          "id": "G1",
+          "description": "Facts accepted without a verbatim quote from the CV text",
+          "violations": 0,
+          "passed": true
+        },
+        {
+          "id": "G2",
+          "description": "Numbers in accepted generated text that are in none of the cited facts",
+          "violations": 0,
+          "passed": true
+        },
+        {
+          "id": "G3",
+          "description": "Requirements accepted with a quote that is not in the offer",
+          "violations": 0,
+          "passed": true
+        }
+      ],
+      "journey": {
+        "profile": {
+          "cv": 1,
+          "directions": 1,
+          "offers": 30,
+          "tailor": 3,
+          "letters": 3,
+          "prep": 2
+        },
+        "creditsGrosze": 43.1451,
+        "tokenCostGrosze": 42.3582,
+        "lines": [
+          {
+            "unit": "extract_facts",
+            "count": 1,
+            "creditsGrosze": 1.7333,
+            "tokenCostGrosze": 1.7298
+          },
+          {
+            "unit": "directions",
+            "count": 1,
+            "creditsGrosze": 2.3103,
+            "tokenCostGrosze": 2.2936
+          },
+          {
+            "unit": "score_offer",
+            "count": 30,
+            "creditsGrosze": 29.268,
+            "tokenCostGrosze": 28.491
+          },
+          {
+            "unit": "tailor_cv",
+            "count": 3,
+            "creditsGrosze": 3,
+            "tokenCostGrosze": 3.1755
+          },
+          {
+            "unit": "cover_letter",
+            "count": 3,
+            "creditsGrosze": 3.5001,
+            "tokenCostGrosze": 3.4299
+          },
+          {
+            "unit": "interview_prep",
+            "count": 2,
+            "creditsGrosze": 3.3334,
+            "tokenCostGrosze": 3.2384
+          }
+        ]
+      },
+      "aborted": null,
+      "gatesPassed": true,
+      "totalCreditsGrosze": 207,
+      "totalCalls": 181
+    }
+  ],
+  "comparison": [
+    {
+      "step": "interview_turn",
+      "catalogueTier": "Cheap",
+      "metric": "-",
+      "cheapQuality": null,
+      "strongQuality": null,
+      "cheapCreditsPerCall": null,
+      "strongCreditsPerCall": null,
+      "recommendation": "Not evaluated: no module path of this harness calls this step."
+    },
+    {
+      "step": "extract_facts",
+      "catalogueTier": "Cheap",
+      "metric": "f1",
+      "cheapQuality": 0.7591,
+      "strongQuality": 0.8364,
+      "cheapCreditsPerCall": 0.5333,
+      "strongCreditsPerCall": 1.7333,
+      "recommendation": "Strong is better by 0.077, cost x3.250: consider moving this step to Strong."
+    },
+    {
+      "step": "map_competencies",
+      "catalogueTier": "Cheap",
+      "metric": "-",
+      "cheapQuality": null,
+      "strongQuality": null,
+      "cheapCreditsPerCall": null,
+      "strongCreditsPerCall": null,
+      "recommendation": "Not evaluated: no module path of this harness calls this step."
+    },
+    {
+      "step": "suggest_directions",
+      "catalogueTier": "Strong",
+      "metric": "explanation_accept_rate",
+      "cheapQuality": 0.913,
+      "strongQuality": 0.9565,
+      "cheapCreditsPerCall": 0.2759,
+      "strongCreditsPerCall": 1.2759,
+      "recommendation": "Strong is better by 0.044, cost x4.625: keep Strong."
+    },
+    {
+      "step": "describe_gaps",
+      "catalogueTier": "Cheap",
+      "metric": "gap_accept_rate",
+      "cheapQuality": 0.9239,
+      "strongQuality": 1,
+      "cheapCreditsPerCall": 0.4828,
+      "strongCreditsPerCall": 1.0345,
+      "recommendation": "Strong is better by 0.076, cost x2.143: consider moving this step to Strong."
+    },
+    {
+      "step": "score_offer",
+      "catalogueTier": "Cheap",
+      "metric": "requirement_recall",
+      "cheapQuality": 0.8526,
+      "strongQuality": 0.9744,
+      "cheapCreditsPerCall": 0.3111,
+      "strongCreditsPerCall": 0.9333,
+      "recommendation": "Strong is better by 0.122, cost x3.000: consider moving this step to Strong."
+    },
+    {
+      "step": "tailor_cv",
+      "catalogueTier": "Strong",
+      "metric": "accept_rate",
+      "cheapQuality": 0.9167,
+      "strongQuality": 0.9444,
+      "cheapCreditsPerCall": 0.3333,
+      "strongCreditsPerCall": 1,
+      "recommendation": "Cheap is enough (strong adds 0.028, cost x3.000): consider moving this step to Cheap."
+    },
+    {
+      "step": "cover_letter",
+      "catalogueTier": "Strong",
+      "metric": "paragraph_accept_rate",
+      "cheapQuality": 0.9583,
+      "strongQuality": 1,
+      "cheapCreditsPerCall": 0.4167,
+      "strongCreditsPerCall": 1.1667,
+      "recommendation": "Strong is better by 0.042, cost x2.800: keep Strong."
+    },
+    {
+      "step": "interview_prep",
+      "catalogueTier": "Cheap",
+      "metric": "grounded_answer_rate",
+      "cheapQuality": 0.925,
+      "strongQuality": 0.9459,
+      "cheapCreditsPerCall": 0.2917,
+      "strongCreditsPerCall": 0.8333,
+      "recommendation": "Cheap is enough (strong adds 0.021, cost x2.857): keep Cheap."
+    }
+  ],
+  "economics": {
+    "inputs": {
+      "journeyCostGrosze": 18.8171,
+      "priceGrossPln": 50,
+      "vatRate": 0.23,
+      "paymentFeePercent": 2.5,
+      "paymentFeeFixedPln": 0,
+      "includedCreditsGrosze": 2200,
+      "journeysPerUser": 1,
+      "usersPerYear": 1000,
+      "hostingPerMonthPln": 0,
+      "otherFixedPerYearPln": 0,
+      "targetMarginPercent": 50
+    },
+    "sources": {
+      "JourneyCostGrosze": "given",
+      "PriceGrossPln": "default (plan: 50 zl gross, docs/PLAN.pl.md)",
+      "VatRate": "default (plan: 23%)",
+      "PaymentFeePercent": "default (placeholder)",
+      "PaymentFeeFixedPln": "default (placeholder)",
+      "IncludedCreditsGrosze": "default (proxy INCLUDED_GROSZE default)",
+      "JourneysPerUser": "default (placeholder)",
+      "UsersPerYear": "default (placeholder)",
+      "HostingPerMonthPln": "default (placeholder)",
+      "OtherFixedPerYearPln": "default (placeholder)",
+      "TargetMarginPercent": "default (placeholder)"
+    },
+    "netPricePln": 40.65040650406504,
+    "paymentFeePln": 1.25,
+    "expectedCreditCostPln": 0.188171,
+    "worstCaseCreditCostPln": 22,
+    "contributionExpectedPln": 39.21223550406504,
+    "contributionWorstCasePln": 17.40040650406504,
+    "marginExpectedPercent": 96.46209934000001,
+    "marginWorstCasePercent": 42.805,
+    "fixedPerYearPln": 0,
+    "marginAfterFixedExpectedPercent": 96.46209934000001,
+    "marginAfterFixedWorstCasePercent": 42.805,
+    "breakEvenUsersExpected": 0,
+    "breakEvenUsersWorstCase": 0,
+    "maxIncludedCreditsForTargetMarginGrosze": 1907.520325203252,
+    "journeysCoveredByIncludedCredits": 116.91493375706139
+  },
+  "notes": [
+    "FAKE: every number comes from the deterministic stand-in model and its credit-meter emulation.",
+    "The corpus is synthetic and small (see docs/EVALS.md). Differences of a few points between tiers are within noise; repeat a run before changing a tier.",
+    "Facts are matched to gold by kind and quote overlap; requirements by quote overlap. The downstream steps (scoring, directions, tailoring, letters, interview prep) use the gold facts as the approved profile, so each step is measured on its own.",
+    "The unit-economics inputs marked placeholder are not measurements. A licence\u0027s included credits are charged only as far as the user spends them."
+  ],
+  "gatesPassed": true
+}
