@@ -8,10 +8,14 @@ public enum HostMode { Real, Demo }
 /// <summary>
 /// Host settings read from configuration (never from a secret store): <c>Kariera:Mode</c> (<c>Real</c> default, or <c>Demo</c>), <c>Kariera:Gateway:BaseUrl</c>,
 /// <c>Kariera:PortalConfig:PublicKey</c> (minisign public key; empty means the embedded portal list only, no remote configuration),
+/// <c>Kariera:License:PublicKey</c> (base64 Ed25519 public key for signed <c>KARIERA1.*</c> licences; empty means signed licences cannot be verified and are refused, the <c>KARIERA-DEMO-*</c> mock keys still work),
 /// <c>Kariera:DataDir</c> (folder of the encrypted store) and <c>Kariera:KeyProtector</c> (<c>auto</c>: DPAPI on Windows, file protector elsewhere; <c>file</c>: always the file protector).
 /// </summary>
 public sealed record KarieraOptions(HostMode Mode, Uri GatewayBaseUrl, string PortalConfigPublicKey, string DataDir, bool ForceFileKeyProtector)
 {
+    /// <summary>Public key (base64, raw 32-byte Ed25519) that signed licences are verified with, offline, before the proxy is asked.</summary>
+    public string LicensePublicKey { get; init; } = "";
+
     public const string DefaultGatewayBaseUrl = "https://kariera-proxy-prod.fly.dev";
 
     public static KarieraOptions From(IConfiguration c)
@@ -21,7 +25,8 @@ public sealed record KarieraOptions(HostMode Mode, Uri GatewayBaseUrl, string Po
         if (!url.EndsWith('/')) url += "/";
         var dir = c["Kariera:DataDir"] is { Length: > 0 } d ? d : DefaultDataDir();
         return new KarieraOptions(mode, new Uri(url), c["Kariera:PortalConfig:PublicKey"]?.Trim() ?? "", dir,
-            string.Equals(c["Kariera:KeyProtector"], "file", StringComparison.OrdinalIgnoreCase));
+            string.Equals(c["Kariera:KeyProtector"], "file", StringComparison.OrdinalIgnoreCase))
+        { LicensePublicKey = c["Kariera:License:PublicKey"]?.Trim() ?? "" };
     }
 
     public static string DefaultDataDir() =>

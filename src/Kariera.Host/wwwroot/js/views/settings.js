@@ -17,7 +17,7 @@ function accountSection(lic) {
   return section(t('settings.accountTitle'),
     h('dl', null,
       h('dt', null, t('settings.licenseId')), h('dd', null, lic.licenseId ?? t('settings.none')),
-      h('dt', null, t('settings.expires')), h('dd', null, lic.expires ? fmtDate(lic.expires) : t('settings.none')),
+      h('dt', null, t('settings.expires')), h('dd', null, lic.expires ? fmtDate(lic.expires) + (new Date(lic.expires) < new Date() ? ' (' + t('settings.expired') + ')' : '') : t('settings.none')),
       h('dt', null, t('settings.credits')), h('dd', null, t('credits.remaining', { amount: money(c.remainingGrosze), included: money(c.includedGrosze) }))),
     h('meter', { min: '0', max: String(c.includedGrosze), value: String(c.remainingGrosze), 'aria-label': t('settings.creditsMeter') }),
     h('p', { class: 'muted' }, t('settings.creditsExplain')));

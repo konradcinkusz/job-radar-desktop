@@ -26,6 +26,7 @@ public static class ErrorCodes
     public const string LicenseRequired = "license_required";
     public const string ConsentRequired = "consent_required";
     public const string LicenseInvalid = "license_invalid";
+    public const string LicenseExpired = "license_expired";
     public const string CreditsExhausted = "credits_exhausted";
     public const string WipeNotConfirmed = "wipe_not_confirmed";
     public const string InputMissing = "input_missing";
