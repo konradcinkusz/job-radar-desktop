@@ -23,6 +23,7 @@ Status key: `[ ]` open, `[x]` done.
 - [ ] Prepare **W10**, **W11** and **WEAK** test machines as described in `docs/MANUAL-TESTS.md`.
 - [ ] Run sections 1–11 of `docs/MANUAL-TESTS.md` and record results. Blocks: C-06.05, release.
 - [ ] Validate the portal adapters **on real pages** (with the portal's consent or within the lawyer's answer) and record the breakage rate. Synthetic fixtures are provisional (plan C-04.08). Blocks: any browser search in sale.
+- [ ] **Save 2–3 result pages per portal by hand and run `tools/Kariera.PortalProbe`** (guide: `docs/PORTAL-VALIDATION.md`; the tool never fetches anything). Send back the table, the reasons and the `--json` report, not the pages. Blocks: tuning the probe thresholds and the adapters (C-04.08).
 
 ## D. Legal (blocks sale)
 
@@ -39,6 +40,7 @@ Status key: `[ ]` open, `[x]` done.
 - [ ] **Ministry enquiry about CBOP** (Ministerstwo Rodziny, Pracy i Polityki Społecznej): an official route for the offers feed, licence, and whether the product may show and score offers. Written request, answer kept. Blocks: C-04.11 (no CBOP adapter until consent).
 - [ ] Ask the chosen portals for a feed or agreement where that is the better route (plan C-00.08). Optional but recommended.
 - [ ] **Real KZiS, ESCO and Barometr data licences** (plan C-00.09): check the licence terms of each dataset, record them, and only then replace the synthetic occupation pack. Blocks: C-03.05 with real data.
+- [ ] **Occupation data pack: licence check and first real build** (`docs/OCCUPATION-DATA.md`): verify the ESCO, Barometr, BUR and KZiS terms (all `TO-VERIFY` in that document), confirm the ESCO file names and columns against the current download, build the pack with `tools/Kariera.OccupationTool` outside the repository, and set `Kariera:Occupations:PackPath`. Blocks: real occupation data in the app (directions module, C-03.05).
 - [ ] Check the licence and currency of the training and funding data (Baza Usług Rozwojowych, BUR, urzędy pracy) before any course or funding is recommended to users (plan C-03.07). `TO-VERIFY`.
 
 ## F. Business decisions
