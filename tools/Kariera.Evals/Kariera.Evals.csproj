@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Kariera.Evals</RootNamespace>
+    <AssemblyName>Kariera.Evals</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Kariera.Core\Kariera.Core.csproj" />
+    <ProjectReference Include="..\..\src\Kariera.Profile\Kariera.Profile.csproj" />
+    <ProjectReference Include="..\..\src\Kariera.Offers\Kariera.Offers.csproj" />
+    <ProjectReference Include="..\..\src\Kariera.Documents\Kariera.Documents.csproj" />
+    <ProjectReference Include="..\..\src\Kariera.Tracking\Kariera.Tracking.csproj" />
+    <ProjectReference Include="..\..\src\Kariera.Gateway.Client\Kariera.Gateway.Client.csproj" />
+  </ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Kariera.Evals.Tests" /></ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Corpus\*.json" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="Resources\*" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+</Project>

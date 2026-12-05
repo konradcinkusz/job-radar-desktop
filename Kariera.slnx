@@ -14,9 +14,13 @@
     <Project Path="src/Kariera.Storage/Kariera.Storage.csproj" />
     <Project Path="src/Kariera.Tracking/Kariera.Tracking.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Kariera.Evals/Kariera.Evals.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Kariera.Core.Tests/Kariera.Core.Tests.csproj" />
     <Project Path="tests/Kariera.Documents.Tests/Kariera.Documents.Tests.csproj" />
+    <Project Path="tests/Kariera.Evals.Tests/Kariera.Evals.Tests.csproj" />
     <Project Path="tests/Kariera.EndToEnd.Tests/Kariera.EndToEnd.Tests.csproj" />
     <Project Path="tests/Kariera.Gateway.Client.Tests/Kariera.Gateway.Client.Tests.csproj" />
     <Project Path="tests/Kariera.Host.Tests/Kariera.Host.Tests.csproj" />

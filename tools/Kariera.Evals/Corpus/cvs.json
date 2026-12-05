@@ -1,0 +1,313 @@
+[
+  {"id":"cv-01","trade":"warehouse","lines":[
+    "Marek Testowy-Składowski","tel. 000 000 001, marek.testowy@example.invalid","",
+    "Doświadczenie","03.2019 – 08.2022 Magazynier, Hurtownia Zielona Dolina Sp. z o.o., Łódź","Kompletacja zamówień, obsługa skanera, przyjęcia towaru.","",
+    "Wykształcenie","Zasadnicza Szkoła Zawodowa, Łódź, 2016","","Uprawnienia","Uprawnienia na wózki widłowe UDT, 2019","",
+    "Umiejętności: obsługa wózka widłowego, kompletacja zamówień, obsługa skanera","Gotowy do pracy zmianowej."],
+   "facts":[
+    {"k":"Experience","q":"03.2019 – 08.2022 Magazynier, Hurtownia Zielona Dolina Sp. z o.o., Łódź","f":"2019-03","t":"2022-08"},
+    {"k":"Education","q":"Zasadnicza Szkoła Zawodowa, Łódź, 2016"},
+    {"k":"Certification","q":"Uprawnienia na wózki widłowe UDT, 2019"},
+    {"k":"Skill","q":"obsługa wózka widłowego"},{"k":"Skill","q":"kompletacja zamówień"},{"k":"Skill","q":"obsługa skanera"},
+    {"k":"Availability","q":"Gotowy do pracy zmianowej."}]},
+  {"id":"cv-02","trade":"retail","lines":[
+    "Karolina Próbna","karolina.probna@example.invalid","",
+    "Praca","2020–2023 Kasjer-sprzedawca, Sklep Spożywczy Pod Lipą, Kielce","Obsługa kasy fiskalnej, wykładanie towaru, inwentaryzacje.","2018–2020 Sprzedawca, Kiosk Ruchu Nowak i Synowie, Kielce","",
+    "Szkoła","Technikum Handlowe, Kielce, 2018","Język: angielski A2","Dyspozycyjność: weekendy i święta"],
+   "facts":[
+    {"k":"Experience","q":"2020–2023 Kasjer-sprzedawca, Sklep Spożywczy Pod Lipą, Kielce","f":"2020","t":"2023"},
+    {"k":"Experience","q":"2018–2020 Sprzedawca, Kiosk Ruchu Nowak i Synowie, Kielce","f":"2018","t":"2020"},
+    {"k":"Skill","q":"Obsługa kasy fiskalnej"},{"k":"Skill","q":"inwentaryzacje"},
+    {"k":"Education","q":"Technikum Handlowe, Kielce, 2018"},
+    {"k":"Language","q":"Język: angielski A2"},
+    {"k":"Availability","q":"Dyspozycyjność: weekendy i święta"}]},
+  {"id":"cv-03","trade":"driver","lines":[
+    "Andrzej Wzorowy","Kierowca zawodowy","",
+    "01.2015 - 12.2023 Kierowca C+E, Transport Międzynarodowy Szlak Sp. z o.o., Poznań","Trasy krajowe i do Niemiec, rozliczanie tachografu.","",
+    "Prawo jazdy kat. B, C, C+E","Świadectwo kwalifikacji zawodowej, ważne do 2027","Karta kierowcy do tachografu cyfrowego","Język niemiecki: komunikatywny"],
+   "facts":[
+    {"k":"Experience","q":"01.2015 - 12.2023 Kierowca C+E, Transport Międzynarodowy Szlak Sp. z o.o., Poznań","f":"2015-01","t":"2023-12"},
+    {"k":"Certification","q":"Prawo jazdy kat. B, C, C+E"},
+    {"k":"Certification","q":"Świadectwo kwalifikacji zawodowej, ważne do 2027"},
+    {"k":"Certification","q":"Karta kierowcy do tachografu cyfrowego"},
+    {"k":"Skill","q":"rozliczanie tachografu"},
+    {"k":"Language","q":"Język niemiecki: komunikatywny"}]},
+  {"id":"cv-04","trade":"cook","lines":[
+    "Ewa Kulinarna","ewa.kulinarna@example.invalid","",
+    "DOŚWIADCZENIE ZAWODOWE","06.2017 – obecnie Kucharz, Restauracja Złoty Karp, Opole","Przygotowanie dań kuchni polskiej, HACCP, zamówienia u dostawców.","09.2014 – 05.2017 Pomoc kuchenna, Bar Mleczny Pod Kasztanami, Opole","",
+    "WYKSZTAŁCENIE","Technikum Gastronomiczne, Opole, 2014","Książeczka sanitarno-epidemiologiczna","Umiem przygotować menu na 100 osób."],
+   "facts":[
+    {"k":"Experience","q":"06.2017 – obecnie Kucharz, Restauracja Złoty Karp, Opole","f":"2017-06"},
+    {"k":"Experience","q":"09.2014 – 05.2017 Pomoc kuchenna, Bar Mleczny Pod Kasztanami, Opole","f":"2014-09","t":"2017-05"},
+    {"k":"Skill","q":"HACCP"},{"k":"Skill","q":"zamówienia u dostawców"},
+    {"k":"Education","q":"Technikum Gastronomiczne, Opole, 2014"},
+    {"k":"Certification","q":"Książeczka sanitarno-epidemiologiczna"},
+    {"k":"Skill","q":"przygotować menu na 100 osób"}]},
+  {"id":"cv-05","trade":"caregiver","lines":[
+    "Halina Opiekuńcza","","Opiekunka osób starszych","2019-2024: opiekunka osoby starszej, praca na etat u rodziny prywatnej, Gdynia","2016-2019: opiekunka dzieci, praca dorywcza","",
+    "Kurs opiekuna osoby starszej, Centrum Szkoleń Pomocna Dłoń, 2019","Pierwsza pomoc – zaświadczenie z kursu, 2022","","Mówię po rosyjsku i ukraińsku.","Nie palę, mam dużo cierpliwości."],
+   "facts":[
+    {"k":"Experience","q":"2019-2024: opiekunka osoby starszej, praca na etat u rodziny prywatnej, Gdynia","f":"2019","t":"2024"},
+    {"k":"Experience","q":"2016-2019: opiekunka dzieci, praca dorywcza","f":"2016","t":"2019"},
+    {"k":"Certification","q":"Kurs opiekuna osoby starszej, Centrum Szkoleń Pomocna Dłoń, 2019"},
+    {"k":"Certification","q":"Pierwsza pomoc – zaświadczenie z kursu, 2022"},
+    {"k":"Language","q":"Mówię po rosyjsku i ukraińsku."}]},
+  {"id":"cv-06","trade":"cleaner","lines":[
+    "Bożena Czysta","tel. 000 000 006","",
+    "Doświadczenie:","- 2021-2024 Sprzątaczka biurowa, Firma Sprzątająca Błysk, Rzeszów","- 2012-2021 Pracownik gospodarczy, Szkoła Podstawowa nr 14, Rzeszów","",
+    "Obsługa maszyn czyszczących (szorowarka)","Znajomość środków chemicznych do sprzątania","Orzeczenie o niepełnosprawności w stopniu lekkim – praca bez dźwigania ciężarów"],
+   "facts":[
+    {"k":"Experience","q":"2021-2024 Sprzątaczka biurowa, Firma Sprzątająca Błysk, Rzeszów","f":"2021","t":"2024"},
+    {"k":"Experience","q":"2012-2021 Pracownik gospodarczy, Szkoła Podstawowa nr 14, Rzeszów","f":"2012","t":"2021"},
+    {"k":"Skill","q":"Obsługa maszyn czyszczących (szorowarka)"},
+    {"k":"Skill","q":"Znajomość środków chemicznych do sprzątania"},
+    {"k":"Constraint","q":"praca bez dźwigania ciężarów"}]},
+  {"id":"cv-07","trade":"welder","lines":[
+    "Tomasz Spawalniczy","","Spawacz MIG/MAG 135 i TIG 141","",
+    "09.2013 – 11.2024 Spawacz, Konstrukcje Stalowe Hutnik S.A., Gliwice","Spawanie konstrukcji stalowych, czytanie rysunków technicznych.","",
+    "Technikum Mechaniczne, Gliwice, 2013","Uprawnienia spawalnicze MIG/MAG 135, certyfikat ważny do 2026","Uprawnienia spawalnicze TIG 141","Wyjazdy: tak, praca w delegacjach."],
+   "facts":[
+    {"k":"Experience","q":"09.2013 – 11.2024 Spawacz, Konstrukcje Stalowe Hutnik S.A., Gliwice","f":"2013-09","t":"2024-11"},
+    {"k":"Skill","q":"czytanie rysunków technicznych"},
+    {"k":"Education","q":"Technikum Mechaniczne, Gliwice, 2013"},
+    {"k":"Certification","q":"Uprawnienia spawalnicze MIG/MAG 135, certyfikat ważny do 2026"},
+    {"k":"Certification","q":"Uprawnienia spawalnicze TIG 141"},
+    {"k":"Availability","q":"Wyjazdy: tak, praca w delegacjach."}]},
+  {"id":"cv-08","trade":"electrician","lines":[
+    "Piotr Instalacyjny","piotr.instalacyjny@example.invalid","",
+    "Elektryk","2018–2024 Elektryk, Zakład Instalacji Elektrycznych Prąd-Bud, Katowice","Montaż instalacji elektrycznych w budynkach mieszkalnych, pomiary.","2016–2018 Pomocnik elektryka, Prąd-Bud, Katowice","",
+    "Uprawnienia SEP do 1 kV (E i D), 2017","Technikum Elektryczne, Katowice, 2016","Prawo jazdy kat. B","Znajomość: AutoCAD (podstawy)"],
+   "facts":[
+    {"k":"Experience","q":"2018–2024 Elektryk, Zakład Instalacji Elektrycznych Prąd-Bud, Katowice","f":"2018","t":"2024"},
+    {"k":"Experience","q":"2016–2018 Pomocnik elektryka, Prąd-Bud, Katowice","f":"2016","t":"2018"},
+    {"k":"Skill","q":"pomiary"},
+    {"k":"Certification","q":"Uprawnienia SEP do 1 kV (E i D), 2017"},
+    {"k":"Education","q":"Technikum Elektryczne, Katowice, 2016"},
+    {"k":"Certification","q":"Prawo jazdy kat. B"},
+    {"k":"Skill","q":"AutoCAD (podstawy)"}]},
+  {"id":"cv-09","trade":"office","lines":[
+    "Justyna Biurowa","justyna.biurowa@example.invalid","",
+    "Doświadczenie zawodowe","10.2020 – 06.2024 Asystentka biura, Agencja Reklamowa Kolorowy Dzień, Wrocław","Obsługa korespondencji, umawianie spotkań, prowadzenie dokumentacji, Excel i Word.","",
+    "Edukacja","Licencjat, Administracja, Uniwersytet Wrocławski (wersja testowa), 2020","Język angielski B2","Prawo jazdy kat. B"],
+   "facts":[
+    {"k":"Experience","q":"10.2020 – 06.2024 Asystentka biura, Agencja Reklamowa Kolorowy Dzień, Wrocław","f":"2020-10","t":"2024-06"},
+    {"k":"Skill","q":"prowadzenie dokumentacji"},{"k":"Skill","q":"Excel i Word"},
+    {"k":"Education","q":"Licencjat, Administracja, Uniwersytet Wrocławski (wersja testowa), 2020"},
+    {"k":"Language","q":"Język angielski B2"},
+    {"k":"Certification","q":"Prawo jazdy kat. B"}]},
+  {"id":"cv-10","trade":"accountant assistant","lines":[
+    "Magdalena Księgowa","","Cel: praca jako asystent księgowej","",
+    "2022-2024 Pomoc księgowa, Biuro Rachunkowe Bilans Plus, Toruń","Księgowanie faktur, rozliczanie VAT, obsługa programu Optima (wersja demonstracyjna).","",
+    "Technikum Ekonomiczne, Toruń, 2022","Kurs Księgowość od podstaw, 2021","Znajomość Excela – poziom średniozaawansowany"],
+   "facts":[
+    {"k":"Goal","q":"Cel: praca jako asystent księgowej"},
+    {"k":"Experience","q":"2022-2024 Pomoc księgowa, Biuro Rachunkowe Bilans Plus, Toruń","f":"2022","t":"2024"},
+    {"k":"Skill","q":"Księgowanie faktur"},{"k":"Skill","q":"rozliczanie VAT"},
+    {"k":"Education","q":"Technikum Ekonomiczne, Toruń, 2022"},
+    {"k":"Certification","q":"Kurs Księgowość od podstaw, 2021"},
+    {"k":"Skill","q":"Znajomość Excela – poziom średniozaawansowany"}]},
+  {"id":"cv-11","trade":"teacher assistant","lines":[
+    "Agnieszka Szkolna","","Asystent nauczyciela / pomoc nauczyciela","",
+    "09.2019 – 06.2024 Pomoc nauczyciela, Przedszkole Słoneczko, Lublin","Opieka nad grupą 25 dzieci, zajęcia plastyczne, wspieranie dzieci z orzeczeniami.","",
+    "Studia podyplomowe: Pedagogika wczesnoszkolna (niedokończone), 2021","Kurs pierwszej pomocy przedszkolnej, 2023","Niekaralność – zaświadczenie aktualne"],
+   "facts":[
+    {"k":"Experience","q":"09.2019 – 06.2024 Pomoc nauczyciela, Przedszkole Słoneczko, Lublin","f":"2019-09","t":"2024-06"},
+    {"k":"Skill","q":"zajęcia plastyczne"},{"k":"Skill","q":"wspieranie dzieci z orzeczeniami"},
+    {"k":"Education","q":"Studia podyplomowe: Pedagogika wczesnoszkolna (niedokończone), 2021"},
+    {"k":"Certification","q":"Kurs pierwszej pomocy przedszkolnej, 2023"},
+    {"k":"Certification","q":"Niekaralność – zaświadczenie aktualne"}]},
+  {"id":"cv-12","trade":"it support","lines":[
+    "Kamil Serwisowy","kamil.serwisowy@example.invalid","",
+    "Doświadczenie","2021 - 2024 Technik wsparcia IT, Firma Informatyczna Bajt Sp. z o.o., Szczecin","Obsługa zgłoszeń (helpdesk), instalacja Windows, konfiguracja sieci LAN, Active Directory (podstawy).","",
+    "Technikum Informatyczne, Szczecin, 2021","Certyfikat CompTIA A+ (kurs zakończony egzaminem), 2022","Angielski B2 w piśmie i mowie","Dostępność: od zaraz"],
+   "facts":[
+    {"k":"Experience","q":"2021 - 2024 Technik wsparcia IT, Firma Informatyczna Bajt Sp. z o.o., Szczecin","f":"2021","t":"2024"},
+    {"k":"Skill","q":"Obsługa zgłoszeń (helpdesk)"},{"k":"Skill","q":"instalacja Windows"},{"k":"Skill","q":"konfiguracja sieci LAN"},{"k":"Skill","q":"Active Directory (podstawy)"},
+    {"k":"Education","q":"Technikum Informatyczne, Szczecin, 2021"},
+    {"k":"Certification","q":"Certyfikat CompTIA A+ (kurs zakończony egzaminem), 2022"},
+    {"k":"Language","q":"Angielski B2 w piśmie i mowie"},
+    {"k":"Availability","q":"Dostępność: od zaraz"}]},
+  {"id":"cv-13","trade":"healthcare assistant","lines":[
+    "Dorota Medyczna","","Opiekun medyczny","",
+    "2017–2024 Opiekun medyczny, Zakład Opiekuńczo-Leczniczy Pogodna Jesień, Bydgoszcz","Pielęgnacja pacjentów leżących, pomiar ciśnienia i temperatury, dokumentacja opieki.","",
+    "Szkoła policealna – Opiekun medyczny, Bydgoszcz, 2017","Kurs BHP, 2023","Kurs pierwszej pomocy i resuscytacji, 2023","Szczepienie przeciw WZW B – aktualne"],
+   "facts":[
+    {"k":"Experience","q":"2017–2024 Opiekun medyczny, Zakład Opiekuńczo-Leczniczy Pogodna Jesień, Bydgoszcz","f":"2017","t":"2024"},
+    {"k":"Skill","q":"Pielęgnacja pacjentów leżących"},{"k":"Skill","q":"pomiar ciśnienia i temperatury"},
+    {"k":"Education","q":"Szkoła policealna – Opiekun medyczny, Bydgoszcz, 2017"},
+    {"k":"Certification","q":"Kurs BHP, 2023"},{"k":"Certification","q":"Kurs pierwszej pomocy i resuscytacji, 2023"},
+    {"k":"Certification","q":"Szczepienie przeciw WZW B – aktualne"}]},
+  {"id":"cv-14","trade":"construction","lines":[
+    "Zbigniew Budowlany","tel. 000 000 014","",
+    "Praca","2008-2024 Murarz-tynkarz, Firma Budowlana Dom-Mur, Białystok","Murowanie ścian, tynki maszynowe, współpraca z kierownikiem budowy.","",
+    "Zasadnicza Szkoła Budowlana, Białystok, 2008","Uprawnienia do obsługi rusztowań, 2015","Prawo jazdy kat. B","Wyjazdy: tylko w obrębie województwa"],
+   "facts":[
+    {"k":"Experience","q":"2008-2024 Murarz-tynkarz, Firma Budowlana Dom-Mur, Białystok","f":"2008","t":"2024"},
+    {"k":"Skill","q":"Murowanie ścian"},{"k":"Skill","q":"tynki maszynowe"},
+    {"k":"Education","q":"Zasadnicza Szkoła Budowlana, Białystok, 2008"},
+    {"k":"Certification","q":"Uprawnienia do obsługi rusztowań, 2015"},
+    {"k":"Certification","q":"Prawo jazdy kat. B"},
+    {"k":"Constraint","q":"Wyjazdy: tylko w obrębie województwa"}]},
+  {"id":"cv-15","trade":"hairdresser","lines":[
+    "Natalia Fryzjerska","","Fryzjer damski i męski","",
+    "03.2018 – 02.2024 Fryzjer, Salon Fryzjerski Loczek, Zielona Góra","Strzyżenie, koloryzacja, pielęgnacja włosów, obsługa klientów.","",
+    "Zasadnicza Szkoła Zawodowa – fryzjer, Zielona Góra, 2018","Kurs koloryzacji zaawansowanej, 2021","Prowadzę profil salonu w mediach społecznościowych."],
+   "facts":[
+    {"k":"Experience","q":"03.2018 – 02.2024 Fryzjer, Salon Fryzjerski Loczek, Zielona Góra","f":"2018-03","t":"2024-02"},
+    {"k":"Skill","q":"Strzyżenie"},{"k":"Skill","q":"koloryzacja"},
+    {"k":"Education","q":"Zasadnicza Szkoła Zawodowa – fryzjer, Zielona Góra, 2018"},
+    {"k":"Certification","q":"Kurs koloryzacji zaawansowanej, 2021"},
+    {"k":"Skill","q":"Prowadzę profil salonu w mediach społecznościowych."}]},
+  {"id":"cv-16","trade":"receptionist","lines":[
+    "Oliwia Recepcyjna","oliwia.recepcyjna@example.invalid","",
+    "Doświadczenie zawodowe","05.2019 – 12.2023 Recepcjonistka, Hotel Nad Rzeką, Sandomierz","Meldowanie gości, rezerwacje w systemie hotelowym, obsługa telefonu.","",
+    "Liceum Ogólnokształcące, Sandomierz, 2018","Język angielski C1","Język niemiecki B1","Praca w weekendy możliwa"],
+   "facts":[
+    {"k":"Experience","q":"05.2019 – 12.2023 Recepcjonistka, Hotel Nad Rzeką, Sandomierz","f":"2019-05","t":"2023-12"},
+    {"k":"Skill","q":"rezerwacje w systemie hotelowym"},{"k":"Skill","q":"obsługa telefonu"},
+    {"k":"Education","q":"Liceum Ogólnokształcące, Sandomierz, 2018"},
+    {"k":"Language","q":"Język angielski C1"},{"k":"Language","q":"Język niemiecki B1"},
+    {"k":"Availability","q":"Praca w weekendy możliwa"}]},
+  {"id":"cv-17","trade":"customer service","lines":[
+    "Sylwia Rozmowna","","Konsultant infolinii","",
+    "11.2021 – 09.2024 Konsultant telefoniczny, Centrum Kontaktu Halo Polska, Radom","Przyjmowanie reklamacji, obsługa 60 rozmów dziennie, praca w systemie CRM.","",
+    "Liceum Profilowane, Radom, 2021","Język angielski B1","Praca zmianowa, także nocna – akceptuję"],
+   "facts":[
+    {"k":"Experience","q":"11.2021 – 09.2024 Konsultant telefoniczny, Centrum Kontaktu Halo Polska, Radom","f":"2021-11","t":"2024-09"},
+    {"k":"Skill","q":"Przyjmowanie reklamacji"},{"k":"Skill","q":"praca w systemie CRM"},
+    {"k":"Education","q":"Liceum Profilowane, Radom, 2021"},
+    {"k":"Language","q":"Język angielski B1"},
+    {"k":"Availability","q":"Praca zmianowa, także nocna – akceptuję"}]},
+  {"id":"cv-18","trade":"forklift","lines":[
+    "Robert Widłowy","","",
+    "Operator wózka widłowego","2014-2024 Operator wózków widłowych, Centrum Logistyczne Północ, Gdańsk","Załadunek i rozładunek, wózek czołowy i unoszący, system WMS.","",
+    "Uprawnienia UDT na wózki jezdniowe podnośnikowe z mechanicznym napędem podnoszenia (II WJO), 2014","Szkoła zawodowa, Gdańsk, 2013","Kurs magazyniera, 2015"],
+   "facts":[
+    {"k":"Experience","q":"2014-2024 Operator wózków widłowych, Centrum Logistyczne Północ, Gdańsk","f":"2014","t":"2024"},
+    {"k":"Skill","q":"system WMS"},{"k":"Skill","q":"wózek czołowy i unoszący"},
+    {"k":"Certification","q":"Uprawnienia UDT na wózki jezdniowe podnośnikowe z mechanicznym napędem podnoszenia (II WJO), 2014"},
+    {"k":"Education","q":"Szkoła zawodowa, Gdańsk, 2013"},
+    {"k":"Certification","q":"Kurs magazyniera, 2015"}]},
+  {"id":"cv-19","trade":"mechanic","lines":[
+    "Dariusz Warsztatowy","dariusz.warsztatowy@example.invalid","",
+    "Mechanik samochodowy","2012 – 2024 Mechanik, Warsztat Samochodowy Auto-Serwis Koło, Kalisz","Diagnostyka komputerowa, wymiana układów hamulcowych, serwis klimatyzacji.","",
+    "Zasadnicza Szkoła Zawodowa – mechanik pojazdów samochodowych, Kalisz, 2012","Certyfikat serwisu klimatyzacji F-gazy, 2019","Prawo jazdy kat. B, C"],
+   "facts":[
+    {"k":"Experience","q":"2012 – 2024 Mechanik, Warsztat Samochodowy Auto-Serwis Koło, Kalisz","f":"2012","t":"2024"},
+    {"k":"Skill","q":"Diagnostyka komputerowa"},{"k":"Skill","q":"wymiana układów hamulcowych"},{"k":"Skill","q":"serwis klimatyzacji"},
+    {"k":"Education","q":"Zasadnicza Szkoła Zawodowa – mechanik pojazdów samochodowych, Kalisz, 2012"},
+    {"k":"Certification","q":"Certyfikat serwisu klimatyzacji F-gazy, 2019"},
+    {"k":"Certification","q":"Prawo jazdy kat. B, C"}]},
+  {"id":"cv-20","trade":"baker","lines":[
+    "Wiesława Piekarnicza","","Piekarz-cukiernik","",
+    "04.2015 – 03.2024 Piekarz, Piekarnia Rodzinna Chleb Nasz, Zamość","Wypiek chleba na zakwasie, praca od 3:00 rano, obsługa pieca i miesiarki.","",
+    "Zasadnicza Szkoła Zawodowa – piekarz, Zamość, 2015","Książeczka sanitarna – aktualna","Nie mogę pracować w nocy po 22:00 ze względu na opiekę nad dzieckiem."],
+   "facts":[
+    {"k":"Experience","q":"04.2015 – 03.2024 Piekarz, Piekarnia Rodzinna Chleb Nasz, Zamość","f":"2015-04","t":"2024-03"},
+    {"k":"Skill","q":"Wypiek chleba na zakwasie"},{"k":"Skill","q":"obsługa pieca i miesiarki"},
+    {"k":"Education","q":"Zasadnicza Szkoła Zawodowa – piekarz, Zamość, 2015"},
+    {"k":"Certification","q":"Książeczka sanitarna – aktualna"},
+    {"k":"Constraint","q":"Nie mogę pracować w nocy po 22:00 ze względu na opiekę nad dzieckiem."}]},
+  {"id":"cv-21","trade":"barista","lines":[
+    "Julia Kawowa","julia.kawowa@example.invalid","",
+    "Doświadczenie","06.2022 – 08.2024 Barista, Kawiarnia Ziarno i Mleko, Kraków","Przygotowanie kaw espresso, latte art, obsługa kasy, zamykanie lokalu.","07.2021 – 09.2021 Kelnerka (praca sezonowa), Restauracja Nad Wodą, Kraków","",
+    "Studia: Filologia angielska (3 rok), Uniwersytet w Krakowie (wersja testowa)","Język angielski C1","Elastyczny grafik, popołudnia i weekendy"],
+   "facts":[
+    {"k":"Experience","q":"06.2022 – 08.2024 Barista, Kawiarnia Ziarno i Mleko, Kraków","f":"2022-06","t":"2024-08"},
+    {"k":"Experience","q":"07.2021 – 09.2021 Kelnerka (praca sezonowa), Restauracja Nad Wodą, Kraków","f":"2021-07","t":"2021-09"},
+    {"k":"Skill","q":"latte art"},{"k":"Skill","q":"obsługa kasy"},
+    {"k":"Education","q":"Studia: Filologia angielska (3 rok), Uniwersytet w Krakowie (wersja testowa)"},
+    {"k":"Language","q":"Język angielski C1"},
+    {"k":"Availability","q":"Elastyczny grafik, popołudnia i weekendy"}]},
+  {"id":"cv-22","trade":"security","lines":[
+    "Grzegorz Ochronny","","Pracownik ochrony fizycznej","",
+    "2016-2024 Pracownik ochrony, Agencja Ochrony Tarcza, Częstochowa","Patrole, monitoring CCTV, kontrola wejść do obiektu.","",
+    "Wpis na listę kwalifikowanych pracowników ochrony fizycznej, 2016","Szkoła zawodowa, Częstochowa, 2015","Prawo jazdy kat. B","Stan zdrowia: zdolny do pracy, badania okresowe ważne"],
+   "facts":[
+    {"k":"Experience","q":"2016-2024 Pracownik ochrony, Agencja Ochrony Tarcza, Częstochowa","f":"2016","t":"2024"},
+    {"k":"Skill","q":"monitoring CCTV"},{"k":"Skill","q":"kontrola wejść do obiektu"},
+    {"k":"Certification","q":"Wpis na listę kwalifikowanych pracowników ochrony fizycznej, 2016"},
+    {"k":"Education","q":"Szkoła zawodowa, Częstochowa, 2015"},
+    {"k":"Certification","q":"Prawo jazdy kat. B"}]},
+  {"id":"cv-23","trade":"seamstress","lines":[
+    "Irena Krawiecka","","Krawcowa","",
+    "1999–2023 Krawcowa, Zakład Odzieżowy Igła i Nitka, Łomża","Szycie odzieży damskiej, obsługa stębnówki i owerloka, poprawki krawieckie.","",
+    "Zasadnicza Szkoła Odzieżowa, Łomża, 1999","Mam 58 lat i szukam pracy blisko domu."],
+   "facts":[
+    {"k":"Experience","q":"1999–2023 Krawcowa, Zakład Odzieżowy Igła i Nitka, Łomża","f":"1999","t":"2023"},
+    {"k":"Skill","q":"Szycie odzieży damskiej"},{"k":"Skill","q":"obsługa stębnówki i owerloka"},{"k":"Skill","q":"poprawki krawieckie"},
+    {"k":"Education","q":"Zasadnicza Szkoła Odzieżowa, Łomża, 1999"},
+    {"k":"Goal","q":"szukam pracy blisko domu"}]},
+  {"id":"cv-24","trade":"courier","lines":[
+    "Bartosz Szybki","bartosz.szybki@example.invalid","",
+    "Doświadczenie zawodowe","08.2020 – obecnie Kurier, Firma Kurierska Ekspres Mazowsze, Płock","Dostawy paczek na terenie miasta, własny samochód dostawczy, obsługa terminala.","",
+    "Liceum, Płock, 2019","Prawo jazdy kat. B od 2018","Dyspozycyjność od poniedziałku do soboty"],
+   "facts":[
+    {"k":"Experience","q":"08.2020 – obecnie Kurier, Firma Kurierska Ekspres Mazowsze, Płock","f":"2020-08"},
+    {"k":"Skill","q":"obsługa terminala"},{"k":"Skill","q":"własny samochód dostawczy"},
+    {"k":"Education","q":"Liceum, Płock, 2019"},
+    {"k":"Certification","q":"Prawo jazdy kat. B od 2018"},
+    {"k":"Availability","q":"Dyspozycyjność od poniedziałku do soboty"}]},
+  {"id":"cv-25","trade":"production operator","lines":[
+    "Sebastian Produkcyjny","","Operator linii produkcyjnej","",
+    "2017-2024 Operator maszyn, Fabryka Opakowań Pak-Pol, Tychy","Obsługa linii pakującej, kontrola jakości wyrobów, praca na trzy zmiany.","",
+    "Technikum Mechaniczne, Tychy, 2017","Kurs BHP dla operatorów, 2022","Szkolenie z zasad 5S, 2021"],
+   "facts":[
+    {"k":"Experience","q":"2017-2024 Operator maszyn, Fabryka Opakowań Pak-Pol, Tychy","f":"2017","t":"2024"},
+    {"k":"Skill","q":"Obsługa linii pakującej"},{"k":"Skill","q":"kontrola jakości wyrobów"},
+    {"k":"Availability","q":"praca na trzy zmiany"},
+    {"k":"Education","q":"Technikum Mechaniczne, Tychy, 2017"},
+    {"k":"Certification","q":"Kurs BHP dla operatorów, 2022"},
+    {"k":"Certification","q":"Szkolenie z zasad 5S, 2021"}]},
+  {"id":"cv-26","trade":"nurse","lines":[
+    "Paulina Pielęgniarska","","Pielęgniarka","",
+    "10.2016 – 04.2024 Pielęgniarka, Szpital Powiatowy (dane testowe), Nowy Sącz, oddział chirurgiczny","Opieka pooperacyjna, podawanie leków, prowadzenie dokumentacji pielęgniarskiej.","",
+    "Licencjat pielęgniarstwa, Państwowa Uczelnia Zawodowa (wersja testowa), 2016","Prawo wykonywania zawodu pielęgniarki – aktywne","Kurs szczepień ochronnych, 2020","Język angielski B2"],
+   "facts":[
+    {"k":"Experience","q":"10.2016 – 04.2024 Pielęgniarka, Szpital Powiatowy (dane testowe), Nowy Sącz, oddział chirurgiczny","f":"2016-10","t":"2024-04"},
+    {"k":"Skill","q":"Opieka pooperacyjna"},{"k":"Skill","q":"podawanie leków"},{"k":"Skill","q":"prowadzenie dokumentacji pielęgniarskiej"},
+    {"k":"Education","q":"Licencjat pielęgniarstwa, Państwowa Uczelnia Zawodowa (wersja testowa), 2016"},
+    {"k":"Certification","q":"Prawo wykonywania zawodu pielęgniarki – aktywne"},
+    {"k":"Certification","q":"Kurs szczepień ochronnych, 2020"},
+    {"k":"Language","q":"Język angielski B2"}]},
+  {"id":"cv-27","trade":"pharmacy technician","lines":[
+    "Renata Aptekarska","renata.aptekarska@example.invalid","",
+    "Doświadczenie","2015-2024 Technik farmaceutyczny, Apteka Pod Różą (dane testowe), Słupsk","Wydawanie leków z recepty, przyjmowanie dostaw, obsługa programu aptecznego.","",
+    "Szkoła policealna – technik farmaceutyczny, Słupsk, 2015","Kurs doradztwa farmaceutycznego, 2018","Praca w niedziele handlowe: tak"],
+   "facts":[
+    {"k":"Experience","q":"2015-2024 Technik farmaceutyczny, Apteka Pod Różą (dane testowe), Słupsk","f":"2015","t":"2024"},
+    {"k":"Skill","q":"Wydawanie leków z recepty"},{"k":"Skill","q":"obsługa programu aptecznego"},
+    {"k":"Education","q":"Szkoła policealna – technik farmaceutyczny, Słupsk, 2015"},
+    {"k":"Certification","q":"Kurs doradztwa farmaceutycznego, 2018"},
+    {"k":"Availability","q":"Praca w niedziele handlowe: tak"}]},
+  {"id":"cv-28","trade":"junior developer (career change)","lines":[
+    "Łukasz Przekwalifikowany","lukasz.przekwalifikowany@example.invalid","",
+    "Doświadczenie","2015-2022 Magazynier, Hurtownia Napojów Orzeźwienie, Piła","2023 Kurs programowania online: Python i SQL, platforma szkoleniowa (dane testowe), 6 miesięcy","Projekt własny: aplikacja do liczenia budżetu domowego w Pythonie, 2024","",
+    "Technikum Logistyczne, Piła, 2014","Język angielski B2","Cel: pierwsza praca jako junior programista"],
+   "facts":[
+    {"k":"Experience","q":"2015-2022 Magazynier, Hurtownia Napojów Orzeźwienie, Piła","f":"2015","t":"2022"},
+    {"k":"Certification","q":"2023 Kurs programowania online: Python i SQL, platforma szkoleniowa (dane testowe), 6 miesięcy","f":"2023"},
+    {"k":"Skill","q":"aplikacja do liczenia budżetu domowego w Pythonie, 2024"},
+    {"k":"Education","q":"Technikum Logistyczne, Piła, 2014"},
+    {"k":"Language","q":"Język angielski B2"},
+    {"k":"Goal","q":"Cel: pierwsza praca jako junior programista"}]},
+  {"id":"cv-29","trade":"informal text, long gap","lines":[
+    "Dzień dobry, nazywam się Krystyna Domowa i szukam pracy.","Przez 12 lat zajmowałam się domem i dziećmi, ale wcześniej, od 1998 do 2004, pracowałam jako sprzedawczyni w sklepie odzieżowym Moda Express w Opolu.","Potem w 2005 skończyłam kurs księgowości w Domu Kultury.","Lubię pracę z ludźmi, jestem sumienna. Nie mam prawa jazdy.","Mogę pracować na pół etatu, najlepiej przed południem."],
+   "facts":[
+    {"k":"Experience","q":"od 1998 do 2004, pracowałam jako sprzedawczyni w sklepie odzieżowym Moda Express w Opolu","f":"1998","t":"2004"},
+    {"k":"Certification","q":"w 2005 skończyłam kurs księgowości w Domu Kultury"},
+    {"k":"Constraint","q":"Nie mam prawa jazdy."},
+    {"k":"Availability","q":"Mogę pracować na pół etatu, najlepiej przed południem."}]},
+  {"id":"cv-30","trade":"student, seasonal work","lines":[
+    "Michał Studencki","","Student 2. roku, szukam pracy na wakacje","",
+    "Lato 2023 – praca sezonowa przy zbiorze truskawek, Gospodarstwo Sadownicze Jagodowo, Sandomierz","Lato 2024 – pomocnik w pizzerii Piec Nowy, Sandomierz","",
+    "Politechnika Rzeszowska (wersja testowa), Informatyka, 2023 – obecnie","Prawo jazdy kat. B od 2023","Język angielski B2","Dostępny od 1 lipca do 30 września"],
+   "facts":[
+    {"k":"Experience","q":"Lato 2023 – praca sezonowa przy zbiorze truskawek, Gospodarstwo Sadownicze Jagodowo, Sandomierz","f":"2023"},
+    {"k":"Experience","q":"Lato 2024 – pomocnik w pizzerii Piec Nowy, Sandomierz","f":"2024"},
+    {"k":"Education","q":"Politechnika Rzeszowska (wersja testowa), Informatyka, 2023 – obecnie","f":"2023"},
+    {"k":"Certification","q":"Prawo jazdy kat. B od 2023"},
+    {"k":"Language","q":"Język angielski B2"},
+    {"k":"Availability","q":"Dostępny od 1 lipca do 30 września"},
+    {"k":"Goal","q":"szukam pracy na wakacje"}]}
+]
