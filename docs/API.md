@@ -33,7 +33,7 @@ var app = HostApp.Create(args, (services, configuration) => services.AddKarieraS
 
 | Interface | Real implementation | Modules behind it |
 |---|---|---|
-| `ILicenseService` | `RealLicenseService`: stores the key, validates it with `GET /v1/license`, credits from the proxy (cached from every step reply) | Gateway.Client |
+| `ILicenseService` | `RealLicenseService`: stores the key, validates it with `GET /v1/license`, credits from the proxy (cached from every step reply). A signed `KARIERA1.*` key is first verified offline (signature and expiry, public key `Kariera:License:PublicKey`) | Gateway.Client, Signing |
 | `ISettingsService` | `RealSettingsService`: criteria, consent, passphrase-protected export/import | Storage |
 | `IProfileService` | `RealProfileService`: interview (`InterviewEngine`, scope guard, crisis protocol), CV import (`CvImporter`, `FactExtractor`) | Profile |
 | `IFactsService` | `RealFactsService` over `FactApprovalService` | Profile |
@@ -74,7 +74,7 @@ All paths are under `/api`. JSON is camelCase; enums are camelCase strings. `Api
 | Method, path | Request | Response | Errors |
 |---|---|---|---|
 | `GET /license` | | `LicenseDto` | |
-| `POST /license/activate` | `ActivateLicenseRequest` | `LicenseDto` | 400 `input_missing`, 400 `license_invalid` (stub accepts `KARIERA-DEMO-<3..32 alphanumerics>`) |
+| `POST /license/activate` | `ActivateLicenseRequest` | `LicenseDto` | 400 `input_missing`, 400 `license_invalid`, 400 `license_expired` (signed key past its expiry, refused offline before the proxy is called); stub accepts `KARIERA-DEMO-<3..32 alphanumerics>` |
 | `GET /consent` | | `ConsentDto` | |
 | `PUT /consent` | `SetConsentRequest` | `ConsentDto` | |
 | `GET /settings/criteria` | | `SearchCriteria` (Core) | |

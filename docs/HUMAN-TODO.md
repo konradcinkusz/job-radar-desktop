@@ -58,6 +58,17 @@ Status key: `[ ]` open, `[x]` done.
 - [ ] Review the DPIA after the pilot and before any paid sale.
 - [ ] Measure detector recall on realistic Polish CVs (pseudonymisation) and record it. Blocks: release.
 
+## I. Orders and signed licences (blocks sale; the mock stays the default until these are done)
+
+- [ ] **Generate the licence Ed25519 key pair** with `scripts/gen-license-keys.sh` on a trusted machine. Store the private seed in a password manager (offline backup); losing it means every issued licence must be re-issued, leaking it means anyone can mint licences. Record the date and plan for rotation. Blocks: sale.
+- [ ] **Set the Fly secrets** for the orders service: `fly secrets set LICENSE_SIGNING_KEY=… PAYMENT_WEBHOOK_SECRET=… EMAIL_HASH_PEPPER=… -a kariera-orders-prod` (see `flyio/SECRETS.md`). Create the app and volume first (`docs/ORDERS.md`, Deploy).
+- [ ] **Switch the proxy to signed mode:** in `flyio/kariera-proxy.fly.toml` set `LICENSE_MODE = "signed"` and `LICENSE_PUBLIC_KEY` to the public key; put the same public key into the release configuration of the app (`Kariera:License:PublicKey`). Until then production would still accept `KARIERA-DEMO-*` keys (ADR-0006).
+- [ ] **Choose a Polish payment provider** (card and BLIK at least) and write its adapter against `IPaymentProvider` (`docs/ORDERS.md`). Check its webhook signature scheme, refunds, and whether it supports a consumer-law confirmation step. No provider API is implemented or assumed in the code. Blocks: sale.
+- [ ] **Mail transport for licence resend:** pick a sender (and a DPA with it) and implement `ILicenseMailer`; the stage default sends nothing.
+- [ ] **Invoicing and KSeF:** decide who issues invoices (own accounting system or a service), whether consumer sales need a KSeF invoice or a receipt (`TO-VERIFY` with an accountant), seller data, numbering, and the buyer data needed. The invoice in `Kariera.Orders` is a placeholder marked "NOT a KSeF-compliant invoice". Blocks: sale.
+- [ ] **Consumer-law items** listed in `docs/ORDERS.md` (14-day withdrawal, digital-content waiver, credits as prepayment) go to the lawyer with the terms (section D).
+- [ ] Add abuse limits in front of the public orders endpoints (Fly or a gateway); the service only limits licence resends.
+
 ## H. Ongoing
 
 - [ ] Re-check this list at each release and each change of provider, region, portal or sub-processor.

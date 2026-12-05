@@ -9,7 +9,7 @@ primary_region = "fra"
 [env]
   ASPNETCORE_ENVIRONMENT = "Production"
   ASPNETCORE_URLS = "http://+:8080"
-  LICENSE_MODE = "mock"
+  LICENSE_MODE = "mock"   # "signed" + LICENSE_PUBLIC_KEY for real licences (docs/ORDERS.md); mock tokens must not reach production
   DB_PATH = "/data/kariera.db"
   MODEL_CHEAP = "claude-haiku-5-5"
   MODEL_STRONG = "claude-sonnet-5-5"
