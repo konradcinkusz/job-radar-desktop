@@ -1,0 +1,15 @@
+{
+  "contact": { "fullName": "Halina Żółkiewska", "email": "halina.zolkiewska@example.invalid", "phone": "+48 500 000 000", "city": "Łódź" },
+  "facts": [
+    { "id": "f1", "kind": "Experience", "text": "Magazynier-kompletator w firmie Hurtownia Zieleniak, Łódź", "quote": "Magazynier-kompletator w firmie Hurtownia Zieleniak, Łódź", "sourceId": "s1", "approved": true, "from": "2019-03-01", "to": "2022-06-30" },
+    { "id": "f2", "kind": "Experience", "text": "Operator wózka widłowego w firmie Spedycja Nordlog, Zgierz", "quote": "Operator wózka widłowego w firmie Spedycja Nordlog, Zgierz", "sourceId": "s1", "approved": true, "from": "2022-07-01" },
+    { "id": "f3", "kind": "Education", "text": "Technikum logistyczne w Łodzi, ukończone w 2018 roku", "quote": "Technikum logistyczne w Łodzi, ukończone w 2018 roku", "sourceId": "s1", "approved": true, "from": "2014-09-01", "to": "2018-06-30" },
+    { "id": "f4", "kind": "Skill", "text": "Obsługa wózków widłowych", "quote": "Obsługa wózków widłowych", "sourceId": "s1", "approved": true },
+    { "id": "f5", "kind": "Skill", "text": "Obsługa systemu magazynowego WMS", "quote": "Obsługa systemu magazynowego WMS", "sourceId": "s1", "approved": true },
+    { "id": "f6", "kind": "Certification", "text": "Uprawnienia UDT na wózki jezdniowe podnośnikowe, 2019", "quote": "Uprawnienia UDT na wózki jezdniowe podnośnikowe, 2019", "sourceId": "s1", "approved": true },
+    { "id": "f7", "kind": "Language", "text": "Język angielski na poziomie komunikatywnym", "quote": "Język angielski na poziomie komunikatywnym", "sourceId": "s1", "approved": true },
+    { "id": "f8", "kind": "Experience", "text": "Brygadzista w firmie Fikcyjna Sp. z o.o.", "quote": "Brygadzista w firmie Fikcyjna Sp. z o.o.", "sourceId": "s1", "approved": false, "from": "2012-01-01", "to": "2014-01-01" }
+  ],
+  "offerPl": { "title": "Magazynier", "company": "Dom Handlowy Kometa", "description": "Poszukujemy osoby do pracy na magazynie w Łodzi. Wymagania: uprawnienia na wózki widłowe oraz znajomość systemu WMS." },
+  "offerEn": { "title": "Warehouse operator", "company": "Kometa Trading", "description": "We are looking for a warehouse operator. Requirements: forklift licence and experience with a WMS system for our team." }
+}

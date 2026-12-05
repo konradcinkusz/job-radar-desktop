@@ -1,0 +1,18 @@
+{
+  "language": "pl",
+  "languageName": "Polish",
+  "headings": {
+    "summary": "Podsumowanie",
+    "experience": "Doświadczenie zawodowe",
+    "education": "Wykształcenie",
+    "skills": "Umiejętności",
+    "certifications": "Certyfikaty i uprawnienia",
+    "languages": "Języki",
+    "contact": "Kontakt"
+  },
+  "since": "od {0}",
+  "pageTitle": "CV – {0}",
+  "letterTitle": "List motywacyjny – {0}",
+  "greeting": "Szanowni Państwo,",
+  "closing": "Z poważaniem,"
+}

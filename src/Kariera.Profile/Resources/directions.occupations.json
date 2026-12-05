@@ -1,0 +1,2001 @@
+{
+ "version": "0.1-synthetic",
+ "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)",
+ "skills": [
+  {
+   "id": "warehouse_work",
+   "name": "Praca w magazynie",
+   "synonyms": [
+    "magazyn",
+    "magazynier"
+   ]
+  },
+  {
+   "id": "picking",
+   "name": "Kompletowanie zamówień",
+   "synonyms": [
+    "kompletowa",
+    "zbieranie zamowien",
+    "picking"
+   ]
+  },
+  {
+   "id": "wms",
+   "name": "Obsługa systemu magazynowego (WMS)",
+   "synonyms": [
+    "wms",
+    "system magazynow"
+   ]
+  },
+  {
+   "id": "goods_receiving",
+   "name": "Przyjmowanie i wydawanie towaru",
+   "synonyms": [
+    "przyjmowanie towar",
+    "wydawanie towar",
+    "rozladun",
+    "zaladun",
+    "awizacj"
+   ]
+  },
+  {
+   "id": "inventory",
+   "name": "Inwentaryzacja",
+   "synonyms": [
+    "inwentaryz",
+    "spis z natur"
+   ]
+  },
+  {
+   "id": "packing",
+   "name": "Pakowanie towaru",
+   "synonyms": [
+    "pakowan",
+    "pakowal",
+    "pakowacz"
+   ]
+  },
+  {
+   "id": "forklift_handling",
+   "name": "Obsługa wózka widłowego",
+   "synonyms": [
+    "wozk widlow",
+    "wozek widlow"
+   ]
+  },
+  {
+   "id": "customer_service",
+   "name": "Obsługa klienta",
+   "synonyms": [
+    "obsluga klient",
+    "obslugiwal klient",
+    "obslugi klient",
+    "kontakt z klient",
+    "klientow"
+   ]
+  },
+  {
+   "id": "cash_register",
+   "name": "Obsługa kasy fiskalnej",
+   "synonyms": [
+    "kasa fiskaln",
+    "kasie fiskaln",
+    "kasy fiskaln",
+    "kasjer",
+    "obsluga kasy",
+    "na kasie"
+   ]
+  },
+  {
+   "id": "cash_handling",
+   "name": "Rozliczanie gotówki",
+   "synonyms": [
+    "gotowk",
+    "rozliczanie kasy",
+    "rozliczal kas"
+   ]
+  },
+  {
+   "id": "merchandising",
+   "name": "Ekspozycja i wykładanie towaru",
+   "synonyms": [
+    "wykladan",
+    "ekspozycj",
+    "merchandising",
+    "uzupelnianie towar",
+    "uzupelnial towar"
+   ]
+  },
+  {
+   "id": "sales",
+   "name": "Sprzedaż",
+   "synonyms": [
+    "sprzedaz",
+    "sprzedaw"
+   ]
+  },
+  {
+   "id": "driving",
+   "name": "Prowadzenie pojazdu",
+   "synonyms": [
+    "prowadzenie samochod",
+    "prowadzil samochod",
+    "kierowc",
+    "kierowanie pojazd",
+    "jazda samochod",
+    "prowadzenie pojazd"
+   ]
+  },
+  {
+   "id": "route_planning",
+   "name": "Planowanie tras",
+   "synonyms": [
+    "planowanie tras",
+    "planowal tras",
+    "nawigacj"
+   ]
+  },
+  {
+   "id": "delivery",
+   "name": "Dostarczanie przesyłek",
+   "synonyms": [
+    "dostarczan",
+    "dostawy",
+    "kurier",
+    "przesylk",
+    "paczk"
+   ]
+  },
+  {
+   "id": "cargo_securing",
+   "name": "Zabezpieczanie ładunku",
+   "synonyms": [
+    "zabezpieczanie ladunk",
+    "zabezpieczal ladunk",
+    "mocowanie ladunk"
+   ]
+  },
+  {
+   "id": "vehicle_check",
+   "name": "Kontrola stanu pojazdu",
+   "synonyms": [
+    "kontrola pojazd",
+    "przeglad pojazd",
+    "drobne naprawy samochod",
+    "stan techniczny pojazd"
+   ]
+  },
+  {
+   "id": "tachograph",
+   "name": "Obsługa tachografu",
+   "synonyms": [
+    "tachograf",
+    "czas pracy kierowc"
+   ]
+  },
+  {
+   "id": "cooking",
+   "name": "Przygotowywanie posiłków",
+   "synonyms": [
+    "gotowan",
+    "gotowal",
+    "przygotowywanie posilk",
+    "przygotowywal posilk",
+    "przygotowywanie potraw",
+    "kuchni",
+    "kucharz"
+   ]
+  },
+  {
+   "id": "haccp",
+   "name": "Zasady higieny żywności (HACCP)",
+   "synonyms": [
+    "haccp",
+    "higien zywnosc",
+    "higieny zywnosci"
+   ]
+  },
+  {
+   "id": "menu_planning",
+   "name": "Planowanie menu",
+   "synonyms": [
+    "menu",
+    "jadlospis"
+   ]
+  },
+  {
+   "id": "food_storage",
+   "name": "Magazynowanie i rotacja żywności",
+   "synonyms": [
+    "fifo",
+    "rotacja produkt",
+    "magazynowanie zywnosc"
+   ]
+  },
+  {
+   "id": "baking",
+   "name": "Wypiek pieczywa i ciast",
+   "synonyms": [
+    "pieczen",
+    "wypiek",
+    "ciast",
+    "piekarz",
+    "cukiernik"
+   ]
+  },
+  {
+   "id": "serving",
+   "name": "Obsługa gości i serwis",
+   "synonyms": [
+    "kelner",
+    "obsluga gosci",
+    "serwis sali",
+    "barista",
+    "obsluga baru",
+    "obslugiwal gosci"
+   ]
+  },
+  {
+   "id": "elder_care",
+   "name": "Opieka nad osobą starszą",
+   "synonyms": [
+    "opieka nad osob",
+    "opiekowal sie osob",
+    "opiekun",
+    "seniorem",
+    "starszej osob",
+    "starszych osob",
+    "osoba starsza",
+    "osoba starszą"
+   ]
+  },
+  {
+   "id": "child_care",
+   "name": "Opieka nad dziećmi",
+   "synonyms": [
+    "opieka nad dziec",
+    "opiekowal sie dziec",
+    "niania",
+    "nianiowal"
+   ]
+  },
+  {
+   "id": "first_aid",
+   "name": "Pierwsza pomoc",
+   "synonyms": [
+    "pierwsza pomoc",
+    "pierwszej pomocy"
+   ]
+  },
+  {
+   "id": "hygiene_care",
+   "name": "Pomoc w czynnościach higienicznych",
+   "synonyms": [
+    "pielegnacj",
+    "toaleta chor",
+    "higien podopiecz",
+    "mycie chor",
+    "pomoc w mycie",
+    "kapanie"
+   ]
+  },
+  {
+   "id": "meds_support",
+   "name": "Przypominanie o lekach",
+   "synonyms": [
+    "podawanie lekow",
+    "leki",
+    "lekow",
+    "przypominanie o lek"
+   ]
+  },
+  {
+   "id": "mobility_support",
+   "name": "Pomoc w poruszaniu się",
+   "synonyms": [
+    "przemieszczan",
+    "rehabilitacj",
+    "pomoc w poruszaniu",
+    "pomoc w chodzeniu"
+   ]
+  },
+  {
+   "id": "cleaning",
+   "name": "Sprzątanie",
+   "synonyms": [
+    "sprzat",
+    "czyszczen",
+    "porzadkow"
+   ]
+  },
+  {
+   "id": "chemicals",
+   "name": "Bezpieczne stosowanie środków czystości",
+   "synonyms": [
+    "srodk czystosci",
+    "srodki chemiczne",
+    "dezynfekcj",
+    "chemi"
+   ]
+  },
+  {
+   "id": "floor_machines",
+   "name": "Obsługa maszyn czyszczących",
+   "synonyms": [
+    "szorowark",
+    "odkurzacz przemysl",
+    "maszyn czyszcz",
+    "polerk"
+   ]
+  },
+  {
+   "id": "laundry",
+   "name": "Pranie i prasowanie",
+   "synonyms": [
+    "pranie",
+    "prasowan",
+    "pralni"
+   ]
+  },
+  {
+   "id": "waste",
+   "name": "Segregacja odpadów",
+   "synonyms": [
+    "odpad",
+    "segregacj"
+   ]
+  },
+  {
+   "id": "housekeeping",
+   "name": "Obsługa pokoi hotelowych",
+   "synonyms": [
+    "pokojow",
+    "housekeeping",
+    "pokoi hotelow",
+    "sprzatanie pokoi"
+   ]
+  },
+  {
+   "id": "ms_office",
+   "name": "Pakiet biurowy (Word, Excel)",
+   "synonyms": [
+    "excel",
+    "word",
+    "ms office",
+    "pakiet office",
+    "arkusz kalkulac"
+   ]
+  },
+  {
+   "id": "correspondence",
+   "name": "Korespondencja i dokumenty",
+   "synonyms": [
+    "korespondencj",
+    "pisma",
+    "archiwizacj",
+    "dokumentacj",
+    "poczta",
+    "obieg dokument"
+   ]
+  },
+  {
+   "id": "phone_reception",
+   "name": "Obsługa telefonów i recepcji",
+   "synonyms": [
+    "recepcj",
+    "telefon",
+    "centrala",
+    "sekretariat"
+   ]
+  },
+  {
+   "id": "scheduling",
+   "name": "Organizacja kalendarza i spotkań",
+   "synonyms": [
+    "kalendarz",
+    "terminarz",
+    "organizacja spotkan",
+    "umawianie"
+   ]
+  },
+  {
+   "id": "data_entry",
+   "name": "Wprowadzanie danych",
+   "synonyms": [
+    "wprowadzanie danych",
+    "wprowadzal dane",
+    "baza danych",
+    "ewidencj"
+   ]
+  },
+  {
+   "id": "office_supplies",
+   "name": "Zamówienia i zaopatrzenie biura",
+   "synonyms": [
+    "zamowienia biur",
+    "zaopatrzeni",
+    "materialy biurow"
+   ]
+  },
+  {
+   "id": "bookkeeping",
+   "name": "Księgowanie dokumentów",
+   "synonyms": [
+    "ksiegowan",
+    "ksiegow",
+    "ksiegi",
+    "dekretacj"
+   ]
+  },
+  {
+   "id": "invoicing",
+   "name": "Wystawianie i rozliczanie faktur",
+   "synonyms": [
+    "faktur"
+   ]
+  },
+  {
+   "id": "payroll",
+   "name": "Podstawy kadr i płac",
+   "synonyms": [
+    "kadr",
+    "listy plac",
+    "listy plac",
+    "wynagrodzen",
+    "zus"
+   ]
+  },
+  {
+   "id": "vat_basic",
+   "name": "Podstawy VAT i JPK",
+   "synonyms": [
+    "vat",
+    "jpk",
+    "deklaracj podatk"
+   ]
+  },
+  {
+   "id": "accounting_software",
+   "name": "Programy księgowe",
+   "synonyms": [
+    "optima",
+    "symfonia",
+    "enova",
+    "program ksiegow",
+    "wfirma",
+    "insert"
+   ]
+  },
+  {
+   "id": "bank_reconc",
+   "name": "Uzgadnianie wyciągów bankowych",
+   "synonyms": [
+    "wyciag bankow",
+    "wyciagi bankow",
+    "uzgadnianie",
+    "przelew"
+   ]
+  },
+  {
+   "id": "welding",
+   "name": "Spawanie",
+   "synonyms": [
+    "spawan",
+    "spawal",
+    "spawacz",
+    "mig",
+    "mag",
+    "tig"
+   ]
+  },
+  {
+   "id": "blueprint",
+   "name": "Czytanie rysunku technicznego",
+   "synonyms": [
+    "rysunek techniczn",
+    "rysunk techniczn",
+    "rysunkow techniczn",
+    "dokumentacj techniczn"
+   ]
+  },
+  {
+   "id": "metal_cutting",
+   "name": "Cięcie i szlifowanie metalu",
+   "synonyms": [
+    "ciecie metal",
+    "ciecia metal",
+    "szlifowan",
+    "szlifierk",
+    "palnik",
+    "plazm"
+   ]
+  },
+  {
+   "id": "metal_fitting",
+   "name": "Obróbka i montaż konstrukcji stalowych",
+   "synonyms": [
+    "konstrukcj stalow",
+    "slusar",
+    "montaz konstrukcj"
+   ]
+  },
+  {
+   "id": "measuring",
+   "name": "Pomiary i kontrola wymiarów",
+   "synonyms": [
+    "suwmiark",
+    "pomiar",
+    "mierzeni",
+    "tolerancj"
+   ]
+  },
+  {
+   "id": "machine_op",
+   "name": "Obsługa obrabiarek",
+   "synonyms": [
+    "tokarz",
+    "frezarz",
+    "tokark",
+    "frezark",
+    "cnc",
+    "obrabiark"
+   ]
+  },
+  {
+   "id": "wiring",
+   "name": "Montaż instalacji elektrycznych",
+   "synonyms": [
+    "instalacj elektryczn",
+    "okablowan",
+    "elektryk",
+    "montaz instalacj"
+   ]
+  },
+  {
+   "id": "el_diagrams",
+   "name": "Czytanie schematów elektrycznych",
+   "synonyms": [
+    "schemat elektryczn",
+    "schematy elektryczn",
+    "schematow",
+    "schemat"
+   ]
+  },
+  {
+   "id": "el_measurements",
+   "name": "Pomiary elektryczne",
+   "synonyms": [
+    "pomiar elektryczn",
+    "miernik",
+    "pomiary elektryczn",
+    "multimetr"
+   ]
+  },
+  {
+   "id": "el_safety",
+   "name": "Bezpieczna praca przy urządzeniach elektrycznych",
+   "synonyms": [
+    "bhp",
+    "bezpieczenstw prac",
+    "napieci"
+   ]
+  },
+  {
+   "id": "plc",
+   "name": "Sterowniki PLC",
+   "synonyms": [
+    "plc",
+    "sterownik"
+   ]
+  },
+  {
+   "id": "troubleshooting",
+   "name": "Diagnozowanie usterek",
+   "synonyms": [
+    "usterk",
+    "diagnozowan",
+    "naprawa",
+    "naprawial",
+    "serwis"
+   ]
+  },
+  {
+   "id": "helpdesk",
+   "name": "Zgłoszenia i wsparcie użytkowników",
+   "synonyms": [
+    "helpdesk",
+    "help desk",
+    "zgloszen",
+    "wsparcie uzytkownik",
+    "support"
+   ]
+  },
+  {
+   "id": "windows_admin",
+   "name": "Obsługa systemu Windows",
+   "synonyms": [
+    "windows",
+    "active directory",
+    "instalacja system",
+    "instalowanie system"
+   ]
+  },
+  {
+   "id": "hardware",
+   "name": "Montaż i serwis sprzętu komputerowego",
+   "synonyms": [
+    "serwis komputer",
+    "skladanie komputer",
+    "sprzet komputer",
+    "naprawa laptop",
+    "naprawa komputer",
+    "naprawial komputer"
+   ]
+  },
+  {
+   "id": "networks",
+   "name": "Podstawy sieci komputerowych",
+   "synonyms": [
+    "siec komputer",
+    "sieci lan",
+    "lan",
+    "router",
+    "wifi",
+    "tcp ip"
+   ]
+  },
+  {
+   "id": "office365",
+   "name": "Konta i poczta (Microsoft 365)",
+   "synonyms": [
+    "microsoft 365",
+    "office 365",
+    "poczta elektronicz",
+    "konta uzytkownik",
+    "outlook"
+   ]
+  },
+  {
+   "id": "remote_support",
+   "name": "Zdalna pomoc",
+   "synonyms": [
+    "zdaln",
+    "teamviewer",
+    "anydesk"
+   ]
+  },
+  {
+   "id": "learning_support",
+   "name": "Wsparcie w nauce",
+   "synonyms": [
+    "pomoc w nauce",
+    "odrabianie lekcji",
+    "odrabiania lekcji",
+    "korepetycj",
+    "swietlic"
+   ]
+  },
+  {
+   "id": "classroom_org",
+   "name": "Organizacja zajęć grupy",
+   "synonyms": [
+    "prowadzenie zajec",
+    "prowadzil zajec",
+    "zajec grupow",
+    "animacj",
+    "zajecia z dziec"
+   ]
+  },
+  {
+   "id": "special_needs",
+   "name": "Praca z dziećmi z potrzebami specjalnymi",
+   "synonyms": [
+    "potrzeb specjaln",
+    "niepelnosprawn",
+    "integracyjn",
+    "spektrum autyzm"
+   ]
+  },
+  {
+   "id": "parent_contact",
+   "name": "Komunikacja z rodzicami",
+   "synonyms": [
+    "rodzic",
+    "wywiadowk"
+   ]
+  },
+  {
+   "id": "production_line",
+   "name": "Praca na linii produkcyjnej",
+   "synonyms": [
+    "linii produkcyjn",
+    "linia produkcyjn",
+    "produkcj",
+    "montaz element"
+   ]
+  },
+  {
+   "id": "quality_check",
+   "name": "Kontrola jakości",
+   "synonyms": [
+    "kontrola jakosci",
+    "kontroler jakosci",
+    "kontrolowal jakosc",
+    "kontroli jakosci"
+   ]
+  },
+  {
+   "id": "security_patrol",
+   "name": "Obchód i monitoring obiektu",
+   "synonyms": [
+    "obchod",
+    "monitoring",
+    "ochron",
+    "patrol"
+   ]
+  },
+  {
+   "id": "incident_report",
+   "name": "Notatki ze zdarzeń",
+   "synonyms": [
+    "notatk z zdarzen",
+    "raport z zdarzen",
+    "dziennik zdarzen",
+    "raportowanie zdarzen"
+   ]
+  },
+  {
+   "id": "hair_cut",
+   "name": "Strzyżenie i koloryzacja",
+   "synonyms": [
+    "strzyzen",
+    "fryzjer",
+    "koloryzacj"
+   ]
+  },
+  {
+   "id": "salon_hygiene",
+   "name": "Higiena stanowiska i narzędzi",
+   "synonyms": [
+    "dezynfekcj narzedzi",
+    "higien stanowisk",
+    "sterylizacj"
+   ]
+  },
+  {
+   "id": "sewing",
+   "name": "Szycie",
+   "synonyms": [
+    "szyci",
+    "szwaczk",
+    "maszyn do szycia",
+    "krawiec",
+    "krawcow"
+   ]
+  },
+  {
+   "id": "patterns",
+   "name": "Praca z wykrojami",
+   "synonyms": [
+    "wykroj",
+    "krojeni",
+    "krojenie"
+   ]
+  },
+  {
+   "id": "painting",
+   "name": "Malowanie i gipsowanie",
+   "synonyms": [
+    "malowan",
+    "malarz",
+    "tynkowan",
+    "gladzi",
+    "gipsowan"
+   ]
+  },
+  {
+   "id": "surface_prep",
+   "name": "Przygotowanie powierzchni",
+   "synonyms": [
+    "szpachl",
+    "gruntowan",
+    "przygotowanie powierzchni",
+    "przygotowanie scian"
+   ]
+  },
+  {
+   "id": "masonry",
+   "name": "Murowanie i prace betonowe",
+   "synonyms": [
+    "murowan",
+    "murarz",
+    "beton",
+    "zbrojeni"
+   ]
+  },
+  {
+   "id": "height_safety",
+   "name": "Bezpieczna praca na wysokości",
+   "synonyms": [
+    "prac na wysokosci",
+    "pracy na wysokosci",
+    "rusztowan"
+   ]
+  },
+  {
+   "id": "gardening",
+   "name": "Prace ogrodnicze",
+   "synonyms": [
+    "ogrod",
+    "koszeni",
+    "przycinanie",
+    "nasadzen",
+    "zielen"
+   ]
+  },
+  {
+   "id": "garden_tools",
+   "name": "Obsługa narzędzi ogrodniczych",
+   "synonyms": [
+    "kosiark",
+    "pilark",
+    "podcinark",
+    "narzedzia ogrodnicz"
+   ]
+  },
+  {
+   "id": "communication",
+   "name": "Komunikacja z ludźmi",
+   "synonyms": [
+    "rozmow z ludzmi",
+    "komunikatywn",
+    "komunikacj"
+   ]
+  }
+ ],
+ "permits": [
+  {
+   "id": "udt_forklift",
+   "name": "Uprawnienia UDT do wózków jezdniowych (TO-VERIFY)",
+   "synonyms": [
+    "udt",
+    "uprawnienia do wozk",
+    "uprawnienia na wozek"
+   ]
+  },
+  {
+   "id": "licence_b",
+   "name": "Prawo jazdy kat. B",
+   "synonyms": [
+    "prawo jazdy b",
+    "prawem jazdy b",
+    "prawo jazdy kat b",
+    "kategori b",
+    "kat b"
+   ]
+  },
+  {
+   "id": "licence_c",
+   "name": "Prawo jazdy kat. C (TO-VERIFY)",
+   "synonyms": [
+    "prawo jazdy c",
+    "kategori c",
+    "kat c"
+   ]
+  },
+  {
+   "id": "driver_qualification",
+   "name": "Kwalifikacja zawodowa kierowcy (TO-VERIFY)",
+   "synonyms": [
+    "kwalifikacj wstepn",
+    "kwalifikacj zawodow",
+    "kod 95",
+    "swiadectwo kwalifikacji"
+   ]
+  },
+  {
+   "id": "sanitary_book",
+   "name": "Książeczka sanitarno-epidemiologiczna (TO-VERIFY)",
+   "synonyms": [
+    "sanepid",
+    "ksiazeczk sanitarn",
+    "badania sanitarno",
+    "sanitarno epidemiolog"
+   ]
+  },
+  {
+   "id": "security_licence",
+   "name": "Kwalifikacje pracownika ochrony fizycznej (TO-VERIFY)",
+   "synonyms": [
+    "kwalifikowan pracownik ochrony",
+    "licencj pracownika ochrony",
+    "wpis na liste kwalifikowan"
+   ]
+  },
+  {
+   "id": "sep_licence",
+   "name": "Uprawnienia elektryczne SEP (TO-VERIFY)",
+   "synonyms": [
+    "sep",
+    "uprawnienia elektryczn",
+    "grupa e1",
+    "grupa e2"
+   ]
+  },
+  {
+   "id": "welding_cert",
+   "name": "Uprawnienia spawalnicze (TO-VERIFY)",
+   "synonyms": [
+    "9606",
+    "uprawnienia spawalnicz",
+    "certyfikat spawalnicz",
+    "ksiazeczk spawacz"
+   ]
+  },
+  {
+   "id": "height_exam",
+   "name": "Badania do pracy na wysokości (TO-VERIFY)",
+   "synonyms": [
+    "badania na wysokosc",
+    "badania do pracy na wysokosci",
+    "zaswiadczenie na wysokosc"
+   ]
+  },
+  {
+   "id": "clean_record",
+   "name": "Zaświadczenie o niekaralności (TO-VERIFY)",
+   "synonyms": [
+    "niekaralnosc",
+    "niekaralnosci"
+   ]
+  }
+ ],
+ "trainings": [
+  {
+   "id": "udt_course",
+   "name": "Kurs operatora wózków jezdniowych z uprawnieniami UDT",
+   "covers": [
+    "udt_forklift",
+    "forklift_handling"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "licence_c_course",
+   "name": "Kurs prawa jazdy kat. C i kwalifikacji zawodowej kierowcy",
+   "covers": [
+    "licence_c",
+    "driver_qualification",
+    "tachograph",
+    "cargo_securing"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "haccp_course",
+   "name": "Kurs higieny żywności HACCP",
+   "covers": [
+    "haccp",
+    "sanitary_book",
+    "food_storage"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "first_aid_course",
+   "name": "Kurs pierwszej pomocy",
+   "covers": [
+    "first_aid"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "caregiver_course",
+   "name": "Kurs opiekuna osoby starszej",
+   "covers": [
+    "elder_care",
+    "hygiene_care",
+    "meds_support",
+    "mobility_support"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "security_course",
+   "name": "Kurs kwalifikowanego pracownika ochrony",
+   "covers": [
+    "security_licence",
+    "security_patrol",
+    "incident_report"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "welding_course",
+   "name": "Kurs spawania MAG/MIG/TIG z egzaminem",
+   "covers": [
+    "welding",
+    "welding_cert",
+    "metal_cutting"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "sep_course",
+   "name": "Kurs i egzamin kwalifikacyjny SEP",
+   "covers": [
+    "sep_licence",
+    "el_safety",
+    "el_measurements",
+    "wiring"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "plc_course",
+   "name": "Kurs programowania sterowników PLC",
+   "covers": [
+    "plc",
+    "troubleshooting"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "cnc_course",
+   "name": "Kurs operatora obrabiarek CNC",
+   "covers": [
+    "machine_op",
+    "blueprint",
+    "measuring"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "excel_course",
+   "name": "Kurs Excel i pracy biurowej",
+   "covers": [
+    "ms_office",
+    "data_entry",
+    "correspondence"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "bookkeeping_course",
+   "name": "Kurs księgowości z programem księgowym",
+   "covers": [
+    "bookkeeping",
+    "invoicing",
+    "vat_basic",
+    "accounting_software",
+    "bank_reconc"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "payroll_course",
+   "name": "Kurs kadr i płac",
+   "covers": [
+    "payroll"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "customer_course",
+   "name": "Szkolenie z obsługi klienta i kasy fiskalnej",
+   "covers": [
+    "customer_service",
+    "cash_register",
+    "cash_handling",
+    "sales",
+    "communication"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "it_course",
+   "name": "Kurs podstaw wsparcia IT i sieci",
+   "covers": [
+    "helpdesk",
+    "windows_admin",
+    "networks",
+    "office365",
+    "hardware",
+    "remote_support"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "height_course",
+   "name": "Szkolenie z pracy na wysokości",
+   "covers": [
+    "height_safety",
+    "height_exam"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "hair_course",
+   "name": "Kurs fryzjerski",
+   "covers": [
+    "hair_cut",
+    "salon_hygiene"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "sewing_course",
+   "name": "Kurs krawiecki",
+   "covers": [
+    "sewing",
+    "patterns"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "cleaning_course",
+   "name": "Szkolenie z chemii i maszyn czyszczących",
+   "covers": [
+    "chemicals",
+    "floor_machines",
+    "cleaning"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "education_course",
+   "name": "Kurs pracy z dziećmi i wsparcia w nauce",
+   "covers": [
+    "child_care",
+    "learning_support",
+    "classroom_org",
+    "special_needs"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "warehouse_course",
+   "name": "Kurs magazyniera z obsługą WMS",
+   "covers": [
+    "wms",
+    "picking",
+    "inventory",
+    "goods_receiving"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  },
+  {
+   "id": "driver_b_course",
+   "name": "Kurs kierowcy-kuriera: trasy i dostawy",
+   "covers": [
+    "route_planning",
+    "delivery",
+    "vehicle_check"
+   ],
+   "source": "synthetic - replace with Baza Uslug Rozwojowych data (TO-VERIFY)"
+  }
+ ],
+ "support": [
+  {
+   "id": "registration",
+   "name": "Rejestracja w urzędzie pracy",
+   "description": "Informacja o możliwości rejestracji jako osoba bezrobotna lub poszukująca pracy oraz o związanych z tym świadczeniach.",
+   "provisionRef": "TO-VERIFY: przepis do wskazania po weryfikacji w ustawie o promocji zatrudnienia i instytucjach rynku pracy",
+   "source": "synthetic - replace with verified public-employment-service data (TO-VERIFY)"
+  },
+  {
+   "id": "training_referral",
+   "name": "Szkolenie finansowane przez urząd pracy",
+   "description": "Informacja o możliwości skierowania na szkolenie lub o bonie szkoleniowym; warunki zależą od urzędu i sytuacji osoby.",
+   "provisionRef": "TO-VERIFY: przepis do wskazania po weryfikacji w ustawie o promocji zatrudnienia i instytucjach rynku pracy",
+   "source": "synthetic - replace with verified public-employment-service data (TO-VERIFY)"
+  },
+  {
+   "id": "career_counselling",
+   "name": "Poradnictwo zawodowe w urzędzie pracy",
+   "description": "Informacja o możliwości rozmowy z doradcą zawodowym.",
+   "provisionRef": "TO-VERIFY: przepis do wskazania po weryfikacji w ustawie o promocji zatrudnienia i instytucjach rynku pracy",
+   "source": "synthetic - replace with verified public-employment-service data (TO-VERIFY)"
+  }
+ ],
+ "occupations": [
+  {
+   "id": "warehouse_worker",
+   "title": "Pracownik magazynu",
+   "skills": [
+    "warehouse_work",
+    "goods_receiving",
+    "picking",
+    "packing",
+    "inventory"
+   ],
+   "permits": [],
+   "related": [
+    "order_picker",
+    "forklift_operator"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "forklift_operator",
+   "title": "Operator wózka widłowego",
+   "skills": [
+    "forklift_handling",
+    "warehouse_work",
+    "goods_receiving",
+    "wms"
+   ],
+   "permits": [
+    "udt_forklift"
+   ],
+   "related": [
+    "warehouse_worker",
+    "order_picker"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "order_picker",
+   "title": "Kompletowacz zamówień",
+   "skills": [
+    "picking",
+    "warehouse_work",
+    "wms",
+    "packing"
+   ],
+   "permits": [],
+   "related": [
+    "warehouse_worker",
+    "forklift_operator"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "retail_assistant",
+   "title": "Sprzedawca",
+   "skills": [
+    "sales",
+    "customer_service",
+    "cash_register",
+    "merchandising"
+   ],
+   "permits": [],
+   "related": [
+    "cashier",
+    "merchandiser",
+    "call_center_agent"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "cashier",
+   "title": "Kasjer",
+   "skills": [
+    "cash_register",
+    "cash_handling",
+    "customer_service"
+   ],
+   "permits": [],
+   "related": [
+    "retail_assistant",
+    "merchandiser"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "merchandiser",
+   "title": "Merchandiser / wykładacz towaru",
+   "skills": [
+    "merchandising",
+    "goods_receiving",
+    "inventory",
+    "customer_service"
+   ],
+   "permits": [],
+   "related": [
+    "retail_assistant",
+    "warehouse_worker"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "delivery_driver",
+   "title": "Kierowca dostawczy (kat. B)",
+   "skills": [
+    "driving",
+    "route_planning",
+    "delivery",
+    "cargo_securing",
+    "vehicle_check"
+   ],
+   "permits": [
+    "licence_b"
+   ],
+   "related": [
+    "courier",
+    "truck_driver"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "truck_driver",
+   "title": "Kierowca ciężarówki",
+   "skills": [
+    "driving",
+    "cargo_securing",
+    "tachograph",
+    "vehicle_check",
+    "route_planning"
+   ],
+   "permits": [
+    "licence_c",
+    "driver_qualification"
+   ],
+   "related": [
+    "delivery_driver"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "courier",
+   "title": "Kurier",
+   "skills": [
+    "delivery",
+    "driving",
+    "route_planning",
+    "customer_service"
+   ],
+   "permits": [
+    "licence_b"
+   ],
+   "related": [
+    "delivery_driver",
+    "order_picker"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "cook",
+   "title": "Kucharz",
+   "skills": [
+    "cooking",
+    "haccp",
+    "menu_planning",
+    "food_storage"
+   ],
+   "permits": [
+    "sanitary_book"
+   ],
+   "related": [
+    "kitchen_helper",
+    "baker",
+    "waiter"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "kitchen_helper",
+   "title": "Pomoc kuchenna",
+   "skills": [
+    "cooking",
+    "haccp",
+    "food_storage",
+    "cleaning"
+   ],
+   "permits": [
+    "sanitary_book"
+   ],
+   "related": [
+    "cook",
+    "cleaner"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "baker",
+   "title": "Piekarz / cukiernik",
+   "skills": [
+    "baking",
+    "haccp",
+    "food_storage",
+    "cooking"
+   ],
+   "permits": [
+    "sanitary_book"
+   ],
+   "related": [
+    "cook",
+    "kitchen_helper"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "waiter",
+   "title": "Kelner / barista",
+   "skills": [
+    "serving",
+    "customer_service",
+    "cash_handling",
+    "haccp"
+   ],
+   "permits": [
+    "sanitary_book"
+   ],
+   "related": [
+    "cook",
+    "retail_assistant"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "elder_caregiver",
+   "title": "Opiekun osoby starszej",
+   "skills": [
+    "elder_care",
+    "hygiene_care",
+    "meds_support",
+    "mobility_support",
+    "first_aid"
+   ],
+   "permits": [
+    "clean_record"
+   ],
+   "related": [
+    "child_caregiver",
+    "cleaner"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "child_caregiver",
+   "title": "Opiekun dzieci / niania",
+   "skills": [
+    "child_care",
+    "first_aid",
+    "learning_support",
+    "communication"
+   ],
+   "permits": [
+    "clean_record"
+   ],
+   "related": [
+    "teaching_assistant",
+    "elder_caregiver"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "teaching_assistant",
+   "title": "Asystent nauczyciela",
+   "skills": [
+    "child_care",
+    "learning_support",
+    "classroom_org",
+    "special_needs",
+    "parent_contact"
+   ],
+   "permits": [
+    "clean_record"
+   ],
+   "related": [
+    "child_caregiver"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "cleaner",
+   "title": "Pracownik sprzątający",
+   "skills": [
+    "cleaning",
+    "chemicals",
+    "floor_machines",
+    "waste"
+   ],
+   "permits": [],
+   "related": [
+    "housekeeper",
+    "laundry_worker"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "housekeeper",
+   "title": "Pokojowa / pokojowy hotelowy",
+   "skills": [
+    "housekeeping",
+    "cleaning",
+    "laundry",
+    "chemicals"
+   ],
+   "permits": [],
+   "related": [
+    "cleaner",
+    "laundry_worker"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "laundry_worker",
+   "title": "Pracownik pralni",
+   "skills": [
+    "laundry",
+    "chemicals",
+    "packing"
+   ],
+   "permits": [],
+   "related": [
+    "housekeeper",
+    "cleaner"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "office_admin",
+   "title": "Pracownik biurowy",
+   "skills": [
+    "ms_office",
+    "correspondence",
+    "phone_reception",
+    "scheduling",
+    "data_entry"
+   ],
+   "permits": [],
+   "related": [
+    "receptionist",
+    "data_entry_clerk",
+    "accounting_assistant"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "receptionist",
+   "title": "Recepcjonista",
+   "skills": [
+    "phone_reception",
+    "customer_service",
+    "scheduling",
+    "correspondence"
+   ],
+   "permits": [],
+   "related": [
+    "office_admin",
+    "call_center_agent"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "data_entry_clerk",
+   "title": "Operator wprowadzania danych",
+   "skills": [
+    "data_entry",
+    "ms_office",
+    "correspondence"
+   ],
+   "permits": [],
+   "related": [
+    "office_admin",
+    "accounting_assistant"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: małe zapotrzebowanie lub silna konkurencja (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "accounting_assistant",
+   "title": "Asystent księgowej",
+   "skills": [
+    "bookkeeping",
+    "invoicing",
+    "vat_basic",
+    "accounting_software",
+    "bank_reconc"
+   ],
+   "permits": [],
+   "related": [
+    "payroll_assistant",
+    "office_admin"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "payroll_assistant",
+   "title": "Asystent ds. kadr i płac",
+   "skills": [
+    "payroll",
+    "correspondence",
+    "ms_office",
+    "data_entry"
+   ],
+   "permits": [],
+   "related": [
+    "accounting_assistant",
+    "office_admin"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "welder",
+   "title": "Spawacz",
+   "skills": [
+    "welding",
+    "blueprint",
+    "metal_cutting",
+    "metal_fitting"
+   ],
+   "permits": [
+    "welding_cert"
+   ],
+   "related": [
+    "metal_fitter",
+    "cnc_operator"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "cnc_operator",
+   "title": "Operator obrabiarek CNC",
+   "skills": [
+    "machine_op",
+    "blueprint",
+    "measuring",
+    "quality_check"
+   ],
+   "permits": [],
+   "related": [
+    "welder",
+    "metal_fitter"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "metal_fitter",
+   "title": "Ślusarz-monter",
+   "skills": [
+    "metal_fitting",
+    "blueprint",
+    "measuring",
+    "metal_cutting",
+    "troubleshooting"
+   ],
+   "permits": [],
+   "related": [
+    "welder",
+    "cnc_operator"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "electrician",
+   "title": "Elektryk",
+   "skills": [
+    "wiring",
+    "el_diagrams",
+    "el_measurements",
+    "el_safety",
+    "troubleshooting"
+   ],
+   "permits": [
+    "sep_licence"
+   ],
+   "related": [
+    "maintenance_technician"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "maintenance_technician",
+   "title": "Technik utrzymania ruchu",
+   "skills": [
+    "troubleshooting",
+    "plc",
+    "el_diagrams",
+    "el_safety",
+    "machine_op"
+   ],
+   "permits": [
+    "sep_licence"
+   ],
+   "related": [
+    "electrician",
+    "metal_fitter"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "it_support",
+   "title": "Technik wsparcia IT",
+   "skills": [
+    "helpdesk",
+    "windows_admin",
+    "office365",
+    "remote_support",
+    "networks"
+   ],
+   "permits": [],
+   "related": [
+    "computer_technician",
+    "call_center_agent"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "computer_technician",
+   "title": "Serwisant sprzętu komputerowego",
+   "skills": [
+    "hardware",
+    "windows_admin",
+    "troubleshooting",
+    "networks"
+   ],
+   "permits": [],
+   "related": [
+    "it_support"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "production_operator",
+   "title": "Operator linii produkcyjnej",
+   "skills": [
+    "production_line",
+    "quality_check",
+    "packing",
+    "el_safety"
+   ],
+   "permits": [],
+   "related": [
+    "quality_inspector",
+    "warehouse_worker"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "quality_inspector",
+   "title": "Kontroler jakości",
+   "skills": [
+    "quality_check",
+    "measuring",
+    "blueprint",
+    "production_line"
+   ],
+   "permits": [],
+   "related": [
+    "production_operator",
+    "cnc_operator"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "security_guard",
+   "title": "Pracownik ochrony",
+   "skills": [
+    "security_patrol",
+    "incident_report",
+    "customer_service",
+    "first_aid"
+   ],
+   "permits": [
+    "security_licence"
+   ],
+   "related": [
+    "receptionist"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "hairdresser",
+   "title": "Fryzjer",
+   "skills": [
+    "hair_cut",
+    "customer_service",
+    "salon_hygiene",
+    "chemicals"
+   ],
+   "permits": [],
+   "related": [
+    "seamstress"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "seamstress",
+   "title": "Krawiec / szwaczka",
+   "skills": [
+    "sewing",
+    "patterns",
+    "measuring",
+    "quality_check"
+   ],
+   "permits": [],
+   "related": [
+    "production_operator",
+    "hairdresser"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: małe zapotrzebowanie lub silna konkurencja (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "painter",
+   "title": "Malarz-tynkarz",
+   "skills": [
+    "painting",
+    "surface_prep",
+    "measuring",
+    "height_safety"
+   ],
+   "permits": [
+    "height_exam"
+   ],
+   "related": [
+    "construction_helper"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "construction_helper",
+   "title": "Pracownik budowlany",
+   "skills": [
+    "masonry",
+    "blueprint",
+    "height_safety",
+    "surface_prep"
+   ],
+   "permits": [
+    "height_exam"
+   ],
+   "related": [
+    "painter"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "gardener",
+   "title": "Pracownik zieleni / ogrodnik",
+   "skills": [
+    "gardening",
+    "garden_tools",
+    "waste",
+    "cleaning"
+   ],
+   "permits": [],
+   "related": [
+    "cleaner",
+    "construction_helper"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: umiarkowane zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  },
+  {
+   "id": "call_center_agent",
+   "title": "Konsultant infolinii",
+   "skills": [
+    "customer_service",
+    "phone_reception",
+    "data_entry",
+    "communication"
+   ],
+   "permits": [],
+   "related": [
+    "receptionist",
+    "retail_assistant"
+   ],
+   "demand": {
+    "note": "Orientacyjnie: duże zapotrzebowanie (przykład). Dane syntetyczne, do zastąpienia danymi z Barometru zawodów.",
+    "source": "synthetic - replace with Barometr zawodow/KZiS/ESCO data (TO-VERIFY licences)"
+   }
+  }
+ ]
+}

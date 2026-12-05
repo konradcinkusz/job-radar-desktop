@@ -1,0 +1,15 @@
+{
+  "app.name": "Kariera",
+  "webview2.missing.title": "Brakuje składnika WebView2",
+  "webview2.missing.body": "Kariera potrzebuje bezpłatnego składnika Microsoft Edge WebView2 Runtime, a nie znaleziono go na tym komputerze.\n\nCzy otworzyć stronę, z której możesz go pobrać? Po instalacji uruchom Karierę ponownie.",
+  "host.failed.title": "Nie można uruchomić Kariery",
+  "host.failed.body": "Nie udało się uruchomić lokalnej części programu. Zamknij Karierę i spróbuj ponownie. Jeśli problem wraca, uruchom komputer ponownie.",
+  "crash.title": "Kariera napotkała błąd",
+  "crash.body": "Program musi się zamknąć. Twoje dane nie zostały wysłane ani zmienione. Zapisaliśmy techniczny opis błędu, który nie zawiera treści Twoich dokumentów.",
+  "tray.open": "Otwórz Karierę",
+  "tray.closeToTray": "Zamknięcie okna chowa program do zasobnika",
+  "tray.quit": "Zakończ",
+  "tray.hint": "Kariera działa w tle. Kliknij ikonę w zasobniku, aby ją otworzyć.",
+  "externalLink.title": "Otworzyć link w przeglądarce?",
+  "externalLink.body": "Ten link prowadzi poza program:\n\n{0}\n\nOtworzyć go w domyślnej przeglądarce?"
+}

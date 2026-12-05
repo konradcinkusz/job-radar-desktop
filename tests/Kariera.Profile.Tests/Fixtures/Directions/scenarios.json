@@ -1,0 +1,35 @@
+{
+  "warehouse": [
+    {"id":"f1","kind":"Experience","text":"Przez trzy lata pracowałem w magazynie, kompletowanie zamówień i pakowanie paczek","approved":true},
+    {"id":"f2","kind":"Skill","text":"Obsługa wózka widłowego, uprawnienia UDT","approved":true},
+    {"id":"f3","kind":"Experience","text":"Inwentaryzacja magazynu raz w roku, przyjmowanie towaru","approved":true},
+    {"id":"f4","kind":"Goal","text":"Chcę pracować w magazynie lub jako kierowca","approved":true}
+  ],
+  "cook": [
+    {"id":"c1","kind":"Experience","text":"Pracowałam jako kucharka w stołówce, przygotowywanie posiłków dla 80 osób","approved":true},
+    {"id":"c2","kind":"Certification","text":"Książeczka sanepidowska i szkolenie HACCP","approved":true},
+    {"id":"c3","kind":"Experience","text":"Układanie jadłospisu na tydzień","approved":true},
+    {"id":"c4","kind":"Experience","text":"Obsługa gości na sali jako kelnerka","approved":true}
+  ],
+  "caregiver": [
+    {"id":"a1","kind":"Experience","text":"Opiekowałam się starszą osobą przez cztery lata, pomoc w poruszaniu i podawanie leków","approved":true},
+    {"id":"a2","kind":"Certification","text":"Kurs pierwszej pomocy","approved":true},
+    {"id":"a3","kind":"Experience","text":"Pielęgnacja i pomoc w myciu chorego","approved":true},
+    {"id":"a4","kind":"Experience","text":"Opieka nad dziećmi sąsiadów, pomoc w nauce","approved":true}
+  ],
+  "welder": [
+    {"id":"w1","kind":"Experience","text":"Spawanie metodą MAG i TIG w firmie produkującej konstrukcje stalowe","approved":true},
+    {"id":"w2","kind":"Skill","text":"Czytanie rysunku technicznego, szlifowanie i cięcie metalu","approved":true},
+    {"id":"w3","kind":"Certification","text":"Uprawnienia spawalnicze wg 9606","approved":true}
+  ],
+  "unapproved": [
+    {"id":"u1","kind":"Experience","text":"Praca w magazynie, kompletowanie zamówień","approved":false}
+  ],
+  "goalsOnly": [
+    {"id":"g1","kind":"Goal","text":"Chcę pracować w magazynie i jako kucharz","approved":true},
+    {"id":"g2","kind":"Constraint","text":"Nie mogę pracować w nocy, magazyn odpada","approved":true}
+  ],
+  "single": [
+    {"id":"s1","kind":"Experience","text":"Strzyżenie włosów w zakładzie fryzjerskim","approved":true}
+  ]
+}

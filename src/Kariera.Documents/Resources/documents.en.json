@@ -1,0 +1,18 @@
+{
+  "language": "en",
+  "languageName": "English",
+  "headings": {
+    "summary": "Summary",
+    "experience": "Work experience",
+    "education": "Education",
+    "skills": "Skills",
+    "certifications": "Certificates and licences",
+    "languages": "Languages",
+    "contact": "Contact"
+  },
+  "since": "since {0}",
+  "pageTitle": "CV – {0}",
+  "letterTitle": "Cover letter – {0}",
+  "greeting": "Dear Hiring Team,",
+  "closing": "Kind regards,"
+}

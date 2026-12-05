@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kariera</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">&nbsp;</a>
+  <div class="ai-bar" role="region" data-i18n-aria-label="bar.label">
+    <span class="ai-bar-text" data-i18n="bar.ai">&nbsp;</span>
+    <span class="credits" id="credits"></span>
+  </div>
+  <header class="top">
+    <p class="brand" data-i18n="app.title">Kariera</p>
+    <nav id="nav" data-i18n-aria-label="nav.label">
+      <ul>
+        <li><a href="#/today" data-route="today" data-i18n="nav.today">&nbsp;</a></li>
+        <li><a href="#/offers" data-route="offers" data-i18n="nav.offers">&nbsp;</a></li>
+        <li><a href="#/cv" data-route="cv" data-i18n="nav.cv">&nbsp;</a></li>
+        <li><a href="#/paths" data-route="paths" data-i18n="nav.paths">&nbsp;</a></li>
+        <li><a href="#/applications" data-route="applications" data-i18n="nav.applications">&nbsp;</a></li>
+        <li><a href="#/interview" data-route="interview" data-i18n="nav.interview">&nbsp;</a></li>
+        <li><a href="#/settings" data-route="settings" data-i18n="nav.settings">&nbsp;</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <div id="live" class="sr-only" aria-live="polite" role="status"></div>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

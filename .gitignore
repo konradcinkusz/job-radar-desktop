@@ -1,0 +1,17 @@
+*.db
+*.key
+*.log
+*.nupkg
+*.sqlite
+*.user
+.env
+.idea/
+.vs/
+TestResults/
+artifacts/
+bin/
+dist/
+obj/
+out/
+publish/
+secrets.env

@@ -1,0 +1,6 @@
+{"jobs":[
+{"id":"as-1","title":"Content Writer","location":"Gdańsk, Poland","isRemote":false,"jobUrl":"https://jobs.ashbyhq.com/syntheticco/as-1","publishedAt":"2026-11-18T09:00:00Z","descriptionPlain":"Write articles.","compensation":{"compensationTierSummary":"PLN 9k - 12k"}},
+{"id":"as-2","title":"Recruiter","location":"Remote","secondaryLocations":[{"location":"Łódź"}],"jobUrl":"https://jobs.ashbyhq.com/syntheticco/as-2"},
+{"id":"as-3","title":"Analyst","location":"Remote","address":{"postalAddress":{"addressCountry":"Poland"}},"jobUrl":"https://jobs.ashbyhq.com/syntheticco/as-3"},
+{"id":"as-4","title":"US only","location":"Austin, USA","jobUrl":"https://jobs.ashbyhq.com/syntheticco/as-4"}
+]}

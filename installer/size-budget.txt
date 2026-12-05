@@ -1,0 +1,3 @@
+# Size budget for the publish output (Kariera.exe and any other published files), in MiB.
+# The first non-comment line is the budget. publish-win.sh and publish-win.ps1 fail when it is exceeded.
+150
