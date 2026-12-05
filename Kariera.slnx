@@ -6,6 +6,7 @@
     <Project Path="src/Kariera.Gateway.Client/Kariera.Gateway.Client.csproj" />
     <Project Path="src/Kariera.Host/Kariera.Host.csproj" />
     <Project Path="src/Kariera.Offers/Kariera.Offers.csproj" />
+    <Project Path="src/Kariera.Orders/Kariera.Orders.csproj" />
     <Project Path="src/Kariera.Profile/Kariera.Profile.csproj" />
     <Project Path="src/Kariera.Proxy/Kariera.Proxy.csproj" />
     <Project Path="src/Kariera.Pseudonymization/Kariera.Pseudonymization.csproj" />
@@ -21,6 +22,7 @@
     <Project Path="tests/Kariera.Gateway.Client.Tests/Kariera.Gateway.Client.Tests.csproj" />
     <Project Path="tests/Kariera.Host.Tests/Kariera.Host.Tests.csproj" />
     <Project Path="tests/Kariera.Offers.Tests/Kariera.Offers.Tests.csproj" />
+    <Project Path="tests/Kariera.Orders.Tests/Kariera.Orders.Tests.csproj" />
     <Project Path="tests/Kariera.Profile.Tests/Kariera.Profile.Tests.csproj" />
     <Project Path="tests/Kariera.Proxy.Tests/Kariera.Proxy.Tests.csproj" />
     <Project Path="tests/Kariera.Pseudonymization.Tests/Kariera.Pseudonymization.Tests.csproj" />

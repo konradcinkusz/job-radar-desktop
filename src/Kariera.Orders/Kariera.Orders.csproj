@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Orders and licence issuance service (Fly.io, SQLite on a volume). Holds the licence signing key; the proxy and the app only hold the public key. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Kariera.Signing\Kariera.Signing.csproj" />
+  </ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Kariera.Orders.Tests" /></ItemGroup>
+  <ItemGroup><PackageReference Include="Microsoft.Data.Sqlite" /></ItemGroup>
+</Project>
