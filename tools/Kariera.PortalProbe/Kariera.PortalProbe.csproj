@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>kariera-portal-probe</AssemblyName>
+    <RootNamespace>Kariera.PortalProbe</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Offline only: the probe calls the existing parsers on local files. It must not reference HTTP or browser code. -->
+    <ProjectReference Include="..\..\src\Kariera.Offers\Kariera.Offers.csproj" />
+  </ItemGroup>
+</Project>
