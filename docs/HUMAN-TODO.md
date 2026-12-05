@@ -62,3 +62,4 @@ Status key: `[ ]` open, `[x]` done.
 
 - [ ] Re-check this list at each release and each change of provider, region, portal or sub-processor.
 - [ ] Keep the portal kill switch and the signed configuration process ready before the first sale.
+- [ ] Support intake: choose the support address, who opens diagnostics packs, how long received packs are kept and that they are deleted afterwards; add it to the privacy text. Decide whether the "check the connection" box of the pack is on or off by default ([SUPPORT.md](SUPPORT.md)). Check the WebView2 version line on a Windows machine.

@@ -143,6 +143,16 @@ All paths are under `/api`. JSON is camelCase; enums are camelCase strings. `Api
 | `GET /prep/{offerId}` | | `InterviewPrepDto` | 404 |
 | `PUT /prep/{offerId}/answers/{questionId}` | `SaveAnswerRequest` | `InterviewPrepDto` | 404 |
 
+### Diagnostics (support pack)
+
+Content-free support pack, see [SUPPORT.md](SUPPORT.md). Both endpoints need the host token like every other route. The app never uploads the pack.
+
+| Method, path | Request | Response | Errors |
+|---|---|---|---|
+| `GET /diagnostics/preview` | | `{ fileName, zipBytes, fileLogging, items: [{ id, fileName, content }] }`: every file of the pack with its full content; no network call | 500 `diagnostics_blocked` |
+| `POST /diagnostics/export` | `{ checkProxy?: bool }` (default `false`; `true` makes one `GET /health` to the proxy, no body, no licence token) | `application/zip` attachment `kariera-diagnostics-<yyyyMMdd-HHmm>.zip` | 500 `diagnostics_blocked` (the leak guard refused the pack) |
+| `DELETE /diagnostics/logs` | | 204; empties the log files and the in-memory buffer | |
+
 ## DTOs
 
 Defined in `src/Kariera.Host/Services/Dtos.cs`. `CreditsInfo`, `FactKind`, `MatchState`, `OfferOrigin`, `OfferStatus`, `ApplicationStatus` and `SearchCriteria` come from `Kariera.Contracts` / `Kariera.Core`.
@@ -204,6 +214,7 @@ Static files, no build step, no external resource.
 | `wwwroot/i18n/pl.json` | **all** UI texts; `{name}` placeholders; families such as `factKind.*`, `warning.*`, `error.*` for texts built from codes |
 | `wwwroot/js/main.js` | hash router (`#/today`, `#/offers/O-1`, `#/cv/doc/doc-1` …), credits bar, focus and announcement of each screen's `h1` |
 | `wwwroot/js/{api,i18n,ui}.js` | API client (sends the CSRF header), `t()`/`td()` lookups, DOM helpers (`h`, `field`, `check` always produce labelled controls; text is never inserted as HTML) |
+| `wwwroot/js/diagnostics.js` | the "Pomoc techniczna" card of Ustawienia: list of pack files first, then save (see SUPPORT.md) |
 | `wwwroot/js/views/*.js` | `wizard`, `facts` (one fact per screen with its quote), `today`, `offers`, `cv`, `paths`, `applications`, `interview`, `settings` |
 
 Screens: first-run wizard (introduction, licence key, consent with a plain explanation of what leaves the computer, short interview with "no CV" path and the crisis card, CV upload or paste, fact approval) shown until `onboarding.complete`; then **Dzisiaj** (to-do, new offers with the reason, search now), **Oferty** (list by view, import of pasted text, offer detail with warnings, requirement → evidence → gap table, actions), **Moje CV** (documents, facts with quotes, new document, document preview with per-change approval, PDF/DOCX download), **Ścieżki** (directions with evidence, gaps, demand with source, trainings, support), **Aplikacje** (reminders, board by status, add), **Rozmowa** (questions from the offer, answers only from approved facts, coverage), **Ustawienia** (licence and credits, AI consent switch, criteria, portal switches, export/import, "Usuń wszystko" with the typed phrase).
