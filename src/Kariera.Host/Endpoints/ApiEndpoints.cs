@@ -23,6 +23,7 @@ public static class ApiEndpoints
         api.MapPrepEndpoints();
         api.MapSearchEndpoints();
         api.MapWipeEndpoints();
+        api.MapUpdatesEndpoints();
         // An unknown API path is a JSON 404, never the single-page fallback.
         api.Map("/{**rest}", () => Results.Json(new ApiError(ErrorCodes.NotFound), statusCode: 404));
         return app;

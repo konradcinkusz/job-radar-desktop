@@ -138,6 +138,11 @@ public class ApiTests
         var phrase = (await c.Get("/api/wipe/challenge")).GetProperty("phrase").GetString();
         (await c.Send(HttpMethod.Post, "/api/wipe", body: new { confirmation = phrase })).StatusCode.ShouldBe(HttpStatusCode.NoContent);
 
+        // updates (disabled by default in the demo: nothing is fetched)
+        (await c.Get("/api/updates/status")).GetProperty("state").GetString().ShouldBe("disabled");
+        (await c.Post("/api/updates/check")).GetProperty("state").GetString().ShouldBe("disabled");
+        (await c.Send(HttpMethod.Post, "/api/updates/install", body: new { confirm = true })).StatusCode.ShouldBe(HttpStatusCode.Conflict);
+
         // The catch-all for unknown paths is not an endpoint of the UI.
         var routes = host.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>()
             .Where(e => e.RoutePattern.RawText!.StartsWith("/api/") && !e.RoutePattern.RawText.Contains("{**"))

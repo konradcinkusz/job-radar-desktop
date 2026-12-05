@@ -146,6 +146,20 @@ All paths are under `/api`. JSON is camelCase; enums are camelCase strings. `Api
 | `GET /prep/{offerId}` | | `InterviewPrepDto` | 404 |
 | `PUT /prep/{offerId}/answers/{questionId}` | `SaveAnswerRequest` | `InterviewPrepDto` | 404 |
 
+### Updates (in-app update)
+
+Implemented by `Kariera.Updates`; the host only exposes it. **Disabled by default**: with an empty `Kariera:Updates:ManifestUrl` or `Kariera:Updates:PublicKey` nothing is fetched. Configuration: `ManifestUrl` (HTTPS address of `update.json`), `PublicKey` (text of the minisign `.pub` file), `DownloadHosts` (comma-separated extra hosts the installer may come from; the manifest host is always allowed, no other host is), `CurrentVersion` (override of the assembly version, for tests).
+
+| Method, path | Request | Response | Errors |
+|---|---|---|---|
+| `GET /updates/status` | | `UpdateStatusDto` (last known state, no network) | |
+| `POST /updates/check` | | `UpdateStatusDto` (fetches manifest and signature, plain GET) | |
+| `POST /updates/install` | `InstallUpdateRequest(Confirm)` | 204 after the verified installer was started | 400 `update_confirmation_required` unless `confirm` is `true`; 409 `update_disabled`, `update_not_available`; 502 `update_network`, `update_signature_invalid`, `update_manifest_invalid`, `update_host_not_allowed`, `update_too_large`, `update_hash_mismatch`; 500 `update_launch_failed` |
+
+`UpdateStatusDto(Enabled, InstalledVersion, State, LatestVersion?, Notes?, Size?, PublishedAt?, Error?)`; `State` is `disabled`, `notChecked`, `upToDate`, `available`, `intermediateRequired`, `rejected` or `failed`. `Notes`, `Size` and `PublishedAt` are filled only when the release is `available` or `intermediateRequired`.
+
+Rules (all tested): the manifest is trusted only after the minisign signature verifies with the configured key (`Kariera.Signing`) and the trusted comment equals `kariera <version> <sha256>`; every field is validated (schema 1, strict `MAJOR.MINOR.PATCH`, HTTPS URL, 64 lowercase hex, size within the limit, installer host allowed). A bad manifest means no installer download. The installer goes to a new temporary folder, is cut off at the announced size (limit 300 MiB), and its length and SHA-256 must match; on any mismatch the file is deleted and nothing runs. A version older than `minimumVersion` is `intermediateRequired` and cannot be installed directly (see `docs/INSTALLER.md` section 6). The installer is started only by `POST /updates/install` with `confirm: true` (the UI requires a ticked confirmation box), and the install re-checks the manifest instead of trusting an earlier result. Requests carry no body, cookies, headers or identifiers and follow no redirects. On Windows `WindowsInstallerLauncher` starts the installer; elsewhere `FakeInstallerLauncher` records the path and starts nothing.
+
 ## DTOs
 
 Defined in `src/Kariera.Host/Services/Dtos.cs`. `CreditsInfo`, `FactKind`, `MatchState`, `OfferOrigin`, `OfferStatus`, `ApplicationStatus` and `SearchCriteria` come from `Kariera.Contracts` / `Kariera.Core`.
@@ -209,7 +223,7 @@ Static files, no build step, no external resource.
 | `wwwroot/js/{api,i18n,ui}.js` | API client (sends the CSRF header), `t()`/`td()` lookups, DOM helpers (`h`, `field`, `check` always produce labelled controls; text is never inserted as HTML) |
 | `wwwroot/js/views/*.js` | `wizard`, `facts` (one fact per screen with its quote), `today`, `offers`, `cv`, `paths`, `applications`, `interview`, `settings` |
 
-Screens: first-run wizard (introduction, licence key, consent with a plain explanation of what leaves the computer, short interview with "no CV" path and the crisis card, CV upload or paste, fact approval) shown until `onboarding.complete`; then **Dzisiaj** (to-do, new offers with the reason, search now), **Oferty** (list by view, import of pasted text, offer detail with warnings, requirement → evidence → gap table, actions), **Moje CV** (documents, facts with quotes, new document, document preview with per-change approval, PDF/DOCX download), **Ścieżki** (directions with evidence, gaps, demand with source, trainings, support), **Aplikacje** (reminders, board by status, add), **Rozmowa** (questions from the offer, answers only from approved facts, coverage), **Ustawienia** (licence and credits, AI consent switch, criteria, portal switches, export/import, "Usuń wszystko" with the typed phrase).
+Screens: first-run wizard (introduction, licence key, consent with a plain explanation of what leaves the computer, short interview with "no CV" path and the crisis card, CV upload or paste, fact approval) shown until `onboarding.complete`; then **Dzisiaj** (to-do, new offers with the reason, search now), **Oferty** (list by view, import of pasted text, offer detail with warnings, requirement → evidence → gap table, actions), **Moje CV** (documents, facts with quotes, new document, document preview with per-change approval, PDF/DOCX download), **Ścieżki** (directions with evidence, gaps, demand with source, trainings, support), **Aplikacje** (reminders, board by status, add), **Rozmowa** (questions from the offer, answers only from approved facts, coverage), **Ustawienia** (licence and credits, AI consent switch, criteria, portal switches, updates card, export/import, "Usuń wszystko" with the typed phrase).
 
 Accessibility: `lang="pl"`, skip link, landmarks (`banner` region, `nav`, `main`), every control has a `<label>` (a test forbids building controls without the helpers), `aria-current` on the active tab, `aria-pressed` on toggles, `role="switch"` on switches, `role="alert"` on errors, a polite live region, focus moved to the screen title after navigation, the whole UI is usable with the keyboard (native buttons, links, inputs), visible focus ring, no animation.
 
