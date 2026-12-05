@@ -126,6 +126,11 @@ public class ApiTests
         (await c.Get("/api/search/kit")).GetProperty("links").GetArrayLength().ShouldBeGreaterThan(0);
         (await c.Post("/api/search/run")).GetProperty("stopped")[0].GetProperty("reason").GetString().ShouldBe("captcha");
 
+        // diagnostics: the content-free support pack (the content rules are tested in Kariera.Diagnostics.Tests)
+        (await c.Get("/api/diagnostics/preview")).GetProperty("items").GetArrayLength().ShouldBeGreaterThan(0);
+        (await c.Send(HttpMethod.Post, "/api/diagnostics/export", body: new { checkProxy = false })).StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await c.Send(HttpMethod.Delete, "/api/diagnostics/logs")).StatusCode.ShouldBe(HttpStatusCode.NoContent);
+
         // wipe
         (await c.Get("/api/wipe/challenge")).GetProperty("phrase").GetString().ShouldNotBeNullOrWhiteSpace();
         var phrase = (await c.Get("/api/wipe/challenge")).GetProperty("phrase").GetString();
