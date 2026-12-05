@@ -23,6 +23,7 @@ Status key: `[ ]` open, `[x]` done.
 - [ ] Prepare **W10**, **W11** and **WEAK** test machines as described in `docs/MANUAL-TESTS.md`.
 - [ ] Run sections 1–11 of `docs/MANUAL-TESTS.md` and record results. Blocks: C-06.05, release.
 - [ ] Validate the portal adapters **on real pages** (with the portal's consent or within the lawyer's answer) and record the breakage rate. Synthetic fixtures are provisional (plan C-04.08). Blocks: any browser search in sale.
+- [ ] **Save 2–3 result pages per portal by hand and run `tools/Kariera.PortalProbe`** (guide: `docs/PORTAL-VALIDATION.md`; the tool never fetches anything). Send back the table, the reasons and the `--json` report, not the pages. Blocks: tuning the probe thresholds and the adapters (C-04.08).
 
 ## D. Legal (blocks sale)
 
