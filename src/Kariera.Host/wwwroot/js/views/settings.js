@@ -3,6 +3,7 @@ import { t, td } from '../i18n.js';
 import { contactForm } from '../contact-form.js';
 import { h, clear, btn, field, check, notice, section, title, run, money, fmtDate, badge } from '../ui.js';
 import { updatesSection } from '../updates-card.js';
+import { diagnosticsSection } from '../diagnostics.js';
 
 const CONTRACTS = ['uop', 'uz', 'uod', 'b2b'];
 
@@ -11,7 +12,7 @@ export async function render(container, ctx) {
     api.get('/license'), api.get('/consent'), api.get('/profile/contact'), api.get('/settings/criteria'), api.get('/search/portals'), api.get('/wipe/challenge'),
   ]);
   container.append(title(t('settings.title')),
-    accountSection(lic), consentSection(consent, ctx), section(t('contact.title'), h('p', { class: 'muted' }, t('contact.explain')), contactForm(contact).el), criteriaSection(criteria), portalsSection(portals), await updatesSection(ctx), dataSection(ctx), wipeSection(challenge.phrase));
+    accountSection(lic), consentSection(consent, ctx), section(t('contact.title'), h('p', { class: 'muted' }, t('contact.explain')), contactForm(contact).el), criteriaSection(criteria), portalsSection(portals), await updatesSection(ctx), dataSection(ctx), diagnosticsSection(), wipeSection(challenge.phrase));
 }
 
 function accountSection(lic) {

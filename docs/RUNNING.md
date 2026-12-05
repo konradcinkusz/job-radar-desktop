@@ -32,6 +32,7 @@ Set on the command line (`--Kariera:Mode=Demo`), in an environment variable (`Ka
 | `Kariera:KeyProtector` | `auto` | `auto`: DPAPI on Windows, a development-only file protector elsewhere; `file`: always the file protector |
 | `Kariera:PortalConfig:PublicKey` | empty | vendor minisign public key. Empty: the embedded portal list only, a remote list is never fetched or accepted |
 | `Kariera:Ats:Boards` | none | list of `greenhouse:board`, `lever:board`, `ashby:board` to include in a search |
+| `Kariera:LogDir` | `%LOCALAPPDATA%\Kariera\Logs` (the `Logs` folder next to `DataDir`; none in Demo mode) | folder of the whitelisted rolling log (see [SUPPORT.md](SUPPORT.md)) |
 | `Kariera:ScheduledSearch:Enabled` | `false` | search on a schedule while the app is open (`MinSpacingHours` 6, `DailyCap` 4) |
 
 ## Proxy on Fly.io

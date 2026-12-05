@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/Kariera.Contracts/Kariera.Contracts.csproj" />
     <Project Path="src/Kariera.Core/Kariera.Core.csproj" />
+    <Project Path="src/Kariera.Diagnostics/Kariera.Diagnostics.csproj" />
     <Project Path="src/Kariera.Documents/Kariera.Documents.csproj" />
     <Project Path="src/Kariera.Gateway.Client/Kariera.Gateway.Client.csproj" />
     <Project Path="src/Kariera.Host/Kariera.Host.csproj" />
@@ -25,6 +26,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Kariera.Core.Tests/Kariera.Core.Tests.csproj" />
+    <Project Path="tests/Kariera.Diagnostics.Tests/Kariera.Diagnostics.Tests.csproj" />
     <Project Path="tests/Kariera.Documents.Tests/Kariera.Documents.Tests.csproj" />
     <Project Path="tests/Kariera.EndToEnd.Tests/Kariera.EndToEnd.Tests.csproj" />
     <Project Path="tests/Kariera.Gateway.Client.Tests/Kariera.Gateway.Client.Tests.csproj" />

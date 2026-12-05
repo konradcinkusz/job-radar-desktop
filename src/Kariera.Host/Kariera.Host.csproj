@@ -11,10 +11,11 @@
     <ProjectReference Include="..\Kariera.Signing\Kariera.Signing.csproj" />
     <ProjectReference Include="..\Kariera.Updates\Kariera.Updates.csproj" />
     <ProjectReference Include="..\Kariera.Pseudonymization\Kariera.Pseudonymization.csproj" />
+    <ProjectReference Include="..\Kariera.Diagnostics\Kariera.Diagnostics.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- Polish texts that the server itself needs (wipe phrase, document titles) and the synthetic demo data of the stubs. -->
     <EmbeddedResource Include="Resources\*.pl.json" WithCulture="false" LogicalName="Kariera.Host.Resources.%(Filename)%(Extension)" />
   </ItemGroup>
-  <ItemGroup><InternalsVisibleTo Include="Kariera.Host.Tests" /></ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Kariera.Host.Tests" /><InternalsVisibleTo Include="Kariera.Diagnostics.Tests" /></ItemGroup>
 </Project>
